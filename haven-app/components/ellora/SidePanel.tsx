@@ -1,112 +1,235 @@
 "use client";
-import { DISTRICTS } from "@/lib/districts";
-import { useForge } from "@/lib/forge";
+import { ABOUT, DISTRICTS } from "@/lib/districts";
+import { useForge, type ForgeEvent } from "@/lib/forge";
 import { useBudget } from "@/lib/budget";
-import { BADGE, type TownState } from "@/lib/ellora";
-import { portrait } from "@/lib/sprites";
+import type { TownState } from "@/lib/ellora";
+import type { Actor } from "@/lib/life";
+import { pixelToHex } from "@/lib/hex";
+import { GATES, TERRAIN_NAME, districtOn, terrainAt } from "@/lib/terrain";
+import { portrait, tierFor } from "@/lib/sprites";
+import type { Pick } from "./Ellora";
+import { Feed } from "./Feed";
+
+export type Tab = "benders" | "districts" | "feed";
 
 const STATE_LABEL: Record<TownState, string> = {
-  failed: "Failed", working: "Working", done: "Done", review: "Waiting on you", asleep: "Asleep (3+ days quiet)", idle: "Idle",
+  failed: "Task failed", working: "Working", done: "Just finished", review: "Waiting on you", asleep: "Asleep (3+ days quiet)", idle: "Idle",
 };
 const STATE_DOT: Record<TownState, string> = {
   failed: "#d03b3b", working: "#3987e5", done: "#0ca30c", review: "#eda100", asleep: "#6b6a64", idle: "#898781",
 };
 const time = (ts: number) => new Date(ts * 1000).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+const first = (name: string) => name.split(" ")[0];
 
-/** Selected district details, or the town roster when nothing is selected. Read-only. */
-export function SidePanel({ selected, onSelect, states, doneCounts, activity }:
-  { selected: string | null; onSelect: (k: string | null) => void;
-    states: Record<string, TownState>; doneCounts: Record<string, number>; activity: Record<string, string> }) {
+/** Where a bender is standing, in words. */
+function placeOf(a: Actor | undefined): { district: string | null; text: string } {
+  if (!a) return { district: null, text: "…" };
+  const { q, r } = pixelToHex(a.x, a.y);
+  const d = districtOn(q, r);
+  if (d) return { district: d, text: DISTRICTS[d].label };
+  const gate = GATES.find((g) => g.q === q && g.r === r);
+  if (gate) return { district: null, text: `the ${gate.name}` };
+  return { district: null, text: TERRAIN_NAME[terrainAt(q, r)] ?? "town" };
+}
+
+/** A bender's tasks from the event stream: what they're on now, and what they finished. */
+function tasksOf(events: ForgeEvent[], agent: string) {
+  const mine = events.filter((e) => e.agent === agent && e.type !== "held");
+  const lastEnd = mine.findIndex((e) => e.type === "done" || e.type === "failed");
+  const startIdx = mine.findIndex((e) => e.type === "started");
+  const current = startIdx !== -1 && (lastEnd === -1 || startIdx < lastEnd) ? mine[startIdx] : null;
+  const step = current ? mine.slice(0, startIdx).find((e) => e.type === "tool" || e.type === "thinking") : undefined;
+  const finished = mine.filter((e) => e.type === "done" || e.type === "failed").slice(0, 6);
+  return { current, step, finished };
+}
+
+/** The town's side panel: the Benders Brigade, the Districts, and the Feed. Read-only. */
+export function SidePanel({ tab, onTab, selected, onSelect, states, doneCounts, actors }: {
+  tab: Tab; onTab: (t: Tab) => void; selected: Pick; onSelect: (p: Pick) => void;
+  states: Record<string, TownState>; doneCounts: Record<string, number>; actors: Record<string, Actor>;
+}) {
+  const tabs: [Tab, string][] = [["benders", "Benders Brigade"], ["districts", "Districts"], ["feed", "Feed"]];
+  return (
+    <aside className="flex h-full flex-col text-sm text-[#e8e2d0]">
+      <div role="tablist" aria-label="Side panel" className="flex border-b border-white/10">
+        {tabs.map(([t, label]) => (
+          <button key={t} role="tab" id={`tab-${t}`} aria-selected={tab === t} aria-controls={`panel-${t}`}
+            onClick={() => onTab(t)}
+            className={`flex-1 px-3 py-3 text-xs font-semibold uppercase tracking-wider ${
+              tab === t ? "border-b-2 border-[#e6c27a] text-[#f3ead2]" : "border-b-2 border-transparent text-[#a9a28e] hover:text-[#e8e2d0]"}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="flex-1 space-y-2 overflow-y-auto p-3">
+        {tab === "feed" ? <Feed onSelect={onSelect} />
+          : tab === "benders"
+          ? <Brigade selected={selected?.kind === "bender" ? selected.key : null} onSelect={onSelect}
+              states={states} doneCounts={doneCounts} actors={actors} />
+          : <Districts selected={selected?.kind === "district" ? selected.key : null} onSelect={onSelect}
+              states={states} doneCounts={doneCounts} actors={actors} />}
+      </div>
+    </aside>
+  );
+}
+
+function Brigade({ selected, onSelect, states, doneCounts, actors }: {
+  selected: string | null; onSelect: (p: Pick) => void;
+  states: Record<string, TownState>; doneCounts: Record<string, number>; actors: Record<string, Actor>;
+}) {
   const benders = useForge((s) => s.benders);
   const events = useForge((s) => s.events);
   const { jobs } = useBudget();
 
-  if (!selected || !DISTRICTS[selected]) {
-    return (
-      <aside className="space-y-3 p-4 text-sm text-[#e8e2d0]">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#a9a28e]">Districts</h2>
-        <ul className="space-y-1">
-          {Object.entries(DISTRICTS).map(([k, d]) => (
-            <li key={k}>
-              <button onClick={() => onSelect(k)} className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-white/5">
-                <span className="inline-block h-3 w-3 rounded-sm" style={{ background: d.color }} />
-                <span className="flex-1">{d.label}
-                  <span className="block text-xs text-[#a9a28e]">{(benders[k]?.name ?? d.name).split(" ")[0]} · {activity[k] ?? "…"}</span>
+  return (
+    <>
+      {Object.entries(DISTRICTS).map(([k, d]) => {
+        const b = benders[k], st = states[k] ?? "idle", open = selected === k;
+        const { current, step, finished } = tasksOf(events, k);
+        const where = placeOf(actors[k]);
+        return (
+          <section key={k} className={`rounded-lg border ${open ? "border-white/25 bg-white/[0.06]" : "border-white/10 bg-white/[0.02]"}`}>
+            <button onClick={() => onSelect(open ? null : { key: k, kind: "bender" })} aria-expanded={open}
+              className="flex w-full items-center gap-3 p-2.5 text-left hover:bg-white/5">
+              {portrait(k) ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={portrait(k)!} alt="" className="h-10 w-10 shrink-0 rounded-md border-2 object-cover" style={{ borderColor: d.color }} />
+              ) : (
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border-2 text-sm font-bold"
+                  style={{ borderColor: d.color, background: `${d.color}33` }} aria-hidden>{d.name[0]}</span>
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{b?.name ?? d.name}</span>
+                <span className="block truncate text-xs text-[#a9a28e]">
+                  {b?.role ?? d.role} · {actors[k]?.label ?? "…"}
                 </span>
-                <span className="flex items-center gap-1 text-xs text-[#cfc8b2]">
-                  <span className="inline-block h-2 w-2 rounded-full" style={{ background: STATE_DOT[states[k]] }} />
-                  {BADGE[states[k]] ?? ""} {states[k]}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs text-[#8f8977]">Click a district to inspect its bender. Buildings grow a floor per finished task. Ellora only shows events; settings live on the dashboard.</p>
-      </aside>
-    );
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5 text-xs text-[#cfc8b2]">
+                <span className={`inline-block h-2 w-2 rounded-full ${st === "working" ? "sel-pulse" : ""}`} style={{ background: STATE_DOT[st] }} />
+                {STATE_LABEL[st]}
+              </span>
+            </button>
+
+            {open && (
+              <div className="space-y-3 border-t border-white/10 p-3 text-xs">
+                <div>
+                  <h4 className="mb-1 font-semibold uppercase tracking-wider text-[#a9a28e]">Current task</h4>
+                  {current ? (
+                    <div className="rounded-md bg-[#3987e5]/15 p-2">
+                      <div className="text-[#f3ead2]">{current.detail}</div>
+                      {step && <div className="mt-1 truncate text-[#a9a28e]" title={step.detail}>{step.type}: {step.detail}</div>}
+                      <div className="mt-1 text-[#8f8977]">started {time(current.ts)}</div>
+                    </div>
+                  ) : <p className="text-[#8f8977]">No task running. {first(d.name)} is {actors[k]?.label ?? "around town"}.</p>}
+                </div>
+
+                <div>
+                  <h4 className="mb-1 font-semibold uppercase tracking-wider text-[#a9a28e]">Recent tasks</h4>
+                  {finished.length === 0 ? <p className="text-[#8f8977]">None yet.</p> : (
+                    <ol className="space-y-1">
+                      {finished.map((e, i) => (
+                        <li key={`${e.ts}-${i}`} className="grid grid-cols-[auto_1fr_auto] items-baseline gap-2">
+                          <span className={e.type === "failed" ? "text-[#ff8080]" : "text-[#7fd67f]"} aria-label={e.type}>
+                            {e.type === "failed" ? "✕" : "✓"}
+                          </span>
+                          <span className="truncate" title={e.detail}>{e.detail}</span>
+                          <span className="text-[#8f8977]">{time(e.ts)}{e.cost != null ? ` · $${e.cost.toFixed(2)}` : ""}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </div>
+
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                  <dt className="text-[#a9a28e]">Element</dt><dd className="capitalize">{d.element}</dd>
+                  <dt className="text-[#a9a28e]">Now at</dt><dd>{where.text}</dd>
+                  <dt className="text-[#a9a28e]">Tasks finished</dt><dd>{doneCounts[k] ?? 0}</dd>
+                  <dt className="text-[#a9a28e]">Model</dt><dd>{b?.model?.replace("claude-", "") ?? "–"}</dd>
+                  <dt className="text-[#a9a28e]">Writes to</dt><dd className="wrap-break-word">{b?.writes?.join(", ") || "–"}</dd>
+                </dl>
+
+                {jobs.some((j) => j.agent === k) && (
+                  <div>
+                    <h4 className="mb-1 font-semibold uppercase tracking-wider text-[#a9a28e]">Shifts</h4>
+                    <ul className="space-y-0.5">
+                      {jobs.filter((j) => j.agent === k).map((j) => (
+                        <li key={j.job} className={j.enabled ? "" : "opacity-50"}>
+                          {j.label} · {j.when} · {j.enabled ? j.model.replace("claude-", "") : "off"}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+function Districts({ selected, onSelect, states, doneCounts, actors }: {
+  selected: string | null; onSelect: (p: Pick) => void;
+  states: Record<string, TownState>; doneCounts: Record<string, number>; actors: Record<string, Actor>;
+}) {
+  // who is standing on each district's plaza right now
+  const here: Record<string, string[]> = {};
+  for (const [k, a] of Object.entries(actors)) {
+    const d = placeOf(a).district;
+    if (d) (here[d] ??= []).push(k);
   }
 
-  const d = DISTRICTS[selected];
-  const b = benders[selected];
-  const st = states[selected];
-  const mine = events.filter((e) => e.agent === selected).slice(0, 10);
-  const myJobs = jobs.filter((j) => j.agent === selected);
-
   return (
-    <aside className="space-y-4 p-4 text-sm text-[#e8e2d0]">
-      <button onClick={() => onSelect(null)} className="text-xs text-[#a9a28e] hover:underline">← All districts</button>
-      <div className="flex items-start gap-3">
-        {portrait(selected) ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={portrait(selected)!} alt="" className="h-16 w-16 shrink-0 rounded-lg border-2 object-cover" style={{ borderColor: d.color }} />
-        ) : (
-          <span className="mt-1 inline-block h-8 w-8 shrink-0 rounded-full border-2 border-white" style={{ background: d.color }} />
-        )}
-        <div>
-          <div className="text-xs uppercase tracking-wider text-[#a9a28e]">{d.label}</div>
-          <div className="text-lg font-semibold">{b?.name ?? d.name}</div>
-          <div className="text-xs text-[#cfc8b2]">{b?.role ?? d.role} · {d.element}bender</div>
-        </div>
-      </div>
-      <div className="flex items-center gap-2">
-        <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: STATE_DOT[st] }} />
-        <span>{BADGE[st] ?? ""} {STATE_LABEL[st]}</span>
-      </div>
-      {activity[selected] && <p className="text-xs italic text-[#cfc8b2]">Now: {activity[selected]}</p>}
-      <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-        <dt className="text-[#a9a28e]">Power (model)</dt><dd>{b?.model?.replace("claude-", "") ?? "–"}</dd>
-        <dt className="text-[#a9a28e]">Stamina (turns)</dt><dd>{b?.turns ?? "–"}</dd>
-        <dt className="text-[#a9a28e]">Tasks finished</dt><dd>{doneCounts[selected] ?? 0}</dd>
-        <dt className="text-[#a9a28e]">Territory</dt><dd className="wrap-break-word">{b?.writes?.join(", ") || "–"}</dd>
-      </dl>
-      {myJobs.length > 0 && (
-        <div>
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#a9a28e]">Shifts</h3>
-          <ul className="space-y-1 text-xs">
-            {myJobs.map((j) => (
-              <li key={j.job} className={j.enabled ? "" : "opacity-50"}>
-                {j.label} · {j.when} · {j.enabled ? `${j.model.replace("claude-", "")}` : "off"}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <div>
-        <h3 className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#a9a28e]">Recent actions</h3>
-        {mine.length === 0 ? <p className="text-xs text-[#8f8977]">No events yet.</p> : (
-          <ol className="space-y-1 text-xs">
-            {mine.map((e, i) => (
-              <li key={`${e.ts}-${i}`} className="grid grid-cols-[5.5rem_1fr] gap-2">
-                <span className="text-[#8f8977]">{time(e.ts)}</span>
-                <span className="truncate" title={e.detail}>
-                  <span className={e.type === "failed" ? "text-[#ff8080]" : e.type === "done" ? "text-[#7fd67f]" : "text-[#cfc8b2]"}>{e.type}</span>{" "}
-                  {e.detail}{e.cost != null ? ` · $${e.cost.toFixed(2)}` : ""}
+    <>
+      {Object.entries(DISTRICTS).map(([k, d]) => {
+        const open = selected === k, people = here[k] ?? [], tier = tierFor(doneCounts[k] ?? 0);
+        return (
+          <section key={k} className={`rounded-lg border ${open ? "border-white/25 bg-white/[0.06]" : "border-white/10 bg-white/[0.02]"}`}>
+            <button onClick={() => onSelect(open ? null : { key: k, kind: "district" })} aria-expanded={open}
+              className="flex w-full items-center gap-3 p-2.5 text-left hover:bg-white/5">
+              <span className="h-10 w-1.5 shrink-0 rounded-full" style={{ background: d.color }} aria-hidden />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{d.label}</span>
+                <span className="block truncate text-xs text-[#a9a28e]">
+                  {people.length ? `Here: ${people.map((p) => first(DISTRICTS[p].name)).join(", ")}` : "Nobody here right now"}
                 </span>
-              </li>
-            ))}
-          </ol>
-        )}
-      </div>
-    </aside>
+              </span>
+              <span className="shrink-0 text-xs text-[#a9a28e]">Tier {tier}</span>
+            </button>
+
+            {open && (
+              <div className="space-y-3 border-t border-white/10 p-3 text-xs leading-relaxed">
+                <p className="text-[#f3ead2]">{ABOUT[k].what}</p>
+                <div>
+                  <h4 className="mb-1 font-semibold uppercase tracking-wider text-[#a9a28e]">What happens here</h4>
+                  <p>{ABOUT[k].happens}</p>
+                </div>
+                <div>
+                  <h4 className="mb-1 font-semibold uppercase tracking-wider text-[#a9a28e]">Here now</h4>
+                  {people.length === 0 ? <p className="text-[#8f8977]">Nobody. {first(d.name)} is at {placeOf(actors[k]).text}.</p> : (
+                    <ul className="space-y-1">
+                      {people.map((p) => (
+                        <li key={p}>
+                          <button onClick={() => onSelect({ key: p, kind: "bender" })}
+                            className="flex w-full items-center gap-2 rounded px-1 py-0.5 text-left hover:bg-white/5">
+                            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: DISTRICTS[p].color }} aria-hidden />
+                            <span className="font-medium">{first(DISTRICTS[p].name)}</span>
+                            <span className="truncate text-[#a9a28e]">{actors[p]?.label}</span>
+                            <span className="ml-auto inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: STATE_DOT[states[p] ?? "idle"] }}
+                              title={STATE_LABEL[states[p] ?? "idle"]} />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <p className="text-[#8f8977]">Home of {d.name}. The building grows at 5 and 20 finished tasks ({doneCounts[k] ?? 0} so far).</p>
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </>
   );
 }

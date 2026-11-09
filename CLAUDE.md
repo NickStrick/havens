@@ -48,8 +48,9 @@ Books and his business (Stricker Digital) are parked in vault/Someday/.
 - Build our own Next.js app. Bot Crossing (github.com/Station-Sciences/
   bot-crossing, MIT) is only a design reference. Don't copy its crew
   character (reserved by its trademark policy).
-- Ellora v1 is 2D: one fixed view, SVG hex grid in a Civ VI / classic
-  StarCraft style. No camera controls, no game engine. 3D is version 2.0.
+- Ellora v1 is 2D: SVG hex grid in a Civ VI / classic StarCraft style.
+  Camera is zoom (1x to 3.5x) and pan only, by moving the viewBox (lib/camera.ts,
+  added at Nick's request). No rotation, no game engine. 3D is version 2.0.
 - Art comes later from Claude Design as transparent PNGs in
   haven-app/public/assets/ (same camera angle and light for every asset).
   Placeholders until then. Bender designs are original, element-inspired,

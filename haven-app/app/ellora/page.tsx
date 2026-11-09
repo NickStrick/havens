@@ -1,16 +1,29 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import Ellora from "@/components/ellora/Ellora";
+import Ellora, { type Pick } from "@/components/ellora/Ellora";
 import { Hud } from "@/components/ellora/Hud";
-import { SidePanel } from "@/components/ellora/SidePanel";
+import { SidePanel, type Tab } from "@/components/ellora/SidePanel";
 import { forgeGet, useForge } from "@/lib/forge";
 import { DISTRICTS } from "@/lib/districts";
-import { townState, useNow } from "@/lib/ellora";
+import { skyTint, townState, useNow } from "@/lib/ellora";
 import { startDemo } from "@/lib/demo";
 import { useTownLife } from "@/lib/life";
 
+type Sky = "auto" | "day" | "night";
+const SKY_KEY = "ellora.sky";
+
+/** The time the town acts out: the real clock, or noon / late night when the view is pinned. */
+function viewTime(now: number | null, sky: Sky) {
+  if (now === null || sky === "auto") return now;
+  const d = new Date(now);
+  d.setHours(sky === "day" ? 12 : 23, sky === "day" ? 0 : 30, 0, 0);
+  return d.getTime();
+}
+
 export default function ElloraPage() {
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Pick>(null);
+  const [tab, setTab] = useState<Tab>("benders");
+  const [sky, setSky] = useState<Sky>("auto");
   const [demo, setDemo] = useState(false);
   const [serverDone, setServerDone] = useState<Record<string, number>>({});
   const now = useNow(30_000);
@@ -24,6 +37,25 @@ export default function ElloraPage() {
       setDemo(true); // eslint-disable-line react-hooks/set-state-in-effect
     }
   }, []);
+
+  // remember the day/night choice on this browser
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem(SKY_KEY);
+      if (v === "day" || v === "night") setSky(v); // eslint-disable-line react-hooks/set-state-in-effect
+    } catch { /* storage blocked: stay on auto */ }
+  }, []);
+  const chooseSky = (v: Sky) => {
+    setSky(v);
+    try { localStorage.setItem(SKY_KEY, v); } catch { /* not saved, still applied */ }
+  };
+  const viewNow = viewTime(now, sky);
+
+  // picking on the map opens the matching tab
+  const select = (p: Pick) => {
+    setSelected(p);
+    if (p) setTab(p.kind === "bender" ? "benders" : "districts");
+  };
 
   // all-time finished tasks per bender, so buildings keep their height across reloads
   useEffect(() => {
@@ -40,7 +72,7 @@ export default function ElloraPage() {
       out[k] = Math.max(serverDone[k] ?? 0, events.filter((e) => e.agent === k && e.type === "done").length);
     return out;
   }, [serverDone, events]);
-  const actors = useTownLife(states, now);
+  const actors = useTownLife(states, viewNow);
   const working = Object.values(states).filter((s) => s === "working").length;
   const ticker = events.slice(0, 4);
 
@@ -50,22 +82,34 @@ export default function ElloraPage() {
       <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="relative min-h-[60vh]">
           <div className="absolute inset-0">
-            <Ellora selected={selected} onSelect={setSelected} now={now} doneCounts={doneCounts}
+            <Ellora selected={selected} onSelect={select} now={viewNow} doneCounts={doneCounts}
               states={states} actors={actors} />
           </div>
+          {/* day / night view */}
+          <div role="radiogroup" aria-label="Time of day shown on the map"
+            className="absolute left-3 top-3 flex overflow-hidden rounded-md border border-white/15 bg-black/55 text-xs text-[#e8e2d0] shadow">
+            {([["auto", `Auto${sky === "auto" && skyTint(now).label ? ` · ${skyTint(now).label}` : ""}`], ["day", "☀ Day"], ["night", "☾ Night"]] as [Sky, string][]).map(([v, label]) => (
+              <button key={v} type="button" role="radio" aria-checked={sky === v} onClick={() => chooseSky(v)}
+                className={`min-h-11 px-3 ${sky === v ? "bg-white/20 font-semibold text-white" : "hover:bg-white/10"}`}>
+                {label}
+              </button>
+            ))}
+          </div>
           {/* event ticker */}
-          <ol className="pointer-events-none absolute bottom-2 left-2 space-y-0.5 text-xs text-[#e8e2d0]" aria-live="polite">
+          <button type="button" onClick={() => setTab("feed")} title="Open the full feed" aria-label="Recent events. Open the full feed."
+            className="absolute bottom-2 left-2 space-y-0.5 text-left text-xs text-[#e8e2d0] hover:brightness-125">
             {ticker.map((e, i) => (
-              <li key={`${e.ts}-${i}`} className="rounded bg-black/55 px-2 py-0.5" style={{ opacity: 1 - i * 0.2 }}>
+              <span key={`${e.ts}-${i}`} className="block w-fit rounded bg-black/55 px-2 py-0.5" style={{ opacity: 1 - i * 0.2 }}>
                 <span style={{ color: DISTRICTS[e.agent]?.color }}>●</span>{" "}
                 {DISTRICTS[e.agent]?.name.split(" ")[0] ?? e.agent} · {e.type} · {e.detail.slice(0, 48)}
-              </li>
+              </span>
             ))}
-          </ol>
+            {ticker.length > 0 && <span className="block w-fit rounded bg-black/55 px-2 py-0.5 text-[#e6c27a]">Full feed →</span>}
+          </button>
         </div>
         <div className="border-t border-white/10 bg-[#0a1820] lg:border-l lg:border-t-0">
-          <SidePanel selected={selected} onSelect={setSelected} states={states} doneCounts={doneCounts}
-            activity={Object.fromEntries(Object.entries(actors).map(([k, a]) => [k, a.label]))} />
+          <SidePanel tab={tab} onTab={setTab} selected={selected} onSelect={select}
+            states={states} doneCounts={doneCounts} actors={actors} />
         </div>
       </div>
     </main>

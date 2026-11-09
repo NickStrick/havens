@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Road hub: a round packed-earth crossing with a dark rim, for the center of any road tile, at night">
+<defs>
+
+<linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe0f0"></stop><stop offset="0.5" stop-color="#3a9ad8"></stop><stop offset="1" stop-color="#1f5fae"></stop></linearGradient>
+<radialGradient id="flame" cx="0.5" cy="0.75" r="0.75"><stop offset="0" stop-color="#fff6c8"></stop><stop offset="0.35" stop-color="#ffc24a"></stop><stop offset="0.75" stop-color="#f06a2a"></stop><stop offset="1" stop-color="#c8321e"></stop></radialGradient>
+</defs>
+<polygon points="292.8,285.9 297.6,275.7 298.3,264.9 294.8,254.3 287.6,245.2 277.3,238.3 264.8,234.4 251.6,233.9 238.7,236.7 227.6,242.6 219.2,251.1 214.4,261.3 213.7,272.1 217.2,282.7 224.4,291.8 234.8,298.6 247.2,302.6 260.4,303.1 273.3,300.3 284.4,294.4" fill="#40395c" stroke="none"></polygon>
+<polygon points="288.5,283.9 292.7,274.9 293.3,265.3 290.3,256 283.9,247.9 274.8,241.9 263.8,238.5 252.1,237.9 240.7,240.4 230.9,245.7 223.5,253.1 219.3,262.1 218.7,271.7 221.7,281 228.1,289.1 237.3,295.1 248.2,298.5 259.9,299 271.3,296.6 281.1,291.3" fill="#4d5487" stroke="none"></polygon>
+<polygon points="269,274.6 270.7,271.1 270.9,267.2 269.7,263.5 267.1,260.3 263.5,257.9 259.1,256.5 254.4,256.3 249.9,257.3 246,259.4 243,262.4 241.3,265.9 241.1,269.8 242.3,273.5 244.9,276.7 248.5,279.1 252.9,280.5 257.6,280.7 262.1,279.7 266,277.6" fill="#4f60a0" fill-opacity="0.8" stroke="none"></polygon>
+</svg>

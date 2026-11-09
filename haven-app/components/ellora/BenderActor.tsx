@@ -1,7 +1,10 @@
 "use client";
+import { memo } from "react";
 import type { Actor } from "@/lib/life";
-import { BADGE, type TownState } from "@/lib/ellora";
-import { benderSheet, type Pose } from "@/lib/sprites";
+import { BASE } from "@/lib/camera";
+import type { TownState } from "@/lib/ellora";
+import { HEX } from "@/lib/hex";
+import { benderSprite, type Pose, type Sprite } from "@/lib/sprites";
 import { ElementFx } from "./ElementFx";
 
 // Look of each placeholder person (matches the character brief for Claude Design).
@@ -19,58 +22,105 @@ const POSE_ANIM: Partial<Record<Pose, string>> = {
   walk: "anim-bob", work: "anim-sway", practice: "anim-sway", meditate: "anim-float",
   guard: "anim-breathe", talk: "anim-nod", celebrate: "anim-jump", sleep: "anim-breathe-slow", read: "anim-breathe",
 };
+// Real art animates itself (sheet frames). These pivot-free moves are the only extras it gets:
+// rotate and scale animations pivot on the whole sheet's box and swing the figure around.
+const SPRITE_ANIM: Partial<Record<Pose, string>> = { meditate: "anim-float", celebrate: "anim-jump" };
 const FX_POSES = new Set<Pose>(["work", "practice"]);
 const ICON: Partial<Record<Pose, string>> = { read: "📖", guard: "🛡", meditate: "☯", talk: "💬", sleep: "z", celebrate: "✓" };
 
-/** A bender on the map: real sprite if one exists in public/assets, otherwise a placeholder person. */
-export function BenderActor({ agent, actor, element, color, state, detail, selected }:
-  { agent: string; actor: Actor; element: string; color: string; state: TownState; detail?: string; selected: boolean }) {
-  const sheet = benderSheet(agent, actor.pose);
-  // "done" only shows while they celebrate; afterwards they go back to their routine
-  const badge = state === "done" && actor.pose !== "celebrate" ? undefined : BADGE[state];
-  const showFx = FX_POSES.has(actor.pose) || (actor.pose === "meditate" && element === "air");
+// A small dot above the head for states worth noticing; the task itself lives in the side panel.
+const PIP: Partial<Record<TownState, string>> = { working: "#3987e5", failed: "#d03b3b", review: "#eda100" };
+
+/** One loop of a frame strip, by pose: a slow idle breath, a brisk walk, a full bend, slow sleep. */
+// For ping-pong poses (idle breathing, sleep) this is one pass; a full breath takes twice as long.
+const STRIP_MS: Partial<Record<Pose, number>> = { stand: 1100, walk: 640, practice: 1300, work: 1300, sleep: 1800 };
+const PINGPONG = new Set<Pose>(["stand", "sleep", "read", "guard", "talk", "meditate", "celebrate", "slump"]);
+
+/** Bender size on the map: 64 px at hex size 56, scaled with the hex. */
+const SPRITE = Math.round((64 * HEX) / 56);
+const U = HEX / 56;
+
+/**
+ * A bender on the map: real sprite if one exists in public/assets, otherwise a placeholder person.
+ * Plain HTML on its own GPU layer: walking is a composited transform and sprite frames step by
+ * moving an image inside a clipped box, so neither redraws the map. (0, 0) is the feet.
+ */
+export const BenderActor = memo(function BenderActor({ agent, actor, element, color, state, selected, z, onClick, title }: {
+  agent: string; actor: Actor; element: string; color: string; state: TownState; selected: boolean;
+  z: number; onClick: (e: React.MouseEvent) => void; title: string;
+}) {
+  const sheet = benderSprite(agent, actor.pose, actor.dir);
+  // real art draws its own element; the code effects only dress up the placeholder
+  const showFx = !sheet && (FX_POSES.has(actor.pose) || (actor.pose === "meditate" && element === "air"));
+  const mirror = sheet ? !sheet.directional && actor.facing < 0 : actor.facing < 0;
+  const rx = (actor.pose === "sleep" ? 20 : 11) * U, ry = 3.5 * U;
 
   return (
-    <g style={{ transform: `translate(${actor.x}px, ${actor.y}px)`, transition: `transform ${actor.moveMs}ms linear` }}
-      opacity={state === "asleep" ? 0.55 : 1}>
-      <ellipse cy={1} rx={11} ry={3.5} fill="#00000059" />
-      {selected && <ellipse cy={1} rx={16} ry={6} fill="none" stroke="#fff" strokeWidth={2} className="sel-pulse" />}
-      <g className={POSE_ANIM[actor.pose] ?? ""} style={{ transformBox: "fill-box", transformOrigin: "bottom" }}>
-        <g transform={`scale(${actor.facing} 1)`}>
-          {sheet ? <SpriteImage src={sheet.src} frames={sheet.frames} /> : <Person look={LOOK[agent]} pose={actor.pose} />}
-          {showFx && <ElementFx element={element} color={color} strong={actor.pose === "work"} />}
-        </g>
-      </g>
-      {state === "failed" && <circle cy={-22} r={20} fill="none" stroke="#ff3b3b" strokeWidth={2} strokeDasharray="4 3" />}
-      {/* activity icon for the placeholder (real art shows it in the pose) */}
-      {!sheet && ICON[actor.pose] && !badge && (
-        <text x={10} y={-46} fontSize={11} fill="#fff" stroke="#000" strokeWidth={2.5} paintOrder="stroke">{ICON[actor.pose]}</text>
+    <div className="absolute left-0 top-0 cursor-pointer" onClick={onClick} title={title}
+      style={{
+        transform: `translate3d(${actor.x - BASE.x}px, ${actor.y - BASE.y}px, 0)`,
+        transition: `transform ${actor.moveMs}ms linear`, willChange: "transform", zIndex: z,
+        opacity: state === "asleep" ? 0.55 : 1,
+      }}>
+      {/* the one shadow every bender gets (the art has none); wider under the bedroll */}
+      <div className="pointer-events-none absolute rounded-[50%] bg-black/30"
+        style={{ left: -rx, top: 1 - ry, width: rx * 2, height: ry * 2 }} />
+      {selected && (
+        <div className="sel-pulse pointer-events-none absolute rounded-[50%] border-2 border-white"
+          style={{ left: -16 * U, top: 1 - 6 * U, width: 32 * U, height: 12 * U }} />
       )}
-      {badge && (
-        <g transform="translate(0 -56)">
-          <rect x={-66} y={-12} width={132} height={20} rx={6} fill="#000000bb" />
-          <text y={3} textAnchor="middle" fontSize={11} fill={state === "failed" ? "#ff8080" : "#fff"}>
-            {badge} {detail ? (detail.length > 20 ? detail.slice(0, 19) + "…" : detail) : state}
-          </text>
-        </g>
+      <div className={`absolute ${(sheet ? SPRITE_ANIM : POSE_ANIM)[actor.pose] ?? ""}`}
+        style={{ left: -SPRITE / 2, top: -SPRITE + 4, width: SPRITE, height: SPRITE, transformOrigin: "bottom" }}>
+        <div className="h-full w-full" style={mirror ? { transform: "scaleX(-1)" } : undefined}>
+          {sheet ? <SpriteImage sprite={sheet} ms={STRIP_MS[actor.pose] ?? 1100} pingpong={PINGPONG.has(actor.pose)} /> : (
+            <svg width={SPRITE} height={SPRITE} overflow="visible" aria-hidden>
+              <g transform={`translate(${SPRITE / 2} ${SPRITE - 4}) scale(${U})`}>
+                <Person look={LOOK[agent]} pose={actor.pose} />
+                {showFx && <ElementFx element={element} color={color} strong={actor.pose === "work"} />}
+              </g>
+            </svg>
+          )}
+        </div>
+      </div>
+      {((!sheet && ICON[actor.pose]) || PIP[state]) && (
+        <svg className="pointer-events-none absolute overflow-visible" style={{ left: 0, top: 0 }} width={1} height={1} aria-hidden>
+          {/* activity icon for the placeholder (real art shows it in the pose) */}
+          {!sheet && ICON[actor.pose] && (
+            <text x={10} y={-46 * U} fontSize={11} fill="#fff" stroke="#000" strokeWidth={2.5} paintOrder="stroke">{ICON[actor.pose]}</text>
+          )}
+          {PIP[state] && (
+            <circle cy={-SPRITE * 0.74} r={3.5} fill={PIP[state]} stroke="#fff" strokeWidth={1.2}
+              className={state === "working" ? "sel-pulse" : undefined} />
+          )}
+        </svg>
       )}
-    </g>
+    </div>
+  );
+});
+
+/** One cell (or a run of `frames` cells) of a sprite sheet. The image slides inside a clipped
+ *  box with a stepped, composited transform: no repaint per frame. */
+function SpriteImage({ sprite, ms, pingpong }: { sprite: Sprite; ms: number; pingpong: boolean }) {
+  const w = SPRITE, h = SPRITE;
+  const { src, cols, rows, col, row, frames } = sprite;
+  // a loop steps through all frames and wraps; ping-pong lands on the first and last frame and turns around
+  const shift = -w * (pingpong ? frames - 1 : frames);
+  const x0 = -col * w, y0 = -row * h;
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" draggable={false} decoding="sync"
+        className={frames > 1 ? (pingpong ? "sheet-pingpong" : "sheet") : undefined}
+        style={{
+          position: "absolute", left: 0, top: 0, width: w * cols, height: h * rows, maxWidth: "none",
+          transform: `translate(${x0}px, ${y0}px)`,
+          ...(frames > 1 ? { ["--x0" as string]: `${x0}px`, ["--y0" as string]: `${y0}px`, ["--shift" as string]: `${shift}px`,
+            ["--n" as string]: frames, animationDuration: `${ms}ms` } : {}),
+        }} />
+    </div>
   );
 }
 
-/** One still image (frames = 1) or a horizontal strip of frames, feet at (0, 0). */
-function SpriteImage({ src, frames }: { src: string; frames: number }) {
-  const w = 64, h = 64;
-  if (frames <= 1) return <image href={src} x={-w / 2} y={-h + 4} width={w} height={h} />;
-  return (
-    <svg x={-w / 2} y={-h + 4} width={w} height={h} viewBox={`0 0 ${w} ${h}`} overflow="hidden">
-      <image href={src} width={w * frames} height={h} className="strip"
-        style={{ ["--n" as string]: frames, ["--shift" as string]: `${-w * frames}px`, animationDuration: `${frames * 0.12}s` }} />
-    </svg>
-  );
-}
-
-/** Placeholder person, about 44 units tall, feet at (0, 0). */
 function Person({ look, pose }: { look: (typeof LOOK)[string]; pose: Pose }) {
   if (pose === "sleep") {
     return (

@@ -16,6 +16,37 @@ only need clean, consistent stills.
 If Claude Design can keep a character identical across frames, you can also export
 a horizontal strip of frames and name it `pose@8.png` (8 frames). Optional.
 
+## Which tool makes what
+
+| Asset | Tool | Why |
+|---|---|---|
+| Style board, 7 buildings (tier 1) | **Claude Design**, canvas "Ellora Art Direction" | Detailed vector illustrations, exact camera angle, editable. Export each board as a transparent PNG. |
+| Characters (sheets, portraits, poses) | **An image generator** with a character-reference feature | Realistic painted people. Claude Design and Claude can't paint raster images. |
+| Painted versions of the buildings (optional) | The same image generator, image-to-image | Use each Claude Design board as the composition guide, so shape and angle stay exact. |
+
+### Keeping it one world
+
+Painted people next to vector buildings can clash. Two ways to keep them together:
+1. **Match the characters to the buildings:** attach one building PNG as a style
+   reference to every character request, so lighting and palette line up.
+2. **Paint everything:** run each building board through the image generator as
+   image-to-image ("repaint this building in a semi-realistic painted style, keep
+   the exact shape, angle and colors"). Then the whole town is painted.
+
+### Character workflow in an image generator
+
+1. **Character sheet first.** Generate the sheet prompt below until one result is
+   right. Save it. This is the bender's reference from now on.
+2. **Lock the character.** For every pose, attach the sheet with the tool's
+   character-reference option (names vary by tool: "character reference",
+   "reference image", "consistent character"). Keep the style block identical.
+3. **Same framing every time.** Square image, full body, feet at bottom center,
+   facing right. Ask for a plain flat background if the tool can't do transparency.
+4. **Remove the background** if needed (most tools and editors have a one-click
+   remove-background option). Save as PNG with transparency.
+5. **Resize to 256 × 256** with the feet about 16 px above the bottom edge.
+6. **Check the tool's license** allows commercial use: the build is going on YouTube.
+
 ## Style block (paste at the top of every request)
 
 ```

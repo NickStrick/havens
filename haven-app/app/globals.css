@@ -126,7 +126,15 @@ body {
 @keyframes fx-flash { 0% { opacity: 1 } 50% { opacity: 0 } }
 @keyframes fx-drift { 50% { transform: translateX(5px) } }
 .strip { animation-name: strip; animation-timing-function: steps(var(--n)); animation-iteration-count: infinite; }
+/* sprite sheet frames as an <img> sliding inside a clipped box (composited, no repaint) */
+.sheet { animation-name: sheet; animation-timing-function: steps(var(--n)); animation-iteration-count: infinite; will-change: transform; }
+.sheet-pingpong { animation-name: sheet; animation-timing-function: steps(var(--n), jump-none);
+  animation-iteration-count: infinite; animation-direction: alternate; will-change: transform; }
+@keyframes sheet { from { transform: translate(var(--x0), var(--y0)) } to { transform: translate(calc(var(--x0) + var(--shift)), var(--y0)) } }
+/* back and forth (1-2-3-4-3-2-1...): for breathing and sleeping, so the loop never snaps back */
+.strip-pingpong { animation-name: strip; animation-timing-function: steps(var(--n), jump-none);
+  animation-iteration-count: infinite; animation-direction: alternate; }
 @keyframes strip { to { transform: translateX(var(--shift)) } }
 @media (prefers-reduced-motion: reduce) {
-  [class*="anim-"], [class*="fx-"], .strip { animation: none !important; }
+  [class*="anim-"], [class*="fx-"], .strip, .strip-pingpong, .sheet, .sheet-pingpong { animation: none !important; }
 }

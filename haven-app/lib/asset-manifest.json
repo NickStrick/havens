@@ -1,14 +1,297 @@
 {
   "benders": {
-    "coach": {},
-    "foreman": {},
-    "herald": {},
-    "ledger": {},
-    "runner": {},
-    "scholar": {},
-    "scout": {}
+    "coach": {
+      "sheet": {
+        "src": "/assets/benders/coach/sheet.webp?v=90e805f116",
+        "frames": 1
+      },
+      "work": {
+        "src": "/assets/benders/coach/work.webp?v=3e4fd6a6d6",
+        "frames": 1
+      }
+    },
+    "foreman": {
+      "sheet": {
+        "src": "/assets/benders/foreman/sheet.webp?v=3a05164b32",
+        "frames": 1
+      },
+      "work": {
+        "src": "/assets/benders/foreman/work.webp?v=111b273921",
+        "frames": 1
+      }
+    },
+    "herald": {
+      "sheet": {
+        "src": "/assets/benders/herald/sheet.webp?v=516ed72844",
+        "frames": 1
+      },
+      "work": {
+        "src": "/assets/benders/herald/work.webp?v=a00720a081",
+        "frames": 1
+      }
+    },
+    "ledger": {
+      "sheet": {
+        "src": "/assets/benders/ledger/sheet.webp?v=6cd3267ef8",
+        "frames": 1
+      },
+      "work": {
+        "src": "/assets/benders/ledger/work.webp?v=547b1ba425",
+        "frames": 1
+      }
+    },
+    "runner": {
+      "sheet": {
+        "src": "/assets/benders/runner/sheet.webp?v=fb5335d025",
+        "frames": 1
+      },
+      "work": {
+        "src": "/assets/benders/runner/work.webp?v=6a05deeff4",
+        "frames": 1
+      }
+    },
+    "scholar": {
+      "sheet": {
+        "src": "/assets/benders/scholar/sheet.webp?v=810c0e973c",
+        "frames": 1
+      },
+      "work": {
+        "src": "/assets/benders/scholar/work.webp?v=b9bf243a44",
+        "frames": 1
+      }
+    },
+    "scout": {
+      "sheet": {
+        "src": "/assets/benders/scout/sheet.webp?v=e6b2562b00",
+        "frames": 1
+      },
+      "work": {
+        "src": "/assets/benders/scout/work.webp?v=8525ec45dc",
+        "frames": 1
+      }
+    }
   },
-  "districts": {},
-  "terrain": [],
+  "districts": {
+    "coach": {
+      "1": "/assets/districts/coach-1.webp?v=c5ad35bedd"
+    },
+    "foreman": {
+      "1": "/assets/districts/foreman-1.webp?v=f52368dbaf"
+    },
+    "herald": {
+      "1": "/assets/districts/herald-1.webp?v=e3f04f4a9e"
+    },
+    "ledger": {
+      "1": "/assets/districts/ledger-1.webp?v=b5a24c8d8c"
+    },
+    "runner": {
+      "1": "/assets/districts/runner-1.webp?v=8b8d8e629b"
+    },
+    "scholar": {
+      "1": "/assets/districts/scholar-1.webp?v=a0e5abfb76"
+    },
+    "scout": {
+      "1": "/assets/districts/scout-1.webp?v=1ab8246efa"
+    }
+  },
+  "districtsNight": {
+    "coach": {
+      "1": "/assets/districts/coach-1-night.webp?v=47804c39b2"
+    },
+    "foreman": {
+      "1": "/assets/districts/foreman-1-night.webp?v=36ebe30443"
+    },
+    "herald": {
+      "1": "/assets/districts/herald-1-night.webp?v=7bb371d9f3"
+    },
+    "ledger": {
+      "1": "/assets/districts/ledger-1-night.webp?v=1b53de58f7"
+    },
+    "runner": {
+      "1": "/assets/districts/runner-1-night.webp?v=7aaa7758a4"
+    },
+    "scholar": {
+      "1": "/assets/districts/scholar-1-night.webp?v=f4f543e44a"
+    },
+    "scout": {
+      "1": "/assets/districts/scout-1-night.webp?v=a7f19b8aa1"
+    }
+  },
+  "terrain": {
+    "acacia": {
+      "night": "/assets/terrain/acacia-night.webp?v=7650ab5566",
+      "day": "/assets/terrain/acacia.webp?v=9c69fb1a6b"
+    },
+    "coast-e-ne": {
+      "night": "/assets/terrain/coast-e-ne-night.webp?v=d931e1fe89",
+      "day": "/assets/terrain/coast-e-ne.webp?v=ac7635e57a"
+    },
+    "coast-e": {
+      "night": "/assets/terrain/coast-e-night.webp?v=2096eb9a12",
+      "day": "/assets/terrain/coast-e.webp?v=cd8636d998"
+    },
+    "coast-ne": {
+      "night": "/assets/terrain/coast-ne-night.webp?v=7b18ecae90",
+      "day": "/assets/terrain/coast-ne.webp?v=a271680899"
+    },
+    "coast-ne-nw": {
+      "night": "/assets/terrain/coast-ne-nw-night.webp?v=59feaf281f",
+      "day": "/assets/terrain/coast-ne-nw.webp?v=a2aff35b96"
+    },
+    "coast-nw": {
+      "night": "/assets/terrain/coast-nw-night.webp?v=bd8970da86",
+      "day": "/assets/terrain/coast-nw.webp?v=002178c95b"
+    },
+    "coast-nw-w": {
+      "night": "/assets/terrain/coast-nw-w-night.webp?v=7147fe2ddf",
+      "day": "/assets/terrain/coast-nw-w.webp?v=05e5e2a3ba"
+    },
+    "coast-se-e": {
+      "night": "/assets/terrain/coast-se-e-night.webp?v=6b6e4b995c",
+      "day": "/assets/terrain/coast-se-e.webp?v=f291a3c3f0"
+    },
+    "coast-se": {
+      "night": "/assets/terrain/coast-se-night.webp?v=a3247511f1",
+      "day": "/assets/terrain/coast-se.webp?v=d6d57a94f6"
+    },
+    "coast-sw": {
+      "night": "/assets/terrain/coast-sw-night.webp?v=3390c14e42",
+      "day": "/assets/terrain/coast-sw.webp?v=7e4328411b"
+    },
+    "coast-sw-se": {
+      "night": "/assets/terrain/coast-sw-se-night.webp?v=3d8dbd5c50",
+      "day": "/assets/terrain/coast-sw-se.webp?v=aa6b6d3804"
+    },
+    "coast-w": {
+      "night": "/assets/terrain/coast-w-night.webp?v=7a70dab7d6",
+      "day": "/assets/terrain/coast-w.webp?v=053fe3500b"
+    },
+    "coast-w-sw": {
+      "night": "/assets/terrain/coast-w-sw-night.webp?v=ad16f7c3e2",
+      "day": "/assets/terrain/coast-w-sw.webp?v=a11732bd3e"
+    },
+    "crystal": {
+      "night": "/assets/terrain/crystal-night.webp?v=4f72941863",
+      "day": "/assets/terrain/crystal.webp?v=262edab5ad"
+    },
+    "deep": {
+      "night": "/assets/terrain/deep-night.webp?v=29741676cc",
+      "day": "/assets/terrain/deep.webp?v=39fc757f4b"
+    },
+    "dunemountain": {
+      "night": "/assets/terrain/dunemountain-night.webp?v=1d9f21bb21",
+      "day": "/assets/terrain/dunemountain.webp?v=0cd3a8a2f4"
+    },
+    "dunes": {
+      "night": "/assets/terrain/dunes-night.webp?v=666c31588c",
+      "day": "/assets/terrain/dunes.webp?v=b46919a74f"
+    },
+    "giantcrystal": {
+      "night": "/assets/terrain/giantcrystal-night.webp?v=5b49fd7535",
+      "day": "/assets/terrain/giantcrystal.webp?v=10a03cd717"
+    },
+    "lagoon": {
+      "night": "/assets/terrain/lagoon-night.webp?v=32ee3ba84d",
+      "day": "/assets/terrain/lagoon.webp?v=80bb7827e3"
+    },
+    "mesa": {
+      "night": "/assets/terrain/mesa-night.webp?v=b74cb6b5ee",
+      "day": "/assets/terrain/mesa.webp?v=b3514a3712"
+    },
+    "mountain": {
+      "night": "/assets/terrain/mountain-night.webp?v=964fd054a5",
+      "day": "/assets/terrain/mountain.webp?v=a5d2466e88"
+    },
+    "oasis": {
+      "night": "/assets/terrain/oasis-night.webp?v=4962435afa",
+      "day": "/assets/terrain/oasis.webp?v=8b2a03a233"
+    },
+    "ocean": {
+      "night": "/assets/terrain/ocean-night.webp?v=d72ed1e1a1",
+      "day": "/assets/terrain/ocean.webp?v=8bbb9acb92"
+    },
+    "palm": {
+      "night": "/assets/terrain/palm-night.webp?v=601d4b5e1d",
+      "day": "/assets/terrain/palm.webp?v=5873b47691"
+    },
+    "rocky": {
+      "night": "/assets/terrain/rocky-night.webp?v=f179e14a46",
+      "day": "/assets/terrain/rocky.webp?v=735ea9a354"
+    },
+    "ruins": {
+      "night": "/assets/terrain/ruins-night.webp?v=72bc10c013",
+      "day": "/assets/terrain/ruins.webp?v=fea326374b"
+    }
+  },
+  "overlays": {
+    "gate-ew": {
+      "night": "/assets/overlays/gate-ew-night.webp?v=1715d1c8d7",
+      "day": "/assets/overlays/gate-ew.webp?v=6801f8a9de"
+    },
+    "gate-nesw": {
+      "night": "/assets/overlays/gate-nesw-night.webp?v=64b9fa00cc",
+      "day": "/assets/overlays/gate-nesw.webp?v=e8af76fde2"
+    },
+    "gate-nwse": {
+      "night": "/assets/overlays/gate-nwse-night.webp?v=9c6ca33112",
+      "day": "/assets/overlays/gate-nwse.webp?v=65e42a60fd"
+    },
+    "road-e": {
+      "night": "/assets/overlays/road-e-night.webp?v=73c33c5900",
+      "day": "/assets/overlays/road-e.webp?v=d024beaf20"
+    },
+    "road-hub": {
+      "night": "/assets/overlays/road-hub-night.webp?v=d3000fb15e",
+      "day": "/assets/overlays/road-hub.webp?v=562936fe62"
+    },
+    "road-ne": {
+      "night": "/assets/overlays/road-ne-night.webp?v=bc43381174",
+      "day": "/assets/overlays/road-ne.webp?v=67874c6309"
+    },
+    "road-nw": {
+      "night": "/assets/overlays/road-nw-night.webp?v=56b9b8b265",
+      "day": "/assets/overlays/road-nw.webp?v=76ec060226"
+    },
+    "road-se": {
+      "night": "/assets/overlays/road-se-night.webp?v=25fb0f9143",
+      "day": "/assets/overlays/road-se.webp?v=eca79bc92d"
+    },
+    "road-sw": {
+      "night": "/assets/overlays/road-sw-night.webp?v=79e09596cc",
+      "day": "/assets/overlays/road-sw.webp?v=a3b7beba89"
+    },
+    "road-w": {
+      "night": "/assets/overlays/road-w-night.webp?v=e75a6e3990",
+      "day": "/assets/overlays/road-w.webp?v=fc4895b173"
+    },
+    "wall-e": {
+      "night": "/assets/overlays/wall-e-night.webp?v=1ba4408ef4",
+      "day": "/assets/overlays/wall-e.webp?v=5d5fb7fa2f"
+    },
+    "wall-hub": {
+      "night": "/assets/overlays/wall-hub-night.webp?v=1547039a85",
+      "day": "/assets/overlays/wall-hub.webp?v=fafde0a0fa"
+    },
+    "wall-ne": {
+      "night": "/assets/overlays/wall-ne-night.webp?v=b23e4cbdf2",
+      "day": "/assets/overlays/wall-ne.webp?v=8fbc4d55a8"
+    },
+    "wall-nw": {
+      "night": "/assets/overlays/wall-nw-night.webp?v=9f135cc89a",
+      "day": "/assets/overlays/wall-nw.webp?v=442afda8f3"
+    },
+    "wall-se": {
+      "night": "/assets/overlays/wall-se-night.webp?v=069c93c778",
+      "day": "/assets/overlays/wall-se.webp?v=c104e82b99"
+    },
+    "wall-sw": {
+      "night": "/assets/overlays/wall-sw-night.webp?v=b116afdfc7",
+      "day": "/assets/overlays/wall-sw.webp?v=63477ce61b"
+    },
+    "wall-w": {
+      "night": "/assets/overlays/wall-w-night.webp?v=a19275391c",
+      "day": "/assets/overlays/wall-w.webp?v=6ffb9c535e"
+    }
+  },
   "emblems": []
 }

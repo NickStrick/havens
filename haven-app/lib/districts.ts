@@ -18,6 +18,38 @@ const BASE: Record<string, Base> = {
   runner: { label: "Post House", q: -2, r: 2, element: "lightning", name: "Zeph Sparkrun", role: "Runner" },
 };
 
+/** What each district is and what happens there, for the side panel. */
+export const ABOUT: Record<string, { what: string; happens: string }> = {
+  scholar: {
+    what: "Mirelle's library and study hall at the heart of town, with a reflecting pool out front.",
+    happens: "Daily Aikido and AppSec lessons are written here, with quizzes and drills. Every road in Ellora starts at its steps.",
+  },
+  coach: {
+    what: "Suri's hilltop temple, open to the wind, with bells and long banners.",
+    happens: "Each night she reads the day's log and writes coaching notes. On Sundays she runs the Rep Review and gathers journal themes. Journal entries themselves are never touched.",
+  },
+  ledger: {
+    what: "Brannoc's stone hall of numbers, with a round vault door.",
+    happens: "Once a month he turns the logs into the Impact Ledger, resume bullets and a negotiation brief. Every figure comes from code, never from a guess.",
+  },
+  foreman: {
+    what: "Tovan's town hall, with a clock tower and the week's notice board.",
+    happens: "Each morning he turns Nick's own plan into a short brief for the day. The weekly targets hang on the board out front.",
+  },
+  herald: {
+    what: "Kael's square, with a raised stage, a brazier and crimson banners.",
+    happens: "He drafts tomorrow's video outline here: the hook, the points and the close. Outlines only, never full scripts.",
+  },
+  scout: {
+    what: "Dara's sandstone watchtower, built into the town wall.",
+    happens: "Once a week she studies what is working on YouTube and logs research and video ideas. At night she keeps watch over the dunes.",
+  },
+  runner: {
+    what: "Zeph's courier station, with a pigeon loft and a lightning spire.",
+    happens: "New notes land in the Inbox and he sorts each one to the right district. Quick work on the fast, low-cost model.",
+  },
+};
+
 export const DISTRICTS: Record<string, District> = Object.fromEntries(
   Object.entries(BASE).map(([k, d]) => [k, { ...d, color: ELEMENT_COLOR[d.element] }]),
 );

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# rasterized art, rebuilt from the SVGs by scripts/rasterize.mjs before dev and build
+/public/assets/**/*.webp

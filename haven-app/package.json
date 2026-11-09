@@ -7,9 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "assets": "node scripts/asset-manifest.mjs",
-    "predev": "node scripts/asset-manifest.mjs",
-    "prebuild": "node scripts/asset-manifest.mjs"
+    "assets": "node scripts/rasterize.mjs && node scripts/asset-manifest.mjs",
+    "predev": "node scripts/rasterize.mjs && node scripts/asset-manifest.mjs",
+    "prebuild": "node scripts/rasterize.mjs && node scripts/asset-manifest.mjs"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -25,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

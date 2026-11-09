@@ -1,5 +1,6 @@
 "use client";
 import { districtImage, tierFor } from "@/lib/sprites";
+import { HEX, tileArt } from "@/lib/hex";
 import { Emblem } from "./Emblem";
 
 const WALL = "#ece0c2", WALL_SIDE = "#c4b38c", WALL_DARK = "#a89670";
@@ -9,18 +10,19 @@ const WALL = "#ece0c2", WALL_SIDE = "#c4b38c", WALL_DARK = "#a89670";
 export function DistrictSprite({ agent, label, color, element, done, selected, night }:
   { agent: string; label: string; color: string; element: string; done: number; selected: boolean; night: boolean }) {
   const tier = tierFor(done);
-  const img = districtImage(agent, tier);
+  const img = districtImage(agent, tier, night);
   return (
     <g>
-      <ellipse cy={6} rx={46} ry={16} fill="#00000026" />
+      {!img && <ellipse cy={6} rx={46} ry={16} fill="#00000026" />}
       {img ? (
-        <image href={img} x={-60} y={-104} width={120} height={120} />
+        // the building's hex plaza is the tile itself
+        <image href={img} {...tileArt(0, 0)} />
       ) : (
         <g transform="translate(-6 6)">
           <Building tier={tier} color={color} element={element} night={night} />
         </g>
       )}
-      <text y={36} textAnchor="middle" fontSize={13} fontWeight={600} fill="#fff"
+      <text y={Math.round(HEX * 0.66)} textAnchor="middle" fontSize={12} fontWeight={600} fill="#fff"
         stroke="#000" strokeWidth={3} paintOrder="stroke"
         style={{ textDecoration: selected ? "underline" : undefined }}>{label}</text>
     </g>

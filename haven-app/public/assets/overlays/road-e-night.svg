@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Road spoke running from the tile center to its E edge: a packed-earth lane with darker rims, wheel ruts and pale stones, at night">
+<defs>
+
+<linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe0f0"></stop><stop offset="0.5" stop-color="#3a9ad8"></stop><stop offset="1" stop-color="#1f5fae"></stop></linearGradient>
+<radialGradient id="flame" cx="0.5" cy="0.75" r="0.75"><stop offset="0" stop-color="#fff6c8"></stop><stop offset="0.35" stop-color="#ffc24a"></stop><stop offset="0.75" stop-color="#f06a2a"></stop><stop offset="1" stop-color="#c8321e"></stop></radialGradient>
+</defs>
+<polygon points="256,241.9 444.7,241.9 444.7,295.1 256,295.1" fill="#40395c" stroke="none"></polygon>
+<polygon points="256,246 444.7,246 444.7,291 256,291" fill="#4d5487" stroke="none"></polygon>
+<polygon points="256,256.2 444.7,256.2 444.7,262.4 256,262.4" fill="#45436c" fill-opacity="0.7" stroke="none"></polygon>
+<polygon points="256,274.6 444.7,274.6 444.7,280.8 256,280.8" fill="#45436c" fill-opacity="0.7" stroke="none"></polygon>
+<polygon points="297.2,255.9 297.2,252.4 293.5,250.7 289.8,252.4 289.8,255.9 293.5,257.6" fill="#4f60a0" stroke="none"></polygon>
+<polygon points="338.4,281.8 333.8,279.4 328.9,281.4 328.6,285.9 333.2,288.4 338.1,286.3" fill="#4f60a0" stroke="none"></polygon>
+<polygon points="376.4,252.7 372.5,254.2 372.1,257.7 375.6,259.7 379.5,258.2 379.9,254.8" fill="#4f60a0" stroke="none"></polygon>
+<polygon points="411.7,279 410.9,283.5 415.2,286.3 420.3,284.6 421.1,280.1 416.8,277.3" fill="#4f60a0" stroke="none"></polygon>
+<polygon points="312,273.7 315.2,276 319.2,274.9 320,271.4 316.8,269.2 312.8,270.3" fill="#4f60a0" stroke="none"></polygon>
+<polygon points="394.7,269.8 400,268.5 401.3,264.1 397.3,261 392,262.3 390.7,266.7" fill="#4f60a0" stroke="none"></polygon>
+</svg>
