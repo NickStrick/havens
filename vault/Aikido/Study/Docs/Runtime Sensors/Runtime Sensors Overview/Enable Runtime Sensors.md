@@ -2,7 +2,7 @@
 title: "Enable Runtime Sensors"
 source: https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/enable-runtime-sensors
 section: Runtime Sensors
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Enable Runtime Sensors
@@ -11,22 +11,21 @@ Turn on Runtime Sensors for a Kubernetes cluster or a Linux virtual machine (VM)
 
 ## Prerequisites
 
-* A Kubernetes cluster or VM connected to Aikido, or permission to connect a new one.
-* For Kubernetes: the [Helm CLI](https://helm.sh/docs/intro/install/) and permission to upgrade the Aikido Helm release in your cluster.
-* For VMs: permission to install the VM scanner, and a Linux VM that uses systemd and runs kernel 5.8 or later. Windows VMs aren't supported.
+- A Kubernetes cluster or VM connected to Aikido, or permission to connect a new one.
+- For Kubernetes: the [Helm CLI](https://helm.sh/docs/intro/install/) and permission to upgrade the Aikido Helm release in your cluster.
+- For VMs: permission to install the VM scanner, and a Linux VM that uses systemd and runs kernel 5.8 or later. Windows VMs aren't supported.
 
 ## Enable threat detection on a Kubernetes cluster
 
 Turn on threat detection in the cluster's edit settings.
 
-> [!warning]
-> The toggle alone doesn't start threat detection. After you turn it on, run a Helm upgrade on the cluster. Until you run the upgrade, the sensor isn't active.
+> **Warning:** The toggle alone doesn't start threat detection. After you turn it on, run a Helm upgrade on the cluster. Until you run the upgrade, the sensor isn't active.
 
-### Turn on the toggle
+### Step 1: Turn on the toggle
 
 Open the cluster's edit settings and turn on the threat detection toggle. Hover over the toggle to see a reminder that a Helm upgrade is required.
 
-### Upgrade the Helm release
+### Step 2: Upgrade the Helm release
 
 Run `helm upgrade` against your cluster and set `runtimeDetection.enabled=true`. Reuse your existing values so the rest of your configuration stays the same.
 
@@ -39,7 +38,7 @@ helm upgrade aikido -n aikido \
 
 To turn threat detection off again, turn off the toggle and run the same command with `runtimeDetection.enabled=false`.
 
-To connect a cluster, see [Kubernetes Cluster Scanning](https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning).
+To connect a cluster, see [Kubernetes Cluster Scanning](https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning.md).
 
 ## Enable threat detection on a VM
 
@@ -49,7 +48,7 @@ Set `RUNTIME_DETECTION_ENABLED=true` on the install command, next to `AIKIDO_TOK
 AIKIDO_TOKEN=REPLACE_ME VM_TYPE=production RUNTIME_DETECTION_ENABLED=true dnf install -y https://aikido-vm-agent.s3.eu-west-1.amazonaws.com/v1.5.0/aikido-vm-scanner.x86_64.rpm
 ```
 
-Commands for each distribution are in [Setting Up the Local VM Scanner on Linux](https://help.aikido.dev/virtual-machine-scanning/local-vm-scanning/setting-up-the-local-vm-scanner-linux#enable-threat-detection).
+Commands for each distribution are in [Setting Up the Local VM Scanner on Linux](https://help.aikido.dev/virtual-machine-scanning/local-vm-scanning/setting-up-the-local-vm-scanner-linux.md#enable-threat-detection).
 
 When the scanner is already installed, run:
 
@@ -57,13 +56,12 @@ When the scanner is already installed, run:
 sudo systemctl enable --now aikido-runtime-agent
 ```
 
-> [!warning]
-> Agentless scanning of AWS EC2, Azure, and Google Cloud VMs doesn't install the scanner, so it doesn't provide runtime detection.
+> **Warning:** Agentless scanning of AWS EC2, Azure, and Google Cloud VMs doesn't install the scanner, so it doesn't provide runtime detection.
 
 ## Related
 
-[.](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview)
+- [Runtime Sensors Overview](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview.md)
 
-[kubernetes-cluster-scanning](https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning)
+- [Kubernetes Cluster Scanning](https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning.md): This page describes the scanning capabilities for your Kubernetes clusters. It applies to managed Kubernetes environments (e.g., EKS, AKS, and GKE) as well as self-managed/on-prem/OpenShift clusters.
 
-[virtual-machines-overview.md](https://help.aikido.dev/virtual-machine-scanning/virtual-machines-overview)
+- [VM Scanning Overview](https://help.aikido.dev/virtual-machine-scanning/virtual-machines-overview.md)

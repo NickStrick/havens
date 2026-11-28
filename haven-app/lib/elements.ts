@@ -7,4 +7,5 @@ export const ELEMENT_COLOR: Record<string, string> = {
   fire: "#d4442a",
   sand: "#c2a25e",
   lightning: "#8d5ad6",
+  all: "#efe2b8",       // Sahrin bends every element: ivory gold, apart from the seven
 };

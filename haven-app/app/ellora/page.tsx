@@ -4,10 +4,13 @@ import Ellora, { type Pick } from "@/components/ellora/Ellora";
 import { Hud } from "@/components/ellora/Hud";
 import { SidePanel, type Tab } from "@/components/ellora/SidePanel";
 import { forgeGet, useForge } from "@/lib/forge";
-import { DISTRICTS } from "@/lib/districts";
+import { CREW } from "@/lib/districts";
 import { skyTint, townState, useNow } from "@/lib/ellora";
 import { startDemo } from "@/lib/demo";
 import { useTownLife } from "@/lib/life";
+import { useChat } from "@/lib/chat";
+import { buildMap } from "@/lib/maps";
+import { useLoadMapChoice, useMapChoice } from "@/lib/mapChoice";
 
 type Sky = "auto" | "day" | "night";
 const SKY_KEY = "ellora.sky";
@@ -63,27 +66,31 @@ export default function ElloraPage() {
   }, [lastDone]);
 
   const states = useMemo(
-    () => Object.fromEntries(Object.keys(DISTRICTS).map((k) => [k, townState(k, events, now)])),
+    () => Object.fromEntries(Object.keys(CREW).map((k) => [k, townState(k, events, now)])),
     [events, now],
   );
   const doneCounts = useMemo(() => {
     const out: Record<string, number> = {};
-    for (const k of Object.keys(DISTRICTS))
+    for (const k of Object.keys(CREW))
       out[k] = Math.max(serverDone[k] ?? 0, events.filter((e) => e.agent === k && e.type === "done").length);
     return out;
   }, [serverDone, events]);
-  const actors = useTownLife(states, viewNow);
+  const chatting = useChat((s) => s.open);
+  useLoadMapChoice();
+  const { id: mapId, ready: mapReady } = useMapChoice();
+  const map = useMemo(() => buildMap(mapId), [mapId]);
+  const actors = useTownLife(states, viewNow, chatting, map.plan);
   const working = Object.values(states).filter((s) => s === "working").length;
   const ticker = events.slice(0, 4);
 
   return (
     <main className="flex min-h-screen flex-col bg-[#0d2633]">
-      <Hud now={now} demo={demo} working={working} />
+      <Hud now={now} demo={demo} working={working} mapName={map.name} />
       <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="relative min-h-[60vh]">
           <div className="absolute inset-0">
-            <Ellora selected={selected} onSelect={select} now={viewNow} doneCounts={doneCounts}
-              states={states} actors={actors} />
+            {mapReady && <Ellora key={map.id} map={map} selected={selected} onSelect={select} now={viewNow} doneCounts={doneCounts}
+              states={states} actors={actors} />}
           </div>
           {/* day / night view */}
           <div role="radiogroup" aria-label="Time of day shown on the map"
@@ -100,15 +107,15 @@ export default function ElloraPage() {
             className="absolute bottom-2 left-2 space-y-0.5 text-left text-xs text-[#e8e2d0] hover:brightness-125">
             {ticker.map((e, i) => (
               <span key={`${e.ts}-${i}`} className="block w-fit rounded bg-black/55 px-2 py-0.5" style={{ opacity: 1 - i * 0.2 }}>
-                <span style={{ color: DISTRICTS[e.agent]?.color }}>●</span>{" "}
-                {DISTRICTS[e.agent]?.name.split(" ")[0] ?? e.agent} · {e.type} · {e.detail.slice(0, 48)}
+                <span style={{ color: CREW[e.agent]?.color }}>●</span>{" "}
+                {CREW[e.agent]?.name.split(" ")[0] ?? e.agent} · {e.type} · {e.detail.slice(0, 48)}
               </span>
             ))}
             {ticker.length > 0 && <span className="block w-fit rounded bg-black/55 px-2 py-0.5 text-[#e6c27a]">Full feed →</span>}
           </button>
         </div>
         <div className="border-t border-white/10 bg-[#0a1820] lg:border-l lg:border-t-0">
-          <SidePanel tab={tab} onTab={setTab} selected={selected} onSelect={select}
+          <SidePanel plan={map.plan} tab={tab} onTab={setTab} selected={selected} onSelect={select}
             states={states} doneCounts={doneCounts} actors={actors} />
         </div>
       </div>

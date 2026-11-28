@@ -2,14 +2,14 @@
 title: "Automatically handle MCP rules in IDE"
 source: https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/automatically-handle-mcp-rules-in-ide
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Automatically handle MCP rules in IDE
 
 When this option is enabled, Aikido automatically manages the MCP rule required for LLM and AI usage.
 
-This works together with [Aikido MCP](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp) to ensure AI generated code is scanned by Aikido when using MCP compatible tools.
+This works together with [Aikido MCP](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp.md) to ensure AI generated code is scanned by Aikido when using MCP compatible tools.
 
 #### What this does
 

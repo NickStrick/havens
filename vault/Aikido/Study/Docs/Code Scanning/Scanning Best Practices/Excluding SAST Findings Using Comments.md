@@ -2,12 +2,12 @@
 title: "Excluding SAST Findings Using Comments"
 source: https://help.aikido.dev/code-scanning/scanning-practices/excluding-sast-findings-using-comments
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Excluding SAST Findings Using Comments
 
-It is possible to ignore specific SAST finding using a  `//nosec` comment at the first line or preceding line of the pattern match. By adding this comment, the finding will be ignored in the Aikido feed and marked as _manually suppressed by developer._
+It is possible to ignore specific SAST finding using a `//nosec` comment at the first line or preceding line of the pattern match. By adding this comment, the finding will be ignored in the Aikido feed and marked as *manually suppressed by developer.*
 
 Below you will find some examples of how a NoSQL injection issue can be ignored using comments.
 

@@ -1,6 +1,6 @@
 ---
 generated: ingest_docs
-fetched: 2026-11-08
+fetched: 2026-11-28
 ---
 # Aikido Agent
 

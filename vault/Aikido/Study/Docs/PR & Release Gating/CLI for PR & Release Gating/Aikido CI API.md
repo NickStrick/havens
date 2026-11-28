@@ -2,7 +2,7 @@
 title: "Aikido CI API"
 source: https://help.aikido.dev/pr-and-release-gating/cli-for-pr-and-release-gating/aikido-ci-api
 section: PR & Release Gating
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Aikido CI API
@@ -11,15 +11,15 @@ generated: ingest_docs
 
 The Aikido CI API allows you to start new scans for specific branches in a repo. You’ll be able to poll the state of the scans so you can build a gating mechanism inside your CI/CD platform.
 
-Aikido also allows you to manage specific scans yourself. You can upload your own Checkov SARIF and custom SBOMs directly to Aikido to contribute to a feature branch scan. Custom CI systems such as Jenkins and CircleCI can also upload code coverage reports with the same API token. See [Upload code coverage](https://help.aikido.dev/pr-and-release-gating/cli-for-pr-and-release-gating/aikido-ci-api#upload-code-coverage).
+Aikido also allows you to manage specific scans yourself. You can upload your own Checkov SARIF and custom SBOMs directly to Aikido to contribute to a feature branch scan. Custom CI systems such as Jenkins and CircleCI can also upload code coverage reports with the same API token. See [Upload code coverage](https://help.aikido.dev/pr-and-release-gating/cli-for-pr-and-release-gating/aikido-ci-api.md#upload-code-coverage).
 
-## Authentication <a href="#authentication" id="authentication"></a>
+## Authentication
 
-1. Go to the [CI integration detail page](https://app.aikido.dev/settings/integrations/continuous-integration).
+1. Go to the [CI integration detail page](https://app.aikido.dev/settings/integrations/continuous-integration?regionRedirect=1).
 2. Generate an authentication token and copy. Note that you will only be able to view this token once.
 3. Add the header `X-AIK-API-SECRET` to every request, with the authentication token as its value.
 
-## Start a new feature branch scan <a href="#start-a-new-feature-branch-scan" id="start-a-new-feature-branch-scan"></a>
+## Start a new feature branch scan
 
 This async API kicks off a new feature branch scan on a specific commit.
 
@@ -51,24 +51,24 @@ This async API kicks off a new feature branch scan on a specific commit.
 
 **Required fields:**
 
-* repository\_id: internal GitHub/Gitlab/Bitbucket/.. repository id
-* base\_commit\_id: the base commit (the commit where you branched from for your PR - if unrelated to a PR, commit right before end\_commit\_id)
-* head\_commit\_id: the latest commit we’re scanning (last commit on the branch)
-* branch\_name: the branch name
+- repository_id: internal GitHub/Gitlab/Bitbucket/.. repository id
+- base_commit_id: the base commit (the commit where you branched from for your PR - if unrelated to a PR, commit right before end_commit_id)
+- head_commit_id: the latest commit we’re scanning (last commit on the branch)
+- branch_name: the branch name
 
 **Optional fields:**
 
-* pull\_request\_metadata.url: pull request URL
-* pull\_request\_metadata.title: pull request title
-* self\_managed\_scanners: array of custom scan types (supports `checkov` and `json-sbom`). Defaults to empty array \[].
-* expected\_amount\_json\_sboms: integer of the amount of custom json-sbom uploads we’re waiting for.
-* fail\_on\_dependency\_scan (default `true`): Determines whether Aikido should block on new dependency issues (CVEs)
-* fail\_on\_sast\_scan (default `false`): Determines whether Aikido should block on new SAST issues
-* fail\_on\_iac\_scan (default: `false`): Determines whether Aikido should block on new IaC scans
-* fail\_on\_secrets\_scan (default `false`): Determines whether Aikido should block on new leaked secret issues
-* fail\_on\_malware\_scan (default `false`): Determines whether Aikido should block on new malware issues.
-  * **Note:** this feature is not available to all. Contact Aikido if you want to have it enabled.
-* minimum\_severity (default `CRITICAL`): Determines on which (minimum) severity Aikido should respond with `FAILED`. This value can be one of `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`.
+- pull_request_metadata.url: pull request URL
+- pull_request_metadata.title: pull request title
+- self_managed_scanners: array of custom scan types (supports `checkov` and `json-sbom`). Defaults to empty array [].
+- expected_amount_json_sboms: integer of the amount of custom json-sbom uploads we’re waiting for.
+- fail_on_dependency_scan (default `true`): Determines whether Aikido should block on new dependency issues (CVEs)
+- fail_on_sast_scan (default `false`): Determines whether Aikido should block on new SAST issues
+- fail_on_iac_scan (default: `false`): Determines whether Aikido should block on new IaC scans
+- fail_on_secrets_scan (default `false`): Determines whether Aikido should block on new leaked secret issues
+- fail_on_malware_scan (default `false`): Determines whether Aikido should block on new malware issues.
+  - **Note:** this feature is not available to all. Contact Aikido if you want to have it enabled.
+- minimum_severity (default `CRITICAL`): Determines on which (minimum) severity Aikido should respond with `FAILED`. This value can be one of `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`.
 
 **Response:**
 
@@ -78,7 +78,7 @@ This async API kicks off a new feature branch scan on a specific commit.
 }
 ```
 
-## Poll for feature branch scan status <a href="#poll-for-feature-branch-scan-status" id="poll-for-feature-branch-scan-status"></a>
+## Poll for feature branch scan status
 
 Fetches the current state of a scan. Use a polling mechanism (eg every 5 seconds) to implement gating for CI/CD.
 
@@ -86,11 +86,11 @@ Fetches the current state of a scan. Use a polling mechanism (eg every 5 seconds
 
 **Params:**
 
-* scan\_id (int)
+- scan_id (int)
 
 **Response:**
 
-Example for feature branch _scan in progress_
+Example for feature branch *scan in progress*
 
 ```
 {
@@ -139,7 +139,7 @@ Example for feature branch scan completed
 }
 ```
 
-Example for &#x64;_&#x65;fault branch scan completed_
+Example for d*efault branch scan completed*
 
 ```
 {
@@ -216,7 +216,7 @@ Example for &#x64;_&#x65;fault branch scan completed_
 }
 ```
 
-## Upload custom scan results <a href="#upload-custom-scan-results" id="upload-custom-scan-results"></a>
+## Upload custom scan results
 
 This API can be used to upload your own Checkov SARIF or custom SBOMs generated with Syft. Use the JSON format when generating a Syft SBOM.
 
@@ -224,7 +224,7 @@ This API can be used to upload your own Checkov SARIF or custom SBOMs generated 
 
 **Body:**
 
-Example for _Checkov_
+Example for *Checkov*
 
 ```
 {
@@ -235,7 +235,7 @@ Example for _Checkov_
 }
 ```
 
-Example for _Syft SBOM_
+Example for *Syft SBOM*
 
 ```
 {
@@ -249,14 +249,14 @@ Example for _Syft SBOM_
 
 **Required fields:**
 
-* container\_image\_name: required for json-sbom. This should not include the image tag, only a unique name for the image.
-* payload\_type
-* payload
+- container_image_name: required for json-sbom. This should not include the image tag, only a unique name for the image.
+- payload_type
+- payload
 
 **Optional fields:**
 
-* scan\_id: (retrieved from _Start Scan_). Do not set this if you want the payload to go to the Aikido live feed.
-* repository\_id: internal GitHub/Gitlab/Bitbucket/.. repository id (only required if scan\_id is not set)
+- scan_id: (retrieved from *Start Scan*). Do not set this if you want the payload to go to the Aikido live feed.
+- repository_id: internal GitHub/Gitlab/Bitbucket/.. repository id (only required if scan_id is not set)
 
 **Response:**
 
@@ -266,11 +266,11 @@ Example for _Syft SBOM_
 }
 ```
 
-## Upload code coverage <a href="#upload-code-coverage" id="upload-code-coverage"></a>
+## Upload code coverage
 
 Custom CI such as Jenkins and CircleCI can upload [LCOV](https://github.com/linux-test-project/lcov) or [Cobertura](https://cobertura.github.io/cobertura/) coverage reports with the same `X-AIK-API-SECRET` token.
 
-Use the [Aikido CI API client](https://www.npmjs.com/package/@aikidosec/ci-api-client) `upload-coverage` command. Run it from a checked-out repository after tests write the report. The client reads the coverage files and source metadata, then sends them to Aikido. See [Code Coverage](https://help.aikido.dev/code-quality/code-coverage) for how uploads appear in Aikido.
+Use the [Aikido CI API client](https://www.npmjs.com/package/@aikidosec/ci-api-client) `upload-coverage` command. Run it from a checked-out repository after tests write the report. The client reads the coverage files and source metadata, then sends them to Aikido. See [Code Coverage](https://help.aikido.dev/code-quality/code-coverage.md) for how uploads appear in Aikido.
 
 ```sh
 $ aikido-api-client upload-coverage \
@@ -284,4 +284,4 @@ $ aikido-api-client upload-coverage \
 
 `repository_id` is the Git provider repository id, the same id used by the other endpoints on this page. Pass more than one path to `--file-paths` to merge LCOV and Cobertura reports from separate packages or jobs.
 
-Each upload replaces coverage for that repository and branch. In a monorepo, pass every app's report on each run. If you skip unchanged apps, include their latest reports in that same command. See [Monorepos That Test Only Changed Paths](https://help.aikido.dev/code-quality/code-coverage/monorepos-that-test-only-changed-paths).
+Each upload replaces coverage for that repository and branch. In a monorepo, pass every app's report on each run. If you skip unchanged apps, include their latest reports in that same command. See [Monorepos That Test Only Changed Paths](https://help.aikido.dev/code-quality/code-coverage/monorepos-that-test-only-changed-paths.md).

@@ -2,7 +2,7 @@
 title: "Playbooks"
 source: https://help.aikido.dev/zen-firewall/zen-features/playbooks
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Playbooks
@@ -19,11 +19,11 @@ A playbook reads as one sentence: **Attack wave detected → Block IP for 30 min
 4. Under **Configure**, pick the action and how long it should last.
 5. Click **Create Playbook**.
 
-![Create Playbook dialog with a When trigger and a Configure action.](https://help.aikido.dev/_assets/2368e939f150/Screenshot-2026-09-07-at-16.55.26.png)
+![Create Playbook dialog with a When trigger and a Configure action.](https://help.aikido.dev/_assets/404d816eb436/Screenshot-2026-09-07-at-16.55.26.png)
 
 The playbook is active as soon as you create it.
 
-![Playbooks tab listing an active playbook that blocks an IP for 30 minutes after an attack wave.](https://help.aikido.dev/_assets/c0d160a24b20/Screenshot-2026-09-07-at-16.55.18.png)
+![Playbooks tab listing an active playbook that blocks an IP for 30 minutes after an attack wave.](https://help.aikido.dev/_assets/a4397b8d3988/Screenshot-2026-09-07-at-16.55.18.png)
 
 ## Events
 
@@ -35,7 +35,8 @@ Report events from your application code with `track`, so playbooks can react to
 
 Call `track` with an event name wherever that event happens in your request handling:
 
-**Node.js**
+#### Node.js
+
 ```javascript
 const Zen = require("@aikidosec/firewall");
 
@@ -43,7 +44,8 @@ const Zen = require("@aikidosec/firewall");
 Zen.track("your.event_name");
 ```
 
-**Python**
+#### Python
+
 ```python
 from aikido_zen import track
 
@@ -51,19 +53,22 @@ from aikido_zen import track
 track("your.event_name")
 ```
 
-**Go**
+#### Go
+
 ```go
 // Inside any HTTP handler, pass the request context
 zen.Track(r.Context(), "your.event_name")
 ```
 
-**Ruby**
+#### Ruby
+
 ```ruby
 # Inside any request, for example a Rails controller action
 Aikido::Zen.track("your.event_name")
 ```
 
-**PHP**
+#### PHP
+
 ```php
 // Inside any request handler
 if (extension_loaded('aikido')) {
@@ -71,7 +76,8 @@ if (extension_loaded('aikido')) {
 }
 ```
 
-**.NET**
+#### .NET
+
 ```csharp
 // ASP.NET Core: using Aikido.Zen.DotNetCore;
 // ASP.NET Framework: using Aikido.Zen.DotNetFramework;
@@ -84,13 +90,13 @@ Event names can use any format. We recommend lowercase, dot-separated names such
 
 After you add `track`, trigger the event once. It then shows up as an event you can pick when you create a playbook. Calling `track` on its own does not block anything.
 
-Zen picks up the IP address from the request, so you only pass the event name. If you [set the current user](https://help.aikido.dev/zen-firewall/zen-features/blocking-users-with-zen-firewall) before calling `track`, Zen includes the user too. You can then build a playbook like **`coupon.invalid` 10 times in 5 minutes → Block IP for 1 hour**. The count is per IP, not across your whole app.
+Zen picks up the IP address from the request, so you only pass the event name. If you [set the current user](https://help.aikido.dev/zen-firewall/zen-features/blocking-users-with-zen-firewall.md) before calling `track`, Zen includes the user too. You can then build a playbook like **`coupon.invalid` 10 times in 5 minutes → Block IP for 1 hour**. The count is per IP, not across your whole app.
 
 ### Built-in events
 
-**Attack wave detected.** An IP is systematically probing your app, for example scanning for `.env` files or hidden directories. See [Attack Wave Protection](https://help.aikido.dev/zen-firewall/zen-features/attack-wave-protection) for how Zen detects this.
+**Attack wave detected.** An IP is systematically probing your app, for example scanning for `.env` files or hidden directories. See [Attack Wave Protection](https://help.aikido.dev/zen-firewall/zen-features/attack-wave-protection.md) for how Zen detects this.
 
-**Injection attack detected.** User input tried to exploit your app through SQL injection, command injection, path traversal, or server-side request forgery (SSRF). See [How Does Zen Work?](https://help.aikido.dev/zen-firewall/how-does-zen-work) for how Zen detects this.
+**Injection attack detected.** User input tried to exploit your app through SQL injection, command injection, path traversal, or server-side request forgery (SSRF). See [How Does Zen Work?](https://help.aikido.dev/zen-firewall/how-does-zen-work.md) for how Zen detects this.
 
 ## Actions
 
@@ -98,18 +104,18 @@ Zen picks up the IP address from the request, so you only pass the event name. I
 
 Temporary blocks expire on their own. When a block expires, Zen also resets the event count for that IP, so the playbook starts from zero again.
 
-Playbooks never block IPs on your [bypass list](https://help.aikido.dev/zen-firewall/zen-features/bypassed-ips).
+Playbooks never block IPs on your [bypass list](https://help.aikido.dev/zen-firewall/zen-features/bypassed-ips.md).
 
 ## See what a playbook did
 
 The **Activity** view on the Playbooks tab logs every action a playbook took: when it happened, which playbook fired, the IP it targeted, and how much of the block is left. Use the dropdown to filter by playbook.
 
-Blocks made by a playbook also show up as **Playbook rule** in [Why is this IP blocked?](https://help.aikido.dev/zen-firewall/miscellaneous/why-is-this-ip-blocked)
+Blocks made by a playbook also show up as **Playbook rule** in [Why is this IP blocked?](https://help.aikido.dev/zen-firewall/miscellaneous/why-is-this-ip-blocked.md)
 
 ## Turn a playbook off, edit, or delete it
 
 Use the actions menu on the right of a playbook row:
 
-* **Disable Playbook** stops it from taking action. Existing blocks stay in place.
-* **Edit Playbook** changes the event, action, or duration.
-* **Remove Playbook** deletes it.
+- **Disable Playbook** stops it from taking action. Existing blocks stay in place.
+- **Edit Playbook** changes the event, action, or duration.
+- **Remove Playbook** deletes it.

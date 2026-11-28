@@ -2,7 +2,7 @@
 title: "Support for Dependency Scanning by Language (SCA)"
 source: https://help.aikido.dev/code-scanning/scanning-practices/support-for-dependency-scanning-by-language
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Support for Dependency Scanning by Language (SCA)
@@ -13,21 +13,21 @@ Below is a table of supported languages and their respective lockfiles. We recom
 
 We scan for lockfiles both in the root as in all subfolders.
 
-| Language                        | Lockfiles scanned                                                                                                                                                     |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <p>JavaScript<br>TypeScript</p> | <p>npm-shrinkwrap.json</p><p>package-lock.json</p><p>yarn.lock</p><p>pnpm-lock.yaml</p><p>pnpm-lock.yml</p><p>bun.lock</p><p>deno.lock</p><p>libman.json</p>          |
-| PHP                             | composer.lock                                                                                                                                                         |
-| Java                            | <p>gradle.lockfile</p><p>build.gradle</p><p>pom.xml</p><p>.jar</p><p>.war</p><p>.ear<br>ivy.xml</p>                                                                   |
-| Swift                           | <p>Package.resolved</p><p>Podfile.lock</p>                                                                                                                            |
-| Go                              | go.mod                                                                                                                                                                |
-| Python                          | <p>Pipfile.lock</p><p>poetry.lock</p><p>uv.lock</p><p>pdm.lock</p><p>requirements.txt</p><p>requirements.lock</p><p>Conda: requirements.yml</p>                       |
-| .NET                            | <p>.csproj</p><p>.deps.json</p><p>packages.lock.json</p><p>packages.config</p><p>Packages.props<br>paket.lock</p>                                                     |
-| Ruby                            | gemfile.lock                                                                                                                                                          |
-| Rust                            | <p>cargo.lock</p><p>cargo.toml</p>                                                                                                                                    |
-| Kotlin                          | build.gradle.kts, gradle.lockfile                                                                                                                                     |
-| Dart                            | pubspec.lock                                                                                                                                                          |
-| Elixir                          | mix.lock                                                                                                                                                              |
-| C/C++                           | <p>conan.lock</p><p>vcpkg.json</p><p>Lockfileless C/C++ dependencies (<a href="https://help.aikido.dev/doc/cc-lockfile-less-scanning/doczSgARAloY">more info</a>)</p> |
-| Scala                           | <p>build.sbt</p><p>plugins.sbt</p><p>dependencies.scala</p><p>libraries.scala</p><p>.sbt.lock</p>                                                                     |
-| Clojure                         | <p>deps.edn<br>project.clj</p>                                                                                                                                        |
-| Unity UPM                       | packages-lock.json (Aikido only scans and imports UPM packages fetched from NPM)                                                                                      |
+| Language | Lockfiles scanned |
+| --- | --- |
+| JavaScript TypeScript | npm-shrinkwrap.json package-lock.json yarn.lock pnpm-lock.yaml pnpm-lock.yml bun.lock deno.lock libman.json |
+| PHP | composer.lock |
+| Java | gradle.lockfile build.gradle pom.xml .jar .war .ear ivy.xml |
+| Swift | Package.resolved Podfile.lock |
+| Go | go.mod |
+| Python | Pipfile.lock poetry.lock uv.lock pdm.lock requirements.txt requirements.lock Conda: requirements.yml |
+| .NET | .csproj .deps.json packages.lock.json packages.config Packages.props paket.lock |
+| Ruby | gemfile.lock |
+| Rust | cargo.lock cargo.toml |
+| Kotlin | build.gradle.kts, gradle.lockfile |
+| Dart | pubspec.lock |
+| Elixir | mix.lock |
+| C/C++ | conan.lock vcpkg.json Lockfileless C/C++ dependencies ([more info](https://help.aikido.dev/doc/cc-lockfile-less-scanning/doczSgARAloY)) |
+| Scala | build.sbt plugins.sbt dependencies.scala libraries.scala .sbt.lock |
+| Clojure | deps.edn project.clj |
+| Unity UPM | packages-lock.json (Aikido only scans and imports UPM packages fetched from NPM) |

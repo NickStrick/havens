@@ -7,29 +7,32 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 // own layer (fast, briefly soft); when it settles, it is redrawn sharp at the new scale.
 // Camera updates skip React entirely: they write the transform straight to the element.
 
-/** The whole map at 1x, in map units. */
-export const BASE = { x: -560, y: -330, w: 1120, h: 660 };
-export const MIN_ZOOM = 1, MAX_ZOOM = 3.5;
+/** A box in map units. The whole map is shown at zoom 1. */
+export type Box = { x: number; y: number; w: number; h: number };
+export const MIN_ZOOM = 1;
+const CLOSEST = 300;      // at most zoom, the view is this many map units wide (a district fills it)
 const DRAG_PX = 4;        // a press that moves less than this is still a click
 const EASE_MS = 90;       // zoom easing time constant
 const SETTLE_MS = 160;    // quiet time before the map is redrawn sharp
 
 type Cam = { z: number; cx: number; cy: number }; // zoom and the map point at the center of the view
-const HOME: Cam = { z: 1, cx: BASE.x + BASE.w / 2, cy: BASE.y + BASE.h / 2 };
+/** Most zoom for a map: close enough that the view is CLOSEST map units across. */
+export const maxZoom = (base: Box) => Math.max(2, base.w / CLOSEST);
 const reduceMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** Keep the zoom in range and the view inside the map. */
-function clamp({ z, cx, cy }: Cam): Cam {
-  const zz = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z));
-  const w = BASE.w / zz, h = BASE.h / zz;
-  const lim = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-  return { z: zz, cx: lim(cx, BASE.x + w / 2, BASE.x + BASE.w - w / 2), cy: lim(cy, BASE.y + h / 2, BASE.y + BASE.h - h / 2) };
+function clamp({ z, cx, cy }: Cam, base: Box): Cam {
+  const zz = Math.min(maxZoom(base), Math.max(MIN_ZOOM, z));
+  const w = base.w / zz, h = base.h / zz;
+  const lim = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
+  return { z: zz, cx: lim(cx, base.x + w / 2, base.x + base.w - w / 2), cy: lim(cy, base.y + h / 2, base.y + base.h - h / 2) };
 }
 
 /** The camera itself: a plain object that owns the two elements and writes their style. */
 class Camera {
-  private cam: Cam = HOME;      // what is on screen
-  private target: Cam = HOME;   // where the camera is easing to
+  private cam: Cam;             // what is on screen
+  private target: Cam;          // where the camera is easing to
+  private home: Cam;            // the opening view: the town
   private size = { w: 0, h: 0 };
   private raf: number | null = null;
   private settle: ReturnType<typeof setTimeout> | null = null;
@@ -37,10 +40,20 @@ class Camera {
   private swallowClick = false;
   private ro: ResizeObserver;
 
-  constructor(private box: HTMLDivElement, private world: HTMLDivElement, private onSettle: (z: number) => void) {
+  constructor(private box: HTMLDivElement, private world: HTMLDivElement, private base: Box, private focus: Box,
+    private onSettle: (z: number) => void) {
+    this.home = this.cam = this.target = { z: 1, cx: focus.x + focus.w / 2, cy: focus.y + focus.h / 2 };
+    let first = true;
     this.ro = new ResizeObserver(([e]) => {
       this.size = { w: e.contentRect.width, h: e.contentRect.height };
-      this.cam = this.target = clamp(this.target);
+      if (first && this.size.w && this.size.h) { // open on the town, framed with a little room around it
+        first = false;
+        const fit = Math.min(this.size.w / this.focus.w, this.size.h / this.focus.h) / this.fitScale();
+        this.home = clamp({ ...this.home, z: fit }, this.base);
+        this.target = this.home;
+        this.onSettle(this.home.z);
+      }
+      this.cam = this.target = clamp(this.target, this.base);
       this.apply();
     });
     this.ro.observe(box);
@@ -54,11 +67,17 @@ class Camera {
     if (this.settle) clearTimeout(this.settle);
   }
 
+  /** Screen px per map unit at zoom 1 (the whole map fits). */
+  private fitScale() {
+    const { w, h } = this.size;
+    return w && h ? Math.min(w / this.base.w, h / this.base.h) : 1;
+  }
+
   /** Screen scale (px per map unit) and offset for a camera. */
   private frame(c: Cam) {
     const { w, h } = this.size;
-    const s = (w && h ? Math.min(w / BASE.w, h / BASE.h) : 1) * c.z;
-    return { s, tx: w / 2 - (c.cx - BASE.x) * s, ty: h / 2 - (c.cy - BASE.y) * s };
+    const s = this.fitScale() * c.z;
+    return { s, tx: w / 2 - (c.cx - this.base.x) * s, ty: h / 2 - (c.cy - this.base.y) * s };
   }
 
   private apply() {
@@ -93,7 +112,7 @@ class Camera {
   }
 
   private goTo(next: Cam, smooth = true) {
-    this.target = clamp(next);
+    this.target = clamp(next, this.base);
     if (!smooth || reduceMotion()) {
       if (this.raf !== null) { cancelAnimationFrame(this.raf); this.raf = null; }
       this.cam = this.target;
@@ -106,20 +125,23 @@ class Camera {
   private toMap(clientX: number, clientY: number) {
     const r = this.box.getBoundingClientRect();
     const { s, tx, ty } = this.frame(this.cam);
-    return { x: BASE.x + (clientX - r.left - tx) / s, y: BASE.y + (clientY - r.top - ty) / s };
+    return { x: this.base.x + (clientX - r.left - tx) / s, y: this.base.y + (clientY - r.top - ty) / s };
   }
 
   /** Zoom by `f` toward a screen point (the view center if omitted). */
   zoomBy(f: number, clientX?: number, clientY?: number) {
     const t = this.target;
-    const z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, t.z * f));
+    const z = Math.min(maxZoom(this.base), Math.max(MIN_ZOOM, t.z * f));
     if (clientX === undefined || clientY === undefined) return this.goTo({ ...t, z });
     const at = this.toMap(clientX, clientY), k = t.z / z;
     this.goTo({ z, cx: at.x - (at.x - t.cx) * k, cy: at.y - (at.y - t.cy) * k });
   }
 
   panBy(dx: number, dy: number) { this.goTo({ ...this.target, cx: this.target.cx + dx, cy: this.target.cy + dy }); }
-  reset() { this.goTo(HOME); }
+  /** Back to the town. */
+  reset() { this.goTo(this.home); }
+  /** The whole map. */
+  overview() { this.goTo({ z: 1, cx: this.base.x + this.base.w / 2, cy: this.base.y + this.base.h / 2 }); }
 
   private onWheel = (e: WheelEvent) => {
     e.preventDefault();
@@ -156,7 +178,7 @@ class Camera {
   key(e: React.KeyboardEvent) {
     const step = 60 / this.target.z;
     const keys: Record<string, () => void> = {
-      "+": () => this.zoomBy(1.25), "=": () => this.zoomBy(1.25), "-": () => this.zoomBy(0.8), "0": () => this.reset(),
+      "+": () => this.zoomBy(1.25), "=": () => this.zoomBy(1.25), "-": () => this.zoomBy(0.8), "0": () => this.reset(), "9": () => this.overview(),
       ArrowLeft: () => this.panBy(-step, 0), ArrowRight: () => this.panBy(step, 0),
       ArrowUp: () => this.panBy(0, -step), ArrowDown: () => this.panBy(0, step),
     };
@@ -164,16 +186,17 @@ class Camera {
   }
 }
 
-/** Camera for the map: spread `bind` and `onKeyDown` onto the container. */
-export function useCamera(container: RefObject<HTMLDivElement | null>, world: RefObject<HTMLDivElement | null>) {
+/** Camera for the map: spread `bind` and `onKeyDown` onto the container. `base` is the whole map,
+ *  `focus` the opening view. Pass stable objects: a new map builds a new camera. */
+export function useCamera(container: RefObject<HTMLDivElement | null>, world: RefObject<HTMLDivElement | null>, base: Box, focus: Box) {
   const [zoom, setZoom] = useState(1); // for the controls; updated when the camera settles
   const cam = useRef<Camera | null>(null);
   useEffect(() => {
     if (!container.current || !world.current) return;
-    const c = new Camera(container.current, world.current, setZoom);
+    const c = new Camera(container.current, world.current, base, focus, setZoom);
     cam.current = c;
     return () => { c.destroy(); cam.current = null; };
-  }, [container, world]);
+  }, [container, world, base, focus]);
 
   const bind = {
     onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => cam.current?.down(e),
@@ -187,5 +210,6 @@ export function useCamera(container: RefObject<HTMLDivElement | null>, world: Re
     onKeyDown: (e: React.KeyboardEvent) => cam.current?.key(e),
     zoomBy: (f: number) => cam.current?.zoomBy(f),
     reset: () => cam.current?.reset(),
+    overview: () => cam.current?.overview(),
   };
 }

@@ -2,15 +2,14 @@
 title: "Fetch Pull Request Comments"
 source: https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/fetch-pull-request-comments
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Fetch Pull Request Comments
 
 The `aikido-mcp-comments` skill lets your AI agent read comments that are already posted on a pull request (PR) or GitLab merge request: CI bot results, review feedback, and Aikido's own scan-result comment. The agent fetches them with your source control CLI (`gh`, `glab` or `az`), not with the Aikido MCP server.
 
-> [!info]
-> The Aikido plugins for Claude Code, Cursor and Codex already include this skill. Use this page for any other agent.
+> **Note:** The Aikido plugins for Claude Code, Cursor and Codex already include this skill. Use this page for any other agent.
 
 ## Install with the skills CLI
 
@@ -24,13 +23,13 @@ npx skills add AikidoSec/aikido-skills --skill aikido-mcp-comments -g
 
 ## Install manually
 
-### Create the skill folder
+### Step 1: Create the skill folder
 
 ```shell
 mkdir -p ~/.agents/skills/aikido-mcp-comments
 ```
 
-### Download the skill files
+### Step 2: Download the skill files
 
 The skill has two files: `SKILL.md` with the instructions and `reference.md` with the commands for each platform.
 
@@ -41,18 +40,18 @@ curl -fsSL "https://raw.githubusercontent.com/AikidoSec/aikido-skills/main/skill
   -o ~/.agents/skills/aikido-mcp-comments/reference.md
 ```
 
-### Restart your agent
+### Step 3: Restart your agent
 
 Restart the agent so it loads the new skill. To update the skill later, run the download commands again.
 
 ## Example prompts
 
-* "What did Aikido say on this PR?"
-* "Summarize the comments on `org/repo#123`"
-* "What did CI report on my merge request?"
+- "What did Aikido say on this PR?"
+- "Summarize the comments on `org/repo#123`"
+- "What did CI report on my merge request?"
 
 ## Related
 
-[using-aikido-mcp.md](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/using-aikido-mcp)
+- [Using Aikido MCP](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/using-aikido-mcp.md): The tools the Aikido MCP server exposes, and example prompts for asking your agent to use them.
 
-[README.md](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp)
+- [AI Coding Assistants (MCP)](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp.md)

@@ -1,6 +1,6 @@
 ---
 generated: ingest_docs
-fetched: 2026-11-08
+fetched: 2026-11-28
 ---
 # Getting started
 
@@ -40,7 +40,7 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
 - [[Assign Team Responsibilities with Code Owners]]
 - [[Bitbucket Cloud- Assigning Repositories to Teams via Projects]]
 - [[Which Aikido product for what-]]
-- Manage Findings
+- [[Manage Findings]]
   - [[Manage Findings/Aikido Security Checks|Aikido Security Checks]]
   - [[Manage Findings/Approval Inbox for Ignored and Snoozed Issues|Approval Inbox for Ignored and Snoozed Issues]]
   - [[Manage Findings/Display License Issues in Feed|Display License Issues in Feed]]
@@ -55,10 +55,12 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Manage Findings/What Does -No Fix- Mean|What Does -No Fix- Mean]]
   - [[Manage Findings/Why Was an Issue Marked as Solved|Why Was an Issue Marked as Solved]]
 - [[Task Management Tools]]
+  - [[Task Management Tools/Advanced Functionalities|Advanced Functionalities]]
   - [[Task Management Tools/Auto-Close Jira Tasks When Aikido Issues Are Resolved - Ignored|Auto-Close Jira Tasks When Aikido Issues Are Resolved - Ignored]]
   - [[Task Management Tools/Auto-Close Linear Tasks When Aikido Issues Are Resolved - Ignored|Auto-Close Linear Tasks When Aikido Issues Are Resolved - Ignored]]
   - [[Task Management Tools/Link Existing Tasks|Link Existing Tasks]]
   - [[Task Management Tools/Smart Issue Routing- Map Teams or Repositories to Projects in Your Task Manager|Smart Issue Routing- Map Teams or Repositories to Projects in Your Task Manager]]
+  - [[Task Management Tools/All Supported Task Trackers|All Supported Task Trackers]]
   - [[Task Management Tools/Asana|Asana]]
   - [[Task Management Tools/Azure DevOps Boards|Azure DevOps Boards]]
   - [[Task Management Tools/ClickUp|ClickUp]]
@@ -76,7 +78,7 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Task Management Tools/Allowing IP Addresses for Issue-Task Tracker Integrations|Allowing IP Addresses for Issue-Task Tracker Integrations]]
   - [[Task Management Tools/Map Aikido Data to Jira Custom Fields|Map Aikido Data to Jira Custom Fields]]
   - [[Task Management Tools/Troubleshoot Jira Task Creation- Set Up Default Issue Types|Troubleshoot Jira Task Creation- Set Up Default Issue Types]]
-- Chat & Alerts
+- [[Chat & Alerts]]
   - [[Chat & Alerts/Email Forwarding|Email Forwarding]]
   - [[Chat & Alerts/Microsoft Teams Notifications|Microsoft Teams Notifications]]
   - [[Chat & Alerts/Send Alerts to Multiple Slack Channels|Send Alerts to Multiple Slack Channels]]
@@ -85,3 +87,5 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
 - [[Reachability Analysis]]
   - [[Reachability Analysis/Introduction to Reachability Analysis|Introduction to Reachability Analysis]]
   - [[Reachability Analysis/Reachability Analysis Examples in Aikido|Reachability Analysis Examples in Aikido]]
+- [[Setup Checklist for Your First Week]]
+- [[GitLab Self-Managed Integration- Authentication and User Management]]

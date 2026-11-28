@@ -2,7 +2,7 @@
 title: "How Does Zen Work-"
 source: https://help.aikido.dev/zen-firewall/how-does-zen-work
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # How Does Zen Work?
@@ -25,10 +25,10 @@ Zen cannot defend against distributed denial of service attacks (DDoS), because 
 
 Zen also includes features beyond what many traditional firewalls offer:
 
-* **Bot and IP blocking** – While firewalls can block bots, setting up advanced bot filtering can be complicated. Zen makes it easy to block requests from bots, known threat actors, and Tor, as well as restrict access by country or continent when required for legal or business reasons.
-* **User-aware rate limiting** – Firewalls offer a way to rate limit by IP address. Zen can rate limit based on the actual user and also provides a method to set the rate limiting group ID. For example, a B2B SaaS can rate limit endpoints by customer account rather than individual user or IP.
-* **Automatic API documentation** – Zen samples live traffic to generate an OpenAPI specification, which can then be used in the Aikido platform for scanning and testing your API.
-* **AI model tracking** – If you make calls to large language models, Zen can track input and output tokens to estimate usage and cost across different providers and models.
+- **Bot and IP blocking** – While firewalls can block bots, setting up advanced bot filtering can be complicated. Zen makes it easy to block requests from bots, known threat actors, and Tor, as well as restrict access by country or continent when required for legal or business reasons.
+- **User-aware rate limiting** – Firewalls offer a way to rate limit by IP address. Zen can rate limit based on the actual user and also provides a method to set the rate limiting group ID. For example, a B2B SaaS can rate limit endpoints by customer account rather than individual user or IP.
+- **Automatic API documentation** – Zen samples live traffic to generate an OpenAPI specification, which can then be used in the Aikido platform for scanning and testing your API.
+- **AI model tracking** – If you make calls to large language models, Zen can track input and output tokens to estimate usage and cost across different providers and models.
 
 ### Simple to install and maintain
 

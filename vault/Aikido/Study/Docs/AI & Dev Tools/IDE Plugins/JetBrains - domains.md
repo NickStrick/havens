@@ -2,47 +2,45 @@
 title: "JetBrains - domains"
 source: https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity/jetbrains-domains
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # JetBrains - domains
 
 To function correctly, the IDE must be able to access the following domains over HTTPS (port 443):
 
-* `*.aikido.dev`
+- `*.aikido.dev`
 
-\
 **Optional domains**
 
 For IaC scanning:
 
-* `github.com`
+- `github.com`
 
 For Aikido Expansion Pack usage
 
-* `device-protection.aikido.help`
-* `raw.githubusercontent.com`
+- `device-protection.aikido.help`
+- `raw.githubusercontent.com`
 
 For dependency scanning
 
-* `static-binaries.aikido.dev`
-* `mirror.gcr.io` / `ghcr.io` or `static-cve.aikido.dev` when `Download From Aikido Domain` is enabled in the IDE settings
+- `static-binaries.aikido.dev`
+- `mirror.gcr.io` / `ghcr.io` or `static-cve.aikido.dev` when `Download From Aikido Domain` is enabled in the IDE settings
 
 Links to help docs:
 
-* `help.aikido.dev`
+- `help.aikido.dev`
 
 Analytics
 
-* `product.aikido.dev`. Can be disabled by disabling `Aikido Telemetry > Send Usage Statistics` in the IDE settings.
+- `product.aikido.dev`. Can be disabled by disabling `Aikido Telemetry > Send Usage Statistics` in the IDE settings.
 
 **If you cannot use wildcards:**
 
 Where `*.aikido.dev` is not accepted, the wildcard expands to a small, fixed set of hosts (additional to the ones mentioned above):
 
-| Host                                  | When                |
-| ------------------------------------- | ------------------- |
+| Host | When |
+| --- | --- |
 | `ide.aikido.dev` and `app.aikido.dev` | EU region (default) |
-| `app.us.aikido.dev`                   | US region           |
-| `app.au.aikido.dev`                   | Australia region    |
-| `app.me.aikido.dev`                   | Middle East region  |
+| `app.us.aikido.dev` | US region |
+| `app.au.aikido.dev` | Australia region |

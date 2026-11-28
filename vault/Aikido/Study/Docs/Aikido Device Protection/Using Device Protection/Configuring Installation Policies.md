@@ -2,7 +2,7 @@
 title: "Configuring Installation Policies"
 source: https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/configuring-installation-policies
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Configuring Installation Policies
@@ -11,25 +11,26 @@ You can set installation policies for each ecosystem independently. This lets yo
 
 ## Accessing policy settings
 
-Go to [Device Protection and open the Settings tab](https://app.aikido.dev/endpoint-protection/settings). You will see a list of all supported ecosystems with their current policy status. Click on any ecosystem to configure its settings.
-
-<figure><img src="https://help.aikido.dev/_assets/090b185a24c4/Screenshot-2026-04-09-at-12.34.40.png" alt=""><figcaption></figcaption></figure>
+Go to [Device Protection and open the Settings tab](https://app.aikido.dev/endpoint-protection/settings?regionRedirect=1). You will see a list of all supported ecosystems with their current policy status. Click on any ecosystem to configure its settings.
 
 ## How Aikido decides to block or allow a package
 
 When a package is installed, Aikido checks it against a set of rules in order. The first rule that matches decides the outcome.
 
-<table data-full-width="true"><thead><tr><th width="102">Priority</th><th>Rule</th><th>Outcome</th></tr></thead><tbody><tr><td>1</td><td>Package is identified as <strong>malware</strong></td><td>Always <mark style="color:$danger;">blocked</mark>. No exceptions.</td></tr><tr><td>2</td><td>Your group has an exception that <strong>blocks</strong> this package</td><td><mark style="color:$danger;">Blocked</mark></td></tr><tr><td>3</td><td>Your group has an exception that <strong>allows</strong> this package, or an admin previously approved it</td><td><mark style="color:$success;">Allowed</mark></td></tr><tr><td>4</td><td><strong>Block All Installs</strong> is enabled for this ecosystem</td><td><mark style="color:$danger;">Blocked</mark></td></tr><tr><td>5</td><td><strong>Force Requests</strong> is enabled and the package has not been requested yet (or was previously denied)</td><td>Held for <mark style="color:orange;">approval</mark>. The person on the device requests access, and that request goes to the Inbox.</td></tr><tr><td>6</td><td>No rules match</td><td><mark style="color:$success;">Allowed</mark></td></tr></tbody></table>
+| Priority | Rule | Outcome |
+| --- | --- | --- |
+| 1 | Package is identified as **malware** | Always blocked. No exceptions. |
+| 2 | Your group has an exception that **blocks** this package | Blocked |
+| 3 | Your group has an exception that **allows** this package, or an admin previously approved it | Allowed |
+| 4 | **Block All Installs** is enabled for this ecosystem | Blocked |
+| 5 | **Force Requests** is enabled and the package has not been requested yet (or was previously denied) | Held for approval. The person on the device requests access, and that request goes to the Inbox. |
+| 6 | No rules match | Allowed |
 
-> [!info]
-> Group exceptions always take priority over default settings. If you're unsure why an install was blocked or allowed, check your group exceptions first.
+> **Note:** Group exceptions always take priority over default settings. If you're unsure why an install was blocked or allowed, check your group exceptions first.
 
 ## Available controls
 
-> [!warning]
-> It can take up to 10 minutes for changes to sync to all devices
-
-<figure><img src="https://help.aikido.dev/_assets/72387f214797/image-4-1.png" alt=""><figcaption></figcaption></figure>
+> **Warning:** It can take up to 10 minutes for changes to sync to all devices
 
 ### Block All Installs
 
@@ -43,8 +44,7 @@ When enabled, team members cannot install new packages on their own. Instead, th
 
 This is a good middle ground when you want oversight without completely blocking installs.
 
-> [!info]
-> **Skills are an exception.** Block All Installs and Force Requests do not apply to Skills. Skills are hosted on GitHub rather than a dedicated registry Aikido can isolate, so there is no way to block or hold skill installs without blocking or force-requesting all GitHub traffic.
+> **Note:** **Skills are an exception.** Block All Installs and Force Requests do not apply to Skills. Skills are hosted on GitHub rather than a dedicated registry Aikido can isolate, so there is no way to block or hold skill installs without blocking or force-requesting all GitHub traffic.
 
 ### Minimum Package Age
 
@@ -52,7 +52,7 @@ Sets how long a package must have existed before it can be installed. For exampl
 
 This helps protect against supply chain attacks, where an attacker publishes malicious code to a public registry and tries to get people to install it before the community can flag it.
 
-Versions that fix a **critical** vulnerability are allowed through even when they are too new, provided Aikido scanned them and found no malware. See [Minimum Package Age & Version Fallback](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/minimum-package-age-fallback#critical-security-fixes) for what happens when a version is too new.
+Versions that fix a **critical** vulnerability are allowed through even when they are too new, provided Aikido scanned them and found no malware. See [Minimum Package Age & Version Fallback](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/minimum-package-age-fallback.md#critical-security-fixes) for what happens when a version is too new.
 
 ## Exceptions
 
@@ -65,18 +65,15 @@ Exceptions let you override your default policies for specific packages or user 
 3. Scroll down to the **Exceptions** section.
 4. Click **Add Exception**.
 
-<figure><img src="https://help.aikido.dev/_assets/555646aeda83/Screenshot-2026-08-12-at-14.03.39.png" alt="" width="375"><figcaption></figcaption></figure>
-
 In the **Add Package** dialog you set:
 
-* **Package Name**: the package this exception applies to. Use `*` to match any substring, so `@yourorg/*` matches every package under the `@yourorg` scope.
-* **Status**: whether the package is **Blocked** or **Allowed**.
-* Age limit: **Standard age limit (48 hours)**, **Allow all versions (no age limit)**, or **Custom age limit** to set your own.
-* **Permission Group**: the group this exception applies to.
+- **Package Name**: the package this exception applies to. Use `*` to match any substring, so `@yourorg/*` matches every package under the `@yourorg` scope.
+- **Status**: whether the package is **Blocked** or **Allowed**.
+- Age limit: **Standard age limit (48 hours)**, **Allow all versions (no age limit)**, or **Custom age limit** to set your own.
+- **Permission Group**: the group this exception applies to.
 
-> [!warning]
-> Package identifiers vary by ecosystem. [Double-check the correct identifier before adding an exception](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/package-identifiers).
+> **Warning:** Package identifiers vary by ecosystem. [Double-check the correct identifier before adding an exception](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/package-identifiers.md).
 
 ### Use cases
 
-* **Removing the minimum package age**: add a new exception and set the age limit to **Allow all versions (no age limit)**
+- **Removing the minimum package age**: add a new exception and set the age limit to **Allow all versions (no age limit)**

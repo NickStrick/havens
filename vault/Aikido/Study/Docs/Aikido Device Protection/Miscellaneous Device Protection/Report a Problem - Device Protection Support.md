@@ -2,7 +2,7 @@
 title: "Report a Problem - Device Protection Support"
 source: https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/endpoint-information-for-support
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Report a Problem / Device Protection Support
@@ -13,8 +13,6 @@ When contacting Aikido Support about Aikido Device Protection, please include th
 
 The easiest way to send diagnostics is directly from the app. Aikido will automatically attach agent diagnostics data (never personal data, deleted after debugging).
 
-<figure><img src="https://help.aikido.dev/_assets/f3be2edaec5a/Screenshot-2026-08-18-at-14.22.41.png" alt=""><figcaption></figcaption></figure>
-
 1. Open the Aikido Endpoint Protection app
 2. Go to the **Help** tab
 3. Click **Report A Problem**
@@ -22,21 +20,36 @@ The easiest way to send diagnostics is directly from the app. Aikido will automa
 5. Leave your email if you'd like us to follow up (optional)
 6. Click **Submit Report**
 
+### Collect logs from the Aikido dashboard (admins)
+
+Admins can request diagnostics logs from a user's device in Aikido, without the user having to do anything.
+
+1. Go to the Device Protection [device list](https://app.aikido.dev/endpoint-protection/devices?regionRedirect=1)
+2. Click the `⋮` menu next to the device
+3. Click **Collect Logs**
+
+![Device actions menu with Collect Logs, Pause Protection, and Remove Device](https://help.aikido.dev/_assets/e71aefc501c9/device-protection-collect-logs-action.png)
+
+The logs are sent to Aikido Support. If the device is offline, the request is queued and runs the next time the device comes online. Mention the device in your support ticket so we can find the logs. See [Device actions](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/connecting-and-managing-devices.md#device-actions) for more.
+
 ### Run the diagnostics command (fallback)
 
 If the app is not accessible, run this command and attach the diagnostics logs. We only keep this data for as long as we need it to fix the problem.
 
-**macOS**
+#### macOS
+
 ```bash
 sudo /Applications/Aikido\ Endpoint\ Protection.app/Contents/Resources/scripts/submit_diagnostics
 ```
 
-**Windows**
+#### Windows
+
 ```powershell
 & "C:\Program Files\AikidoSecurity\EndpointProtection\scripts\SubmitDiagnostics.ps1"
 ```
 
-**Linux**
+#### Linux
+
 ```bash
 sudo aikidoctl diagnostics
 ```
@@ -46,7 +59,7 @@ sudo aikidoctl diagnostics
 If the report or the diagnostics command can't reach Aikido, the zip is still saved on the device. Attach it to your email or support ticket manually.
 
 | Platform | Location |
-| -------- | ---------------------------------------------------------------------------------------------- |
-| macOS    | `/Library/Logs/AikidoSecurity/EndpointProtection/aikido-endpoint-protection-logs-<timestamp>.zip` |
-| Windows  | `C:\ProgramData\AikidoSecurity\EndpointProtection\logs\aikido-endpoint-protection-logs-<timestamp>.zip` |
-| Linux    | `/var/log/aikidosecurity/endpoint-protection/aikido-endpoint-protection-logs-<timestamp>.zip` |
+| --- | --- |
+| macOS | `/Library/Logs/AikidoSecurity/EndpointProtection/aikido-endpoint-protection-logs-<timestamp>.zip` |
+| Windows | `C:\ProgramData\AikidoSecurity\EndpointProtection\logs\aikido-endpoint-protection-logs-<timestamp>.zip` |
+| Linux | `/var/log/aikidosecurity/endpoint-protection/aikido-endpoint-protection-logs-<timestamp>.zip` |

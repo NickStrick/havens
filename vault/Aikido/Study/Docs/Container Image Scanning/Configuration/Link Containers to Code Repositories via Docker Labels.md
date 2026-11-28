@@ -2,7 +2,7 @@
 title: "Link Containers to Code Repositories via Docker Labels"
 source: https://help.aikido.dev/container-image-scanning/configuration/link-containers-to-code-repositories-via-docker-labels
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Link Containers to Code Repositories via Docker Labels
@@ -13,8 +13,8 @@ You can link container images to code repositories by adding a Docker label to y
 
 Aikido recognizes two Docker labels for linking. You only need one of them.
 
-* `aikido.repository`: Aikido's own label
-* `org.opencontainers.image.source`: the standard OCI label
+- `aikido.repository`: Aikido's own label
+- `org.opencontainers.image.source`: the standard OCI label
 
 Set the value to the full URL of the code repository the image belongs to.
 
@@ -26,8 +26,7 @@ When Aikido scans a container image, it inspects the image's OCI labels. If it f
 
 Once linked, container issues appear inside the relevant repository in your Aikido feed.
 
-> [!info]
-> The label must be set at build time in the Dockerfile. Aikido reads it directly from the image metadata, so it can't be added after the image is pushed.
+> **Note:** The label must be set at build time in the Dockerfile. Aikido reads it directly from the image metadata, so it can't be added after the image is pushed.
 
 ### Unlinking
 

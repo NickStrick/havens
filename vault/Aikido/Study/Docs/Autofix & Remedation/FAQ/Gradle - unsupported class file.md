@@ -2,13 +2,14 @@
 title: "Gradle - unsupported class file"
 source: https://help.aikido.dev/autofix-and-remediation/faq/gradle-unsupported-class-file
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Gradle - unsupported class file
 
 When the Java toolchain version is not defined in the `build.gradle`, AutoFix might use the wrong Java version resulting in the following error:
 
+**AutoFix Output**
 ```
 Unsupported class file major version xx
 ```

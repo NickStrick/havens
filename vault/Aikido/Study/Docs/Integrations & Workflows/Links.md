@@ -11,3 +11,4 @@ https://help.aikido.dev/workflows-and-guides/resolve-dependency-vulnerabilities-
 https://help.aikido.dev/workflows-and-guides/automatically-create-tickets-for-new-vulnerabilities-in-linear-and-get-notified-on-slack
 https://help.aikido.dev/workflows-and-guides/jira-cloud-and-slack
 https://help.aikido.dev/workflows-and-guides/additional-cloud-providers
+https://help.aikido.dev/miscellaneous-integrations/aikido-webhooks

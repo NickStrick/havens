@@ -1,13 +1,13 @@
 ---
 generated: ingest_docs
-fetched: 2026-11-08
+fetched: 2026-11-28
 ---
 # Cloud scanning
 
 Top-level pages are the ones listed in Links.md. Indented pages are nested under them.
 
 - [[Cloud Scanning Overview]]
-- Connect Your Cloud
+- [[Connect Your Cloud]]
   - [[Connect Your Cloud/Allowing IP Addresses for Cloud Scanning|Allowing IP Addresses for Cloud Scanning]]
   - [[Connect Your Cloud/AWS Cloud Scanning|AWS Cloud Scanning]]
   - [[Connect Your Cloud/Connect AWS Account|Connect AWS Account]]

@@ -2,7 +2,7 @@
 title: "Google Cloud Virtual Machine Scanning Setup"
 source: https://help.aikido.dev/virtual-machine-scanning/gcp-virtual-machine-scanning-configuration
 section: Virtual Machine Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Google Cloud Virtual Machine Scanning Setup
@@ -13,15 +13,15 @@ With virtual machine scanning, Aikido scans the disks of your Google Compute Eng
 
 ### Getting started
 
-To enable the scanning of your Google Cloud instances, you should first start by connecting your Google Cloud project to Aikido. Follow the steps outlined [here](https://help.aikido.dev/cloud-scanning/connect-your-cloud/gcp) if you haven't done so already.
+To enable the scanning of your Google Cloud instances, you should first start by connecting your Google Cloud project to Aikido. Follow the steps outlined [here](https://help.aikido.dev/cloud-scanning/connect-your-cloud/gcp.md) if you haven't done so already.
 
 Once your cloud is connected, navigate to the Virtual Machines page and click **Connect VMs**.
-
-<figure><img src="https://help.aikido.dev/_assets/13b7cb4b543e/image-308.png" alt=""><figcaption></figcaption></figure>
 
 In the **Connect your Virtual Machines** modal, select **Google Cloud** under **Agentless scanning**. Aikido will guide you through the four steps:
 
 Only the bare minimum of permissions are granted to the custom role and service account, and storage permissions are scoped to the snapshot bucket only, not project-wide. This ensures that Aikido can perform its security checks without the risk of unintended altering of your resources.
+
+#### Step 1
 
 **Enable the required Google Cloud APIs**
 
@@ -29,9 +29,11 @@ Aikido needs several Google Cloud APIs enabled in your project to scan your comp
 
 1. In the GCP console, click the **Activate Cloud Shell** icon in the top right.
 2. In the shell that opens at the bottom of the screen, run the command shown on the setup page. It enables the following APIs:
-   * `compute.googleapis.com`
-   * `iam.googleapis.com`
+   - `compute.googleapis.com`
+   - `iam.googleapis.com`
 3. Once the command completes, click **Continue**.
+
+#### Step 2
 
 **Create custom roles**
 
@@ -44,67 +46,76 @@ Run the commands shown in the setup wizard to create both roles.
 
 The main role includes:
 
-* `compute.instances.list`
-* `compute.instanceGroups.get`
-* `compute.instanceGroups.list`
-* `compute.disks.createSnapshot`
-* `compute.disks.get`
-* `compute.snapshots.create`
-* `compute.snapshots.get`
-* `compute.snapshots.list`
-* `compute.snapshots.setLabels`
-* `compute.snapshots.useReadOnly`
+- `compute.instances.list`
+- `compute.instanceGroups.get`
+- `compute.instanceGroups.list`
+- `compute.disks.createSnapshot`
+- `compute.disks.get`
+- `compute.snapshots.create`
+- `compute.snapshots.get`
+- `compute.snapshots.list`
+- `compute.snapshots.setLabels`
+- `compute.snapshots.useReadOnly`
 
 The second role includes:
 
-* `compute.snapshots.delete`
+- `compute.snapshots.delete`
 
 Once the roles are created, note their IDs (`aikidoSecurityVmScannerRole` and `aikidoSecurityVmScannerSnapshotDeleteRole` unless you changed them).
 
 Press **Continue**.
 
-> [!info]
-> **Keep all permissions in this role.** This is the absolute minimum Aikido needs to perform VM scans. Removing any will cause scans to fail.
+> **Note:** **Keep all permissions in this role.** This is the absolute minimum Aikido needs to perform VM scans. Removing any will cause scans to fail.
+
+#### Step 3
 
 **Grant access**
 
 Aikido shows you the email address of its managed Google Cloud service account in the setup wizard. Grant the roles you created in step 2 to the Aikido-managed service account:
 
-* Grant the main custom role to that service account using the command shown in the wizard.
-* Then grant the delete-only role using the second command shown in the wizard. That binding includes a condition so it only applies to Aikido-created snapshots. This ensures Aikido can only delete snapshots that it created itself.
+- Grant the main custom role to that service account using the command shown in the wizard.
+- Then grant the delete-only role using the second command shown in the wizard. That binding includes a condition so it only applies to Aikido-created snapshots. This ensures Aikido can only delete snapshots that it created itself.
 
 ### How it works
 
 At a high level, the flow is:
 
+#### Step 1
+
 Aikido discovers the GCE instances in your Google Cloud project.
+
+#### Step 2
 
 Aikido creates snapshots for the corresponding disks in your project.
 
-> [!info]
-> Aikido labels those snapshots so the delete permission you grant applies only to Aikido-managed snapshots.
+> **Note:** Aikido labels those snapshots so the delete permission you grant applies only to Aikido-managed snapshots.
+
+#### Step 3
 
 Aikido then creates a temporary disk in an Aikido-managed project from each snapshot.
 
-> [!info]
-> The disks are created and scanned in the Aikido-managed project in the same region as the original disk.
+> **Note:** The disks are created and scanned in the Aikido-managed project in the same region as the original disk.
+
+#### Step 4
 
 The temporary disk is attached to an isolated ephemeral job, which performs the actual scanning.
+
+#### Step 5
 
 The temporary disk is deleted from the Aikido-managed project.
 
 ### Using GCP VM Scanning with VPC Service Controls
 
-If your GCP project is protected by a VPC Service Controls perimeter, you may need to allow one additional cross-project operation on top of the IAM permissions described [above](https://help.aikido.dev/virtual-machine-scanning/gcp-virtual-machine-scanning-configuration#getting-started).
+If your GCP project is protected by a VPC Service Controls perimeter, you may need to allow one additional cross-project operation on top of the IAM permissions described [above](https://help.aikido.dev/virtual-machine-scanning/gcp-virtual-machine-scanning-configuration.md#getting-started).
 
-As described in [the "how it works" section](https://help.aikido.dev/virtual-machine-scanning/gcp-virtual-machine-scanning-configuration#how-it-works), Aikido creates a snapshot in your project and then creates a temporary disk in Aikido's scanner project from that snapshot. The disk creation can be blocked by VPC Service Controls.
+As described in [the "how it works" section](https://help.aikido.dev/virtual-machine-scanning/gcp-virtual-machine-scanning-configuration.md#how-it-works), Aikido creates a snapshot in your project and then creates a temporary disk in Aikido's scanner project from that snapshot. The disk creation can be blocked by VPC Service Controls.
 
 **What to allow**
 
-* Service: `compute.googleapis.com`
-* Method: `compute.v1.DisksService.Insert`
-* Target project: `aikido-vm-scanning`
-* Service account: `aikido-vm-scanner-batch@aikido-vm-scanning.iam.gserviceaccount.com`
+- Service: `compute.googleapis.com`
+- Method: `compute.v1.DisksService.Insert`
+- Target project: `aikido-vm-scanning`
+- Service account: `aikido-vm-scanner-batch@aikido-vm-scanning.iam.gserviceaccount.com`
 
 ### Using GCP VM Scanning with Domain-Restricted Sharing
 

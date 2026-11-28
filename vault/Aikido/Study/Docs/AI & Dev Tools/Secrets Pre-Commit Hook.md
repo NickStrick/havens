@@ -2,7 +2,7 @@
 title: "Secrets Pre-Commit Hook"
 source: https://help.aikido.dev/ai-and-dev-tools/aikido-secrets-pre-commit-hook
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Secrets Pre-Commit Hook
@@ -11,12 +11,14 @@ Aikido prevents secrets at three points before they reach production: in the IDE
 
 ## Installation
 
-**From IDE**
-When the [Aikido IDE plugin](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview) is installed you can use the Aikido Expansion Packs to install the pre commit hook with one click.
+### From IDE
 
-[Learn more in the Expansion Packs docs.](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/features/aikido-expansion-packs)
+When the [Aikido IDE plugin](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview.md) is installed you can use the Aikido Expansion Packs to install the pre commit hook with one click.
 
-**Mac/Linux**
+[Learn more in the Expansion Packs docs.](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/features/aikido-expansion-packs.md)
+
+### Mac/Linux
+
 To install the Aikido Secrets pre-commit hook for all git repositories, run:
 
 ```shellscript
@@ -25,7 +27,8 @@ curl -fsSL https://raw.githubusercontent.com/AikidoSec/pre-commit/6cc79e039ee78b
 
 This will download the Aikido pre-commit scanner used for secrets detection and install the pre-commit hook script in the global hooks directory.
 
-**Windows**
+### Windows
+
 To install the Aikido Secrets pre-commit hook for all git repositories, run the following in PowerShell:
 
 ```powershell
@@ -34,7 +37,8 @@ iex (iwr "https://raw.githubusercontent.com/AikidoSec/pre-commit/6cc79e039ee78b2
 
 This will download the Aikido pre-commit scanner used for secrets detection and install the pre-commit hook script in the global hooks directory.
 
-**Pre-Commit Framework**
+### Pre-Commit Framework
+
 If you're already using the [pre-commit](https://pre-commit.com/) framework, add this to your `.pre-commit-config.yaml`:
 
 ```
@@ -90,7 +94,7 @@ Secret #1:
 
 ## Skipping a specific secret
 
-To skip a [specific secret from being flagged](https://help.aikido.dev/code-scanning/scanning-practices/ignoring-secrets-via-code-comments), add a comment on the line of the detected secret:
+To skip a [specific secret from being flagged](https://help.aikido.dev/code-scanning/scanning-practices/ignoring-secrets-via-code-comments.md), add a comment on the line of the detected secret:
 
 ```javascript
 const password = "eRwjQKVUSRX7uYV017B0cRHVKv45Gv8G" // gitleaks:allow
@@ -114,14 +118,16 @@ AIKIDO_SKIP_PRE_COMMIT=1 git commit
 
 Use the uninstall script or follow the step below to manually uninstall the hook.
 
-**Mac/Lunix**
+### Mac/Lunix
+
 If you've installed the Aikido pre-commit hook using the install script and want to uninstall, run:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AikidoSec/pre-commit/e6f541e65378dd30f3f320628000f837cfba0ec4/installation-samples/install-global/uninstall-aikido-hook.sh | bash
 ```
 
-**Windows**
+### Windows
+
 If you've installed the Aikido pre-commit hook using the install script and want to uninstall, run:
 
 ```powershell
@@ -133,12 +139,12 @@ iex (iwr "https://raw.githubusercontent.com/AikidoSec/pre-commit/e6f541e65378dd3
 This fully removes all global Git hooks and the Aikido binary.
 
 1. Remove the global hooks directory:
-   * Unix/Linux/macOS: `rm -rf ~/.git-hooks`
-   * Windows: `Remove-Item -Recurse -Force $env:USERPROFILE\.git-hooks`
+   - Unix/Linux/macOS: `rm -rf ~/.git-hooks`
+   - Windows: `Remove-Item -Recurse -Force $env:USERPROFILE\.git-hooks`
 2. Reset Git hooks path: `git config --global --unset core.hooksPath`
 3. Optionally remove the binary:
-   * Unix/Linux/macOS: `rm ~/.local/bin/aikido-local-scanner`
-   * Windows: `Remove-Item $env:USERPROFILE\.local\bin\aikido-local-scanner.exe`
+   - Unix/Linux/macOS: `rm ~/.local/bin/aikido-local-scanner`
+   - Windows: `Remove-Item $env:USERPROFILE\.local\bin\aikido-local-scanner.exe`
 
 ### Manual uninstall of only Aikido Git Hook
 
@@ -146,7 +152,7 @@ If you already had your own global Git hooks and want to keep them, do not delet
 
 Instead:
 
-1. Open the pre-commit file in your global hooks directory (for example \~/.git-hooks/pre-commit).
+1. Open the pre-commit file in your global hooks directory (for example ~/.git-hooks/pre-commit).
 2. Remove only the lines that invoke aikido-local-scanner or are clearly marked as added by Aikido.
 3. Save the file.
 
@@ -154,5 +160,5 @@ Git will keep using your existing hooks, without running Aikido Secrets.
 
 ## Related articles
 
-* [Ignoring secrets via code comments](https://help.aikido.dev/code-scanning/scanning-practices/ignoring-secrets-via-code-comments)
-* [Ignoring files using .aikido file](https://help.aikido.dev/code-scanning/scanning-practices/ignore-via-code-with-aikido-files)
+- [Ignoring secrets via code comments](https://help.aikido.dev/code-scanning/scanning-practices/ignoring-secrets-via-code-comments.md)
+- [Ignoring files using .aikido file](https://help.aikido.dev/code-scanning/scanning-practices/ignore-via-code-with-aikido-files.md)

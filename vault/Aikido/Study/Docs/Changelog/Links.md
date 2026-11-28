@@ -1,0 +1,16 @@
+https://help.aikido.dev/changelog
+https://help.aikido.dev/changelog/q4-2026/60-deep-review-in-your-coding-agent-and-ios-pentesting
+https://help.aikido.dev/changelog/q4-2026/59-ai-cloud-analysis-challenge-pentest-severity-and-device-protection-for-wsl2-and-docker
+https://help.aikido.dev/changelog/q4-2026/external-network-pentesting-test-your-perimeter-before-someone-else-does
+https://help.aikido.dev/changelog/q4-2026/58-cloud-security-audits-external-network-pentesting-and-aikido-is-now-fedramp-moderate
+https://help.aikido.dev/changelog/q4-2026/57-aikido-speaks-5-languages-and-adds-a-terraform-provider
+https://help.aikido.dev/changelog/q3-2026/code-coverage-find-what-your-tests-miss
+https://help.aikido.dev/changelog/q3-2026/56-cloud-asset-map-creating-fix-prs-with-deep-review-and-code-coverage-on-gitlab
+https://help.aikido.dev/changelog/q3-2026/55-code-coverage-for-github-siem-integrations-and-pentest-for-ai-capabilities
+https://help.aikido.dev/changelog/q3-2026/deep-review-the-agentic-pr-review-that-cuts-merge-time-and-bugs-shipped
+https://help.aikido.dev/changelog/q3-2026/54-device-protection-for-linux-and-vm-scanning-for-google-cloud
+https://help.aikido.dev/changelog/q3-2026/53-deep-review-android-pentests-custom-reports-and-free-credits
+https://help.aikido.dev/changelog/q3-2026/new-dpsm-find-data-exposure-risks-without-connecting-your-data-stores
+https://help.aikido.dev/changelog/q3-2026/52-dspm-aikido-libraries-and-repository-code-quality-scans
+https://help.aikido.dev/changelog/q3-2026/51-repository-code-quality-scans-ignore-approval-inbox-and-noise-reduction-for-secrets-and-cves
+https://help.aikido.dev/changelog/q3-2026/new-extreme-noise-reduction-for-secrets-and-cves

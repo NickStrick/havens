@@ -2,7 +2,7 @@
 title: "Eclipse IDE"
 source: https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/eclipse-ide
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Eclipse IDE
@@ -15,23 +15,23 @@ When security issues are found, they're highlighted directly in your code and li
 
 ## Installation and Authentication
 
+### Step 1
+
 **Go to the** [**Eclipse marketplace**](https://marketplace.eclipse.org/content/aikido-security) **and install the Aikido Plugin**
 
-In Eclipse, go to `Help` > `Eclipse Marketplace...` and look for 'Aikid&#x6F;_'_ in the search bar. Click 'Install'.
-
-<figure><img src="https://help.aikido.dev/_assets/385636613f87/image-223.png" alt=""><figcaption></figcaption></figure>
+In Eclipse, go to `Help` > `Eclipse Marketplace...` and look for 'Aikido*'* in the search bar. Click 'Install'.
 
 After installation, restart Eclipse.
 
+### Step 2
+
 **Authenticate with Aikido**
 
-In Aikido, go to the [Eclipse Integration Screen](https://app.aikido.dev/settings/integrations/ide/eclipse) and create your token.
-
-<figure><img src="https://help.aikido.dev/_assets/7ba27d16b58a/Screenshot-2026-02-04-at-18.27.13.png" alt=""><figcaption></figcaption></figure>
+In Aikido, go to the [Eclipse Integration Screen](https://app.aikido.dev/settings/integrations/ide/eclipse?regionRedirect=1) and create your token.
 
 After installation the Aikido Security View will open automatically in Eclipse. If this is not the case, go to `Window` > `Show View` > `Other...` > Look for Aikido and select the 'Aikido Security' view. In the Aikido Security view, click `Connect to Aikido` and enter your token.
 
-<figure><img src="https://help.aikido.dev/_assets/22dc9f6c1b02/image-213.png" alt=""><figcaption></figcaption></figure>
+### Step 3
 
 **Try out an example**
 

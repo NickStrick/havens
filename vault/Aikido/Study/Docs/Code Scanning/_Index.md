@@ -1,13 +1,13 @@
 ---
 generated: ingest_docs
-fetched: 2026-11-08
+fetched: 2026-11-28
 ---
 # Code Scanning
 
 Top-level pages are the ones listed in Links.md. Indented pages are nested under them.
 
 - [[Code Scanning Overview]]
-- Connect Your Source Code
+- [[Connect Your Source Code]]
   - [[Connect Your Source Code/Code Scanning for Azure DevOps with an Entra Service Principal|Code Scanning for Azure DevOps with an Entra Service Principal]]
   - [[Connect Your Source Code/Connect Azure DevOps Projects|Connect Azure DevOps Projects]]
   - [[Connect Your Source Code/Connect Azure DevOps Self-Managed Server|Connect Azure DevOps Self-Managed Server]]
@@ -21,7 +21,7 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Connect Your Source Code/Connect additional organizations to Aikido|Connect additional organizations to Aikido]]
   - [[Connect Your Source Code/Connect GitHub Enterprise (Cloud & Server) (Broker Set-Up)|Connect GitHub Enterprise (Cloud & Server) (Broker Set-Up)]]
   - [[Connect Your Source Code/Transferring Ownership of the Aikido App in Github Enterprise (Cloud & Server)|Transferring Ownership of the Aikido App in Github Enterprise (Cloud & Server)]]
-  - [[Connect Your Source Code/Connect GitLab Account|Connect GitLab Account]]
+  - [[Connect Your Source Code/Connect GitLab Cloud|Connect GitLab Cloud]]
   - [[Connect Your Source Code/Code Scanning With a Personal Access Token|Code Scanning With a Personal Access Token]]
   - [[Connect Your Source Code/Code Scanning with a Service Account Access Token|Code Scanning with a Service Account Access Token]]
   - [[Connect Your Source Code/Connecting multiple top-level GitLab groups to a single workspace|Connecting multiple top-level GitLab groups to a single workspace]]
@@ -44,8 +44,10 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Local Code Scanning/Linux Setup for Local Code Scanning|Linux Setup for Local Code Scanning]]
   - [[Local Code Scanning/Local Scanning in Existing SCM-Integrated Workspaces|Local Scanning in Existing SCM-Integrated Workspaces]]
   - [[Local Code Scanning/Mac Setup for Local Code Scanning|Mac Setup for Local Code Scanning]]
+  - [[Local Code Scanning/MDM for macOS|MDM for macOS]]
   - [[Local Code Scanning/Deploy Local Scanner with Jamf|Deploy Local Scanner with Jamf]]
   - [[Local Code Scanning/Performing Nightly Scans Using Local Scanner|Performing Nightly Scans Using Local Scanner]]
+  - [[Local Code Scanning/PR gating|PR gating]]
   - [[Local Code Scanning/PR Gating for Code Using Local Scanner|PR Gating for Code Using Local Scanner]]
   - [[Local Code Scanning/Azure DevOps PR gating using Local Scanner|Azure DevOps PR gating using Local Scanner]]
   - [[Local Code Scanning/Bitbucket PR gating using Local Scanner|Bitbucket PR gating using Local Scanner]]
@@ -58,9 +60,9 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Local Code Scanning/Windows Setup for Local Code Scanning|Windows Setup for Local Code Scanning]]
 - [[Scanning Best Practices]]
   - [[Scanning Best Practices/Add Custom SAST & IaC Rules|Add Custom SAST & IaC Rules]]
-  - [[Scanning Best Practices/C-C++ Lockfile-less Scanning|C-C++ Lockfile-less Scanning]]
+  - [[Scanning Best Practices/C-C++ Lockfile-Less Scanning|C-C++ Lockfile-Less Scanning]]
   - [[Scanning Best Practices/Custom Code Context for SAST Rules|Custom Code Context for SAST Rules]]
-  - [[Scanning Best Practices/Custom Rules|Custom Rules]]
+  - [[Scanning Best Practices/Custom Rules Overview|Custom Rules Overview]]
   - [[Scanning Best Practices/Custom CVE Vulnerabilities|Custom CVE Vulnerabilities]]
   - [[Scanning Best Practices/Denoise via Secret Keyword Filter|Denoise via Secret Keyword Filter]]
   - [[Scanning Best Practices/Dependency Scanning for Bazel|Dependency Scanning for Bazel]]
@@ -68,22 +70,22 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Scanning Best Practices/Excluding SAST Findings Using Comments|Excluding SAST Findings Using Comments]]
   - [[Scanning Best Practices/External Vulnerability Databases Used in Our SCA Engine|External Vulnerability Databases Used in Our SCA Engine]]
   - [[Scanning Best Practices/Configure scanning with .aikido files|Configure scanning with .aikido files]]
-  - [[Scanning Best Practices/Ignoring secrets via code comments|Ignoring secrets via code comments]]
+  - [[Scanning Best Practices/Ignoring Secrets via Code Comments|Ignoring Secrets via Code Comments]]
   - [[Scanning Best Practices/Java-Scala-Kotlin Projects Using Gradle- Security Scanning Best Practices|Java-Scala-Kotlin Projects Using Gradle- Security Scanning Best Practices]]
   - [[Scanning Best Practices/Live Secret Detection|Live Secret Detection]]
   - [[Scanning Best Practices/Malware Detection in Open-Source Dependencies and Containers|Malware Detection in Open-Source Dependencies and Containers]]
   - [[Scanning Best Practices/Multi-File - Cross-File Vulnerability Tracing|Multi-File - Cross-File Vulnerability Tracing]]
   - [[Scanning Best Practices/NET Projects- Security Scanning Best Practices|NET Projects- Security Scanning Best Practices]]
-  - [[Scanning Best Practices/Python projects- Security scanning best practices|Python projects- Security scanning best practices]]
+  - [[Scanning Best Practices/Python Projects- Security Scanning Best Practices|Python Projects- Security Scanning Best Practices]]
   - [[Scanning Best Practices/SAST-IaC- Supported Languages and Security Focus|SAST-IaC- Supported Languages and Security Focus]]
   - [[Scanning Best Practices/Scala- Dependency Management and Scanning for build.sbt|Scala- Dependency Management and Scanning for build.sbt]]
   - [[Scanning Best Practices/Scanning Dev Dependencies for CVEs|Scanning Dev Dependencies for CVEs]]
   - [[Scanning Best Practices/Support for Dependency Scanning by Language (SCA)|Support for Dependency Scanning by Language (SCA)]]
   - [[Scanning Best Practices/Vulnerability Scanning on Private Packages - Maven|Vulnerability Scanning on Private Packages - Maven]]
-- Repository Configurations
+- [[Repository Configurations]]
   - [[Repository Configurations/Allowing IP Addresses for Code and Container Scanning|Allowing IP Addresses for Code and Container Scanning]]
   - [[Repository Configurations/Ensuring Aikido Scans New Repositories|Ensuring Aikido Scans New Repositories]]
-  - [[Repository Configurations/Exporting an SBOM|Exporting an SBOM]]
+  - [[Repository Configurations/Generate SBOM Based on Open-Source Packages|Generate SBOM Based on Open-Source Packages]]
   - [[Repository Configurations/Improve Risk Scoring for Repositories and Containers|Improve Risk Scoring for Repositories and Containers]]
   - [[Repository Configurations/Scanned Branches in Aikido|Scanned Branches in Aikido]]
   - [[Repository Configurations/Scheduled Scan Frequencies|Scheduled Scan Frequencies]]

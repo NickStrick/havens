@@ -2,20 +2,20 @@
 title: "GitHub Action Setup for Aikido CLI- Release Gating"
 source: https://help.aikido.dev/pr-and-release-gating/cli-for-pr-and-release-gating/github-action-setup-for-aikido-cli-release-gating
 section: PR & Release Gating
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # GitHub Action Setup for Aikido CLI: Release Gating
 
 The Aikido Security CI client allows you to integrate Aikido Security scans into CI pipelines. It helps ensure that security scans are part of your build process.
 
-## 1. Get API token <a href="#id-1-get-api-token" id="id-1-get-api-token"></a>
+## 1. Get API token
 
-1. Go to the [Continuous Integration Settings page](https://app.aikido.dev/settings/integrations/continuous-integration).
+1. Go to the [Continuous Integration Settings page](https://app.aikido.dev/settings/integrations/continuous-integration?regionRedirect=1).
 2. Generate a token and copy. Note that you will only be able to view this token once.
-3. Save this token as _AIKIDO\_CLIENT\_API\_KEY_ in your GitHub Secrets by going to Settings > Secrets and variables > Actions.
+3. Save this token as *AIKIDO_CLIENT_API_KEY* in your GitHub Secrets by going to Settings > Secrets and variables > Actions.
 
-## 2. Create a new GitHub Action workflow <a href="#id-2-create-a-new-github-action-workflow" id="id-2-create-a-new-github-action-workflow"></a>
+## 2. Create a new GitHub Action workflow
 
 Create a workflow file using this example:
 
@@ -50,6 +50,6 @@ jobs:
 
 Tweak the command if needed. Every flag is documented on the [`@aikidosec/ci-api-client`](https://www.npmjs.com/package/@aikidosec/ci-api-client) package.
 
-## 3. Run your first scan <a href="#id-3-run-your-first-scan" id="id-3-run-your-first-scan"></a>
+## 3. Run your first scan
 
 When a new change is pushed to your default branch, the workflow will be triggered. A scan will run and fail if new issues have been detected.

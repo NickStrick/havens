@@ -2,13 +2,12 @@
 title: "Connect AWS Organization"
 source: https://help.aikido.dev/cloud-scanning/connect-your-cloud/aws/connect-aws-organization-to-aikido
 section: Cloud scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Connect AWS Organization
 
-> [!info]
-> This functionality is available only for **Pro** and **Advanced** plans. **Contact us** via chat for more information.
+> **Note:** This functionality is available only for **Pro** and **Advanced** plans. **Contact us** via chat for more information.
 
 If you have an AWS organization with many member accounts, you can connect just the [management account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#management-account) and let Aikido automatically discover and connect the rest of the AWS accounts.
 
@@ -16,26 +15,24 @@ If you have an AWS organization with many member accounts, you can connect just 
 
 By onboarding at the organization level, you benefit from:
 
-* **Faster setup**: You only need to connect the management account.
-* **Automatic account discovery**: New member accounts are automatically added to Aikido, including accounts you will create in the future.
+- **Faster setup**: You only need to connect the management account.
+- **Automatic account discovery**: New member accounts are automatically added to Aikido, including accounts you will create in the future.
 
 ## Prerequisites
 
-* You are on the Pro, Advanced, or Enterprise plan.
-* You have access to the AWS management account of your AWS organization.
-* You have [enabled Trusted Access for AWS CloudFormation StackSets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
+- You are on the Pro, Advanced, or Enterprise plan.
+- You have access to the AWS management account of your AWS organization.
+- You have [enabled Trusted Access for AWS CloudFormation StackSets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
 
 ## Getting Started
 
-To connect your AWS organization, select the 'Full AWS Organization' option in the [AWS connection wizard](https://app.aikido.dev/clouds/add/aws). You will need to provide the following:
+To connect your AWS organization, select the 'Full AWS Organization' option in the [AWS connection wizard](https://app.aikido.dev/clouds/add/aws?regionRedirect=1). You will need to provide the following:
 
-* **Organization ID**: It should look like 'o-wma21z4agr'.
-* **Root ID** or one or more **Organization Unit (OU) IDs**, separated by commas: This option allows you to connect the entire organization (by providing the root ID) or specific parts of it (for example, you may want to connect only the production and staging OUs).
-* **Excluded Account IDs**: Optionally, you can exclude specific AWS accounts from being added to Aikido.
+- **Organization ID**: It should look like 'o-wma21z4agr'.
+- **Root ID** or one or more **Organization Unit (OU) IDs**, separated by commas: This option allows you to connect the entire organization (by providing the root ID) or specific parts of it (for example, you may want to connect only the production and staging OUs).
+- **Excluded Account IDs**: Optionally, you can exclude specific AWS accounts from being added to Aikido.
 
 You can obtain this information from your [AWS Organization page](https://us-east-1.console.aws.amazon.com/organizations/v2/home/accounts).
-
-<figure><img src="https://help.aikido.dev/_assets/8b786ab7c2ad/Screenshot-2025-09-09-at-16.10.50.png" alt=""><figcaption></figcaption></figure>
 
 Once the setup is complete, you will see all your AWS accounts connected to Aikido within a few minutes.
 
@@ -62,8 +59,6 @@ To update the organization-specific values (e.g., excluded AWS accounts) **after
    6. Press "Submit". The change should take a few minutes to deploy.
 2. In Aikido, go to "Clouds", select "Configure" on the cloud corresponding to your AWS management account, and update the settings.
 
-<figure><img src="https://help.aikido.dev/_assets/eb04cf6145df/Screenshot-2025-09-09-at-16.26.57.png" alt=""><figcaption></figcaption></figure>
-
 3. Trigger a scan of the management account in Aikido. This will discover any new AWS accounts. If you've excluded AWS accounts (or removed OUs), please delete the corresponding cloud(s) from Aikido.
 
 ## FAQs
@@ -82,7 +77,7 @@ If Aikido scanned your AWS management account (you can manually scan it) and the
 
 4. **What happens if I suspend an AWS account or remove it from the AWS org?**
 
-Aikido will detect that the account is no longer active or part of the organization and will mark the corresponding connection as "not reachable". You will see this on the [clouds page](https://app.aikido.dev/clouds).
+Aikido will detect that the account is no longer active or part of the organization and will mark the corresponding connection as "not reachable". You will see this on the [clouds page](https://app.aikido.dev/clouds?regionRedirect=1).
 
 5. **Can I use Terraform to set up the required AWS resources?**
 

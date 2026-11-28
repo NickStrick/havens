@@ -1,6 +1,6 @@
 ---
 generated: ingest_docs
-fetched: 2026-11-08
+fetched: 2026-11-28
 ---
 # Aikido Device Protection
 
@@ -8,7 +8,7 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
 
 - [[What is Device Protection]]
 - [[Deploying Device Protection]]
-  - [[Deploying Device Protection - Setup Summary]] (65 setup pages, summarized)
+  - [[Deploying Device Protection - Setup Summary]] (68 setup pages, summarized)
 - [[Using Device Protection]]
   - [[Using Device Protection/AI Usage|AI Usage]]
   - [[Using Device Protection/Block Public Package Registries|Block Public Package Registries]]
@@ -28,6 +28,8 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Miscellaneous Device Protection/The aikidoctl CLI|The aikidoctl CLI]]
   - [[Miscellaneous Device Protection/Request a Blocked Install from the Command Line|Request a Blocked Install from the Command Line]]
   - [[Miscellaneous Device Protection/Adding a Custom CA Certificate|Adding a Custom CA Certificate]]
+  - [[Miscellaneous Device Protection/Device Protection Compatibility with VPNs - ZTNAs|Device Protection Compatibility with VPNs - ZTNAs]]
+  - [[Miscellaneous Device Protection/Device Protection & Bitdefender for Windows|Device Protection & Bitdefender for Windows]]
   - [[Miscellaneous Device Protection/Device Protection & Netskope for Mac|Device Protection & Netskope for Mac]]
   - [[Miscellaneous Device Protection/Report a Problem - Device Protection Support|Report a Problem - Device Protection Support]]
   - [[Miscellaneous Device Protection/How Does Device Protection Work-|How Does Device Protection Work-]]

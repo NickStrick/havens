@@ -2,7 +2,7 @@
 title: "Slack Notifications"
 source: https://help.aikido.dev/getting-started/chat-and-alerts/slack-notifications
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Slack Notifications
@@ -11,18 +11,15 @@ Aikido posts security notifications to Slack so your team can see new issues, a 
 
 ## Use cases
 
-* 🚨 **Instant issue alerts**: Notify a channel as soon as Aikido finds issues that match the severity and issue type you choose
-* 📅 **Weekly digest**: Send a Friday recap of open issues, new critical findings, and what changed that week
-* ⏱️ **SLA alerts**: Ping a channel when an issue is due soon or has breached its [SLA](https://help.aikido.dev/getting-started/core-functionalities/enable-slas-in-aikido)
+- 🚨 **Instant issue alerts**: Notify a channel as soon as Aikido finds issues that match the severity and issue type you choose
+- 📅 **Weekly digest**: Send a Friday recap of open issues, new critical findings, and what changed that week
+- ⏱️ **SLA alerts**: Ping a channel when an issue is due soon or has breached its [SLA](https://help.aikido.dev/getting-started/core-functionalities/enable-slas-in-aikido.md)
 
-<figure><img src="https://help.aikido.dev/_assets/79edb599b3f2/image-434.png" alt=""><figcaption></figcaption></figure>
+> **Note:** The Developer plan includes one Slack alert. On the Basic, Pro, Advanced, and Enterprise plans you can create multiple alerts, so different teams and channels get the notifications that apply to them.
 
-> [!info]
-> The Developer plan includes one Slack alert. On the Basic, Pro, Advanced, and Enterprise plans you can create multiple alerts, so different teams and channels get the notifications that apply to them.
+## Connecting the Aikido Slack app to Slack
 
-## Connecting the Aikido Slack app to Slack <a href="#connecting-the-aikido-slack-app-to-slack" id="connecting-the-aikido-slack-app-to-slack"></a>
-
-Go to [the Slack integrations settings](https://app.aikido.dev/settings/integrations/notifications/slack) inside of the Aikido app.
+Go to [the Slack integrations settings](https://app.aikido.dev/settings/integrations/notifications/slack?regionRedirect=1) inside of the Aikido app.
 
 1. Click **"Add integration"**
 2. Select **the Slack workspace** you'd like to use on the top right dropdown
@@ -31,42 +28,40 @@ Go to [the Slack integrations settings](https://app.aikido.dev/settings/integrat
 
 To use another channel later, open an alert and choose **Link a different channel** in the channel dropdown.
 
-## Notification types <a href="#notification-types" id="notification-types"></a>
+## Notification types
 
-On the [Slack integration page](https://app.aikido.dev/settings/integrations/notifications/slack), click **Create alert** and choose an alert type. Each alert has its own options. After you save an alert, you can send a test message from its actions menu.
+On the [Slack integration page](https://app.aikido.dev/settings/integrations/notifications/slack?regionRedirect=1), click **Create alert** and choose an alert type. Each alert has its own options. After you save an alert, you can send a test message from its actions menu.
 
 ### Instant alerts
 
 Aikido sends a message when it finds a new issue that matches the criteria you set.
 
-* **Team to notify**: **All Teams**, or one team. A team alert only includes issues in the repositories, containers, and other resources linked to that team.
-* **Connected Slack channel**: The channel that receives the alert.
-* **Issue type & Severity**: pick one issue type and one severity level.
-  * Issue types: All Issue Types, Open Source Dependencies, Cloud, Kubernetes, Containers, Exposed Secrets, SAST, IAC, DAST/Surface Monitoring, EOL, Malware, Mobile, License, AI Pentest, Virtual Machines.
-  * Severity levels: Critical issues; High and critical issues; Medium, high and critical issues; Any severity issues.
-
-<figure><img src="https://help.aikido.dev/_assets/754919395cfd/image-435.png" alt="" width="375"><figcaption></figcaption></figure>
+- **Team to notify**: **All Teams**, or one team. A team alert only includes issues in the repositories, containers, and other resources linked to that team.
+- **Connected Slack channel**: The channel that receives the alert.
+- **Issue type & Severity**: pick one issue type and one severity level.
+  - Issue types: All Issue Types, Open Source Dependencies, Cloud, Kubernetes, Containers, Exposed Secrets, SAST, IAC, DAST/Surface Monitoring, EOL, Malware, Mobile, License, AI Pentest, Virtual Machines.
+  - Severity levels: Critical issues; High and critical issues; Medium, high and critical issues; Any severity issues.
 
 ### Weekly digest
 
 Aikido sends a summary every Friday. The message includes new critical findings from that week, open issues by severity, the repository with the most open issues, and a short recap of new findings, findings Aikido ignored automatically, and solved findings. It also includes a link back to Aikido.
 
-* **Team to notify**: **All Teams**, or one team. A team digest only covers that team's resources.
-* **Connected Slack channel**: The channel that receives the digest.
+- **Team to notify**: **All Teams**, or one team. A team digest only covers that team's resources.
+- **Connected Slack channel**: The channel that receives the digest.
 
 ### SLA alerts
 
-Aikido notifies you when an open issue is approaching or has passed its SLA date. These alerts follow your [SLA settings](https://help.aikido.dev/getting-started/core-functionalities/enable-slas-in-aikido), including how many days before the deadline an issue counts as **Due Soon**. Enable SLAs before you create this alert.
+Aikido notifies you when an open issue is approaching or has passed its SLA date. These alerts follow your [SLA settings](https://help.aikido.dev/getting-started/core-functionalities/enable-slas-in-aikido.md), including how many days before the deadline an issue counts as **Due Soon**. Enable SLAs before you create this alert.
 
 SLA alerts apply to the whole workspace. Aikido notifies you for issues that become due soon or breach their SLA after you create the alert, and sends up to 30 SLA Slack messages per day in order to not create too much noise..
 
-* **Alert timing**. Choose one:
-  * **Upon Breach**: Aikido sends a message when an issue breaches its SLA.
-  * **Due Soon**: Aikido sends a message when an issue enters the Due Soon window from your SLA settings.
-* **Connected Slack channel**: The channel that receives the alert.
-* **Severity**: Critical issues; High and critical issues; Medium, high and critical issues; or Any severity issues.
+- **Alert timing**. Choose one:
+  - **Upon Breach**: Aikido sends a message when an issue breaches its SLA.
+  - **Due Soon**: Aikido sends a message when an issue enters the Due Soon window from your SLA settings.
+- **Connected Slack channel**: The channel that receives the alert.
+- **Severity**: Critical issues; High and critical issues; Medium, high and critical issues; or Any severity issues.
 
-## Adding the Aikido Slackbot to a private channel <a href="#adding-the-aikido-slackbot-to-a-private-channel" id="adding-the-aikido-slackbot-to-a-private-channel"></a>
+## Adding the Aikido Slackbot to a private channel
 
 To add the Aikido Slackbot to a private channel, you first need to invite the bot to that channel. Otherwise you're not able to select that channel. (This is so for all Slackbots)
 
@@ -74,11 +69,11 @@ To add the Aikido Slackbot to a private channel, you first need to invite the bo
 2. You'll get a popup asking if you'd like to add Aikido to the channel
 3. **Click "Add to Channel"**
 
-![Slack prompt suggesting to add a user to a channel before messaging the whole group.](https://help.aikido.dev/_assets/9a028ed10cd2/ucarecdn-41bc0618-352e-4cb8-a9d3-feb62fd3ea02.png)
+![Slack prompt suggesting to add a user to a channel before messaging the whole group.](https://help.aikido.dev/_assets/33218cf24a7c/ucarecdn-41bc0618-352e-4cb8-a9d3-feb62fd3ea02.png)
 
-Now you should be able to find your private channel in the app. Create an alert and select that channel. See [Notification types](https://help.aikido.dev/getting-started/chat-and-alerts/slack-notifications#notification-types).
+Now you should be able to find your private channel in the app. Create an alert and select that channel. See [Notification types](https://help.aikido.dev/getting-started/chat-and-alerts/slack-notifications.md#notification-types).
 
-### Alternative method <a href="#alternative-method" id="alternative-method"></a>
+### Alternative method
 
 Alternatively you can add the bot in the following steps:
 
@@ -90,8 +85,8 @@ Alternatively you can add the bot in the following steps:
 
 Now you should be able to find your private channel in the app.
 
-![Slack channel integrations tab showing options to add workflows or apps, with buttons highlighted.](https://help.aikido.dev/_assets/b5bd3375a1a8/ucarecdn-0d1b4b61-2ef7-4bb9-895e-d4366f1ae233.png)
+![Slack channel integrations tab showing options to add workflows or apps, with buttons highlighted.](https://help.aikido.dev/_assets/38d343b06433/ucarecdn-0d1b4b61-2ef7-4bb9-895e-d4366f1ae233.png)
 
 ## Device Protection
 
-[reviewing-install-requests.md](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/reviewing-install-requests)
+- [Approving Install Requests](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/reviewing-install-requests.md)

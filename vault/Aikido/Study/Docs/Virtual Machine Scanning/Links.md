@@ -4,3 +4,4 @@ https://help.aikido.dev/virtual-machine-scanning/azure-virtual-machine-scanning-
 https://help.aikido.dev/virtual-machine-scanning/gcp-virtual-machine-scanning-configuration
 https://help.aikido.dev/virtual-machine-scanning/local-vm-scanning
 https://help.aikido.dev/virtual-machine-scanning/misc
+https://help.aikido.dev/virtual-machine-scanning/azure

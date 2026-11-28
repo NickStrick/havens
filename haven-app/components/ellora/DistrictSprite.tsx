@@ -1,16 +1,19 @@
 "use client";
-import { districtImage, tierFor } from "@/lib/sprites";
+import { districtImage, tierFor, type Phase } from "@/lib/sprites";
 import { HEX, tileArt } from "@/lib/hex";
 import { Emblem } from "./Emblem";
 
 const WALL = "#ece0c2", WALL_SIDE = "#c4b38c", WALL_DARK = "#a89670";
 
+export const LABEL_DY = Math.round(HEX * 0.66);
+
 /** District building. Uses public/assets/districts/<agent>-<tier>.png when present,
  *  otherwise a placeholder with visible depth. Tier grows with finished tasks. */
-export function DistrictSprite({ agent, label, color, element, done, selected, night }:
-  { agent: string; label: string; color: string; element: string; done: number; selected: boolean; night: boolean }) {
-  const tier = tierFor(done);
-  const img = districtImage(agent, tier, night);
+export function DistrictSprite({ agent, color, element, done, phase, tier: fixedTier }:
+  { agent: string; color: string; element: string; done: number; phase: Phase; tier?: number }) {
+  const tier = fixedTier ?? tierFor(done);
+  const night = phase === "night";
+  const img = districtImage(agent, tier, phase);
   return (
     <g>
       {!img && <ellipse cy={6} rx={46} ry={16} fill="#00000026" />}
@@ -22,9 +25,7 @@ export function DistrictSprite({ agent, label, color, element, done, selected, n
           <Building tier={tier} color={color} element={element} night={night} />
         </g>
       )}
-      <text y={Math.round(HEX * 0.66)} textAnchor="middle" fontSize={12} fontWeight={600} fill="#fff"
-        stroke="#000" strokeWidth={3} paintOrder="stroke"
-        style={{ textDecoration: selected ? "underline" : undefined }}>{label}</text>
+      {/* the name is drawn by Ellora's label layer, above every building */}
     </g>
   );
 }

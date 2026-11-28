@@ -2,7 +2,7 @@
 title: "Licensing"
 source: https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview/licensing
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Licensing

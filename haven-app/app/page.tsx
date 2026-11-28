@@ -8,6 +8,8 @@ import { CrewBar } from "@/components/dashboard/CrewBar";
 import { LiveFeed } from "@/components/dashboard/LiveFeed";
 import { CostPanel } from "@/components/dashboard/CostPanel";
 import { BudgetPanel } from "@/components/dashboard/BudgetPanel";
+import { InboxBell } from "@/components/InboxBell";
+import { ChatButton } from "@/components/ChatWindow";
 
 export default function Dashboard() {
   const connected = useForge((s) => s.connected);
@@ -25,6 +27,8 @@ export default function Dashboard() {
               style={{ background: connected ? "var(--good)" : "var(--critical)" }} />
             Forge {connected ? "online" : "offline"}
           </span>
+          <ChatButton />
+          <InboxBell />
           <Link href="/ellora" className="text-ink-2 underline-offset-4 hover:underline">Ellora →</Link>
         </div>
       </header>

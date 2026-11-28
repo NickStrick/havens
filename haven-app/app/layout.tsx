@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ForgeConnector } from "@/components/ForgeConnector";
+import { Overlay } from "@/components/Overlay";
 
 export const metadata: Metadata = {
   title: "Havens Command Center",
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full" suppressHydrationWarning>
         <ForgeConnector />
         {children}
+        <Overlay />
       </body>
     </html>
   );

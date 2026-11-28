@@ -2,7 +2,7 @@
 title: "NET Projects- Security Scanning Best Practices"
 source: https://help.aikido.dev/code-scanning/scanning-practices/net-projects-security-scanning-best-practices
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # NET Projects: Security Scanning Best Practices
@@ -13,26 +13,26 @@ How does Aikido find those dependencies and their transitive subdependencies?
 
 Out of the box, Aikido supports the following files for scanning:
 
-* \*.csproj
-* \*.deps.json
-* packages.lock.json
-* packages.config
-* packages.props
-* paket.lock
+- *.csproj
+- *.deps.json
+- packages.lock.json
+- packages.config
+- packages.props
+- paket.lock
 
 It should be noted that .csproj files often do not contain exact versions for subdependencies. This can cause Aikido to find some false positive CVEs in subdependencies.
 
-## Why you should start using lockfiles <a href="#why-you-should-start-using-lockfiles" id="why-you-should-start-using-lockfiles"></a>
+## Why you should start using lockfiles
 
 It's recommended to use lockfiles that contain a version and a hash for each NuGet dependency as well as the subdependencies.
 
 There are other reasons to use lockfiles besides making security scanning easier for Aikido:
 
-* Using a lockfile protects you against supply chain attacks via malicious packages. This kind of attack is becoming more popular
-* Using a lockfile makes your build more predictable as everyone is using the exact same minor version of packages. Less chance of 'works on my machine'
-* Faster build times: no need for dependency resolution anymore
+- Using a lockfile protects you against supply chain attacks via malicious packages. This kind of attack is becoming more popular
+- Using a lockfile makes your build more predictable as everyone is using the exact same minor version of packages. Less chance of 'works on my machine'
+- Faster build times: no need for dependency resolution anymore
 
-### How to start using lockfiles in your .NET project? <a href="#how-to-start-using-lockfiles-in-your-net-project" id="how-to-start-using-lockfiles-in-your-net-project"></a>
+### How to start using lockfiles in your .NET project?
 
 To create a lock file, you need to add the following lines to your `.csproj` file:
 

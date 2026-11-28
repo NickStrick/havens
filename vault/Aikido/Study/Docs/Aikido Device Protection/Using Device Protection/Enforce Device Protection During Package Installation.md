@@ -2,7 +2,7 @@
 title: "Enforce Device Protection During Package Installation"
 source: https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/enforce-device-protection-package-managers
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Enforce Device Protection During Package Installation
@@ -17,12 +17,14 @@ Supply chain attacks often arrive through dependencies. Device Protection interc
 
 Most package managers support lifecycle hooks or wrapper scripts that run before installation. If the check exits with a non-zero code, the install is aborted and the developer sees a clear message.
 
-**macOS**
+### macOS
+
 ```bash
 /Applications/Aikido\ Endpoint\ Protection.app/Contents/Resources/scripts/healthy
 ```
 
-**Windows**
+### Windows
+
 ```powershell
 & "C:\Program Files\AikidoSecurity\EndpointProtection\scripts\Healthy.ps1"
 ```
@@ -31,7 +33,8 @@ Most package managers support lifecycle hooks or wrapper scripts that run before
 
 The examples below use the macOS path. On Windows, swap in the PowerShell command above.
 
-**npm**
+### npm
+
 Add a `preinstall` script to `package.json`:
 
 ```json
@@ -42,7 +45,8 @@ Add a `preinstall` script to `package.json`:
 }
 ```
 
-**yarn / pnpm**
+### yarn / pnpm
+
 Both yarn and pnpm respect the `preinstall` script in `package.json`:
 
 ```json
@@ -53,7 +57,8 @@ Both yarn and pnpm respect the `preinstall` script in `package.json`:
 }
 ```
 
-**pip / uv**
+### pip / uv
+
 pip and uv have no native pre-install hook. Use a `Makefile` target that wraps the install:
 
 ```makefile
@@ -66,7 +71,8 @@ check-aikido:
 
 Run `make install` instead of `pip install` directly. The same pattern works for `uv sync` or `poetry install`.
 
-**Maven**
+### Maven
+
 Add the `exec-maven-plugin` to the `validate` phase in `pom.xml`. This runs before any dependencies are resolved:
 
 ```xml
@@ -91,7 +97,8 @@ Add the `exec-maven-plugin` to the `validate` phase in `pom.xml`. This runs befo
 </plugin>
 ```
 
-**NuGet**
+### NuGet
+
 Add a `.targets` file to your project (e.g. `CheckAikido.targets`) and import it in your `.csproj`:
 
 ```xml
@@ -125,5 +132,4 @@ Make it executable:
 chmod +x .git/hooks/pre-commit
 ```
 
-> [!info]
-> `.git/hooks` is not tracked by git. To share hooks with your team, use a tool like [Lefthook](https://github.com/evilmartians/lefthook) or [Husky](https://typicode.github.io/husky/) to manage and commit hooks as part of your repository.
+> **Note:** `.git/hooks` is not tracked by git. To share hooks with your team, use a tool like [Lefthook](https://github.com/evilmartians/lefthook) or [Husky](https://typicode.github.io/husky/) to manage and commit hooks as part of your repository.

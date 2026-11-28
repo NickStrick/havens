@@ -1,7 +1,6 @@
 "use client";
 import { memo } from "react";
 import type { Actor } from "@/lib/life";
-import { BASE } from "@/lib/camera";
 import type { TownState } from "@/lib/ellora";
 import { HEX } from "@/lib/hex";
 import { benderSprite, type Pose, type Sprite } from "@/lib/sprites";
@@ -33,7 +32,7 @@ const PIP: Partial<Record<TownState, string>> = { working: "#3987e5", failed: "#
 
 /** One loop of a frame strip, by pose: a slow idle breath, a brisk walk, a full bend, slow sleep. */
 // For ping-pong poses (idle breathing, sleep) this is one pass; a full breath takes twice as long.
-const STRIP_MS: Partial<Record<Pose, number>> = { stand: 1100, walk: 640, practice: 1300, work: 1300, sleep: 1800 };
+const STRIP_MS: Partial<Record<Pose, number>> = { stand: 1100, walk: 640, practice: 1300, work: 1300, sleep: 1800, meditate: 2400 };
 const PINGPONG = new Set<Pose>(["stand", "sleep", "read", "guard", "talk", "meditate", "celebrate", "slump"]);
 
 /** Bender size on the map: 64 px at hex size 56, scaled with the hex. */
@@ -45,11 +44,11 @@ const U = HEX / 56;
  * Plain HTML on its own GPU layer: walking is a composited transform and sprite frames step by
  * moving an image inside a clipped box, so neither redraws the map. (0, 0) is the feet.
  */
-export const BenderActor = memo(function BenderActor({ agent, actor, element, color, state, selected, z, onClick, title }: {
-  agent: string; actor: Actor; element: string; color: string; state: TownState; selected: boolean;
+export const BenderActor = memo(function BenderActor({ agent, actor, ox, oy, element, color, state, selected, z, onClick, title }: {
+  agent: string; actor: Actor; ox: number; oy: number; element: string; color: string; state: TownState; selected: boolean;
   z: number; onClick: (e: React.MouseEvent) => void; title: string;
 }) {
-  const sheet = benderSprite(agent, actor.pose, actor.dir);
+  const sheet = benderSprite(agent, actor.pose, actor.dir, actor.facing);
   // real art draws its own element; the code effects only dress up the placeholder
   const showFx = !sheet && (FX_POSES.has(actor.pose) || (actor.pose === "meditate" && element === "air"));
   const mirror = sheet ? !sheet.directional && actor.facing < 0 : actor.facing < 0;
@@ -58,7 +57,7 @@ export const BenderActor = memo(function BenderActor({ agent, actor, element, co
   return (
     <div className="absolute left-0 top-0 cursor-pointer" onClick={onClick} title={title}
       style={{
-        transform: `translate3d(${actor.x - BASE.x}px, ${actor.y - BASE.y}px, 0)`,
+        transform: `translate3d(${actor.x - ox}px, ${actor.y - oy}px, 0)`,
         transition: `transform ${actor.moveMs}ms linear`, willChange: "transform", zIndex: z,
         opacity: state === "asleep" ? 0.55 : 1,
       }}>
@@ -69,10 +68,10 @@ export const BenderActor = memo(function BenderActor({ agent, actor, element, co
         <div className="sel-pulse pointer-events-none absolute rounded-[50%] border-2 border-white"
           style={{ left: -16 * U, top: 1 - 6 * U, width: 32 * U, height: 12 * U }} />
       )}
-      <div className={`absolute ${(sheet ? SPRITE_ANIM : POSE_ANIM)[actor.pose] ?? ""}`}
+      <div className={`absolute ${(sheet ? (sheet.native ? {} : SPRITE_ANIM) : POSE_ANIM)[actor.pose] ?? ""}`}
         style={{ left: -SPRITE / 2, top: -SPRITE + 4, width: SPRITE, height: SPRITE, transformOrigin: "bottom" }}>
         <div className="h-full w-full" style={mirror ? { transform: "scaleX(-1)" } : undefined}>
-          {sheet ? <SpriteImage sprite={sheet} ms={STRIP_MS[actor.pose] ?? 1100} pingpong={PINGPONG.has(actor.pose)} /> : (
+          {sheet ? <SpriteImage sprite={sheet} ms={STRIP_MS[actor.pose] ?? 1100} pingpong={sheet.pingpong ?? PINGPONG.has(actor.pose)} /> : (
             <svg width={SPRITE} height={SPRITE} overflow="visible" aria-hidden>
               <g transform={`translate(${SPRITE / 2} ${SPRITE - 4}) scale(${U})`}>
                 <Person look={LOOK[agent]} pose={actor.pose} />

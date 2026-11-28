@@ -2,18 +2,19 @@
 title: "Container Image Scanning Overview"
 source: https://help.aikido.dev/container-image-scanning/container-image-scanning-overview
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Container Image Scanning Overview
 
-- **Connect Your Container Registry**
-- **Connect Standalone Registry**
+- [Connect Your Container Registry](https://help.aikido.dev/container-image-scanning/cloud-provider-registries.md)
+- [Connect Standalone Registry](https://help.aikido.dev/container-image-scanning/standalone-registries.md)
 
 Container image scanning in Aikido is designed to treat your images as first-class security assets. It connects three things that are usually siloed: registries (where images live), code (where you can actually fix issues), and runtimes (where risk materializes).
 
-> [!info]
-> Aikido scans both static images and containers deployed to your clusters. Learn more about [in-cluster image scanning](https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning/kubernetes-in-cluster-image-scanning).
+> **Note:** Aikido scans both static images and containers deployed to your clusters. Learn more about [in-cluster image scanning](https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning/kubernetes-in-cluster-image-scanning.md).
+
+[Video](https://vimeo.com/1247186816)
 
 ### Defining container image scanning
 
@@ -38,9 +39,9 @@ Aikido treats your container registry (or build pipeline) as the source of truth
 
 For most cloud registries, you can either use the cloud provider's scanner (e.g., AWS Inspector for AWS ECS) or the Aikido scanner. When the Aikido Scanner is used, Aikido adds:
 
-* License and EOL runtime scanning.
-* Tag-level targeting (i.e., scan only images matching specific tags)
-* Continuous scanning on a daily schedule, even for images that haven’t been pushed recently, so newly disclosed CVEs are picked up over time.
+- License and EOL runtime scanning.
+- Tag-level targeting (i.e., scan only images matching specific tags)
+- Continuous scanning on a daily schedule, even for images that haven’t been pushed recently, so newly disclosed CVEs are picked up over time.
 
 #### Standalone registries
 
@@ -50,9 +51,9 @@ Aikido also connects directly to standalone registries like Docker Hub. After yo
 
 Not all images ever leave your continuous integration system. For those, Aikido provides a local image scanner that you run in your own environment. This scanner can:
 
-* Scan images locally and report issues back into Aikido.
-* Act as a release gate, failing a pipeline when issues at or above a chosen severity are present before pushing to a registry.
-* Act as a pull request gate, comparing the security posture of an image built from a pull request against a base commit, and failing when new issues above a threshold are introduced.
+- Scan images locally and report issues back into Aikido.
+- Act as a release gate, failing a pipeline when issues at or above a chosen severity are present before pushing to a registry.
+- Act as a pull request gate, comparing the security posture of an image built from a pull request against a base commit, and failing when new issues above a threshold are introduced.
 
 This lets you treat container security as a guardrail around build and release instead of just a periodic check after deployment.
 
@@ -62,15 +63,15 @@ A vulnerability in an image is only useful if it can be mapped to the team and c
 
 You can link container images to their corresponding code repositories manually or via smart suggestions. Once linked:
 
-* Container issues appear directly within the relevant repository
-* Container AutoFix becomes available since Aikido can reliably locate the Dockerfile associated with an image (see below)
+- Container issues appear directly within the relevant repository
+- Container AutoFix becomes available since Aikido can reliably locate the Dockerfile associated with an image (see below)
 
 ### SBOMs and software supply chain visibility
 
 A container's Software Bill of Materials helps you reason concretely about what is in the image and where it came from. Once an image has been scanned, you can export a raw SBOM from the container detail page. The export is designed to support:
 
-* Inspecting the **f**ilesystem location**s** where specific components (and their vulnerabilities) were found.
-* Tracking the origin of installed components across layers.
+- Inspecting the **f**ilesystem location**s** where specific components (and their vulnerabilities) were found.
+- Tracking the origin of installed components across layers.
 
 SBOM generation can also be automated via Aikido’s public API, which exposes endpoints for [generating](https://apidocs.aikido.dev/reference/generatecontainersbom) and [downloading](https://apidocs.aikido.dev/reference/exportcontainerrepolicenses) SBOMs for scanned images.
 
@@ -90,17 +91,17 @@ When Aikido finds vulnerabilities in a container’s base image, AutoFix suggest
 
 #### Aikido Images
 
-When upgrading to a newer OS release or base image is expensive or risky, Aikido offers [**Aikido Images**](https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images), a registry of zero-CVE base images for containers. These are:
+When upgrading to a newer OS release or base image is expensive or risky, Aikido offers [**Aikido Images**](https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images.md), a registry of zero-CVE base images for containers. These are:
 
-* Available for both maintained and end-of-life base images
-* Provided as drop-in replacements that are intended to be compatible while removing known severe (critical and high) CVEs
-* [More than 2000 base images](https://images.aikido.dev/images) are available, usable either as a long-term replacement or as an interim step until a full upgrade is feasible
+- Available for both maintained and end-of-life base images
+- Provided as drop-in replacements that are intended to be compatible while removing known severe (critical and high) CVEs
+- [More than 2000 base images](https://images.aikido.dev/images) are available, usable either as a long-term replacement or as an interim step until a full upgrade is feasible
 
 #### Integration with repositories and registries
 
 Container AutoFix relies on the earlier linking steps:
 
-* Linking containers to repositories enables AutoFix for those containers and ensures Dockerfiles are located correctly
-* AutoFix can work with both public and private base images, as long as private base images are scanned by Aikido.
+- Linking containers to repositories enables AutoFix for those containers and ensures Dockerfiles are located correctly
+- AutoFix can work with both public and private base images, as long as private base images are scanned by Aikido.
 
 When you select an option, AutoFix generates a pull request in your source control system containing the updated Dockerfile and associated changes. It can be run manually per image or configured to create PRs on a regular cadence for selected images.

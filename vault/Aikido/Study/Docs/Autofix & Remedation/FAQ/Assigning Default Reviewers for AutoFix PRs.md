@@ -2,7 +2,7 @@
 title: "Assigning Default Reviewers for AutoFix PRs"
 source: https://help.aikido.dev/autofix-and-remediation/faq/assigning-default-reviewers-for-autofix-prs
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Assigning Default Reviewers for AutoFix PRs
@@ -15,7 +15,7 @@ The practical path today is to enforce reviewers on the repository itself with *
 
 Use GitHub's native CODEOWNERS support and branch protection so the right people are requested (and required) whenever AutoFix changes files they own.
 
-### Add a CODEOWNERS file
+### Step 1: Add a CODEOWNERS file
 
 Create a `CODEOWNERS` file in `.github/`, the repository root, or `docs/`. Map the paths AutoFix typically changes (for example lockfiles and package manifests) to the users or teams that should review those PRs:
 
@@ -33,7 +33,7 @@ go.sum @your-org/security-team
 
 Adjust the paths and owners to match your repo layout. See [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) for syntax details.
 
-### Require review from code owners
+### Step 2: Require review from code owners
 
 In your repository's branch protection rules (or rulesets) for the target branch:
 
@@ -42,12 +42,11 @@ In your repository's branch protection rules (or rulesets) for the target branch
 
 With this enabled, GitHub requests reviews from the matching CODEOWNERS and blocks merges until those reviews are satisfied. AutoFix PRs follow the same rules as any other PR.
 
-> [!info]
-> GitHub can also automatically request reviews from CODEOWNERS when a PR touches owned files, even before you require code owner reviews for merging. Required code owner reviews is what makes approval mandatory.
+> **Note:** GitHub can also automatically request reviews from CODEOWNERS when a PR touches owned files, even before you require code owner reviews for merging. Required code owner reviews is what makes approval mandatory.
 
 ## GitLab
 
-On GitLab, Aikido AutoFix adds CODEOWNERS as reviewers on merge requests when there are fewer than 10 CODEOWNERS for the changed files. You can turn that off with `disable_codeowners_as_reviewers` in your repo's `.aikido` file. See [Disabling CODEOWNERS as reviewers](https://help.aikido.dev/autofix-and-remediation/configure/autofix-pr-configuration#disabling-codeowners-as-reviewers).
+On GitLab, Aikido AutoFix adds CODEOWNERS as reviewers on merge requests when there are fewer than 10 CODEOWNERS for the changed files. You can turn that off with `disable_codeowners_as_reviewers` in your repo's `.aikido` file. See [Disabling CODEOWNERS as reviewers](https://help.aikido.dev/autofix-and-remediation/configure/autofix-pr-configuration.md#disabling-codeowners-as-reviewers).
 
 To require those reviews before merge, configure approval rules or CODEOWNER approvals in GitLab itself.
 
@@ -57,8 +56,6 @@ AutoFix adds CODEOWNERS as reviewers on BitBucket based on the `.bitbucket/CODEO
 
 This requires a Workspace Access Token with `account:read` permissions.
 
-<figure><img src="https://help.aikido.dev/_assets/f898d4544f72/image-388.png" alt=""><figcaption></figcaption></figure>
-
 Supported owner identifiers include email, team and username. Workspace groups are currently not supported, BitBucket advises to use teams instead.
 
-You can turn this off with `disable_codeowners_as_reviewers` in your repo's `.aikido` file. See [Disabling CODEOWNERS as reviewers](https://help.aikido.dev/autofix-and-remediation/configure/autofix-pr-configuration#disabling-codeowners-as-reviewers).
+You can turn this off with `disable_codeowners_as_reviewers` in your repo's `.aikido` file. See [Disabling CODEOWNERS as reviewers](https://help.aikido.dev/autofix-and-remediation/configure/autofix-pr-configuration.md#disabling-codeowners-as-reviewers).

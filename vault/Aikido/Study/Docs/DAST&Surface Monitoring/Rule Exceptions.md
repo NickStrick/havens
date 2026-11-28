@@ -2,19 +2,18 @@
 title: "Rule Exceptions"
 source: https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/rule-exceptions
 section: DAST&Surface Monitoring
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Rule Exceptions
 
 A rule exception tells Aikido to ignore matching activity for the rules you pick. Use exceptions to suppress known false positives, such as a deployment tool that legitimately runs a new binary in a container.
 
-> [!warning]
-> Rule exceptions apply to your whole workspace. They have no cluster or VM scope, so a condition such as a namespace or pod name suppresses matching activity on every cluster and VM that has the same value. Use specific conditions to avoid hiding activity you want to see.
+> **Warning:** Rule exceptions apply to your whole workspace. They have no cluster or VM scope, so a condition such as a namespace or pod name suppresses matching activity on every cluster and VM that has the same value. Use specific conditions to avoid hiding activity you want to see.
 
 ## Prerequisites
 
-* The admin role, to add, edit, or delete rule exceptions.
+- The admin role, to add, edit, or delete rule exceptions.
 
 ## View rule exceptions
 
@@ -22,25 +21,25 @@ Go to **Runtime Sensors** → **Rule exceptions** to see each exception with its
 
 ## Add a rule exception
 
-### Open the form
+### Step 1: Open the form
 
 Go to **Runtime Sensors** → **Rule exceptions** and click **Add Rule Exception**. You can also open a detection and click **Actions** → **Add Rule Exception**. Aikido then fills in the name and conditions from the detection, which you can change.
 
-### Name the exception
+### Step 2: Name the exception
 
 Enter a name that explains why the exception exists.
 
-### Define the conditions
+### Step 3: Define the conditions
 
 Select a field, an operator, and a value. Click **Add Condition** to add more.
 
 All conditions in one exception must match for the exception to apply. To match any of several conditions, create a separate exception for each one.
 
-### Pick the rules
+### Step 4: Pick the rules
 
 In **Rules to Apply to**, search for and select one or more rules. The exception applies to each selected rule.
 
-### Save the exception
+### Step 5: Save the exception
 
 Click **Save**.
 
@@ -48,35 +47,34 @@ Click **Save**.
 
 The field names match the names in the **Fields** list of a detection's event, so you can copy values from there.
 
-| Field                        | Matches              |
-| ---------------------------- | -------------------- |
-| `proc.name`                  | Process name         |
-| `user.name`                  | User name            |
-| `k8s.ns.name`                | Kubernetes namespace |
-| `k8s.pod.name`               | Kubernetes pod name  |
-| `container.image.repository` | Container image      |
-| `fd.name`                    | File name            |
-| `fd.directory`               | File directory       |
+| Field | Matches |
+| --- | --- |
+| `proc.name` | Process name |
+| `user.name` | User name |
+| `k8s.ns.name` | Kubernetes namespace |
+| `k8s.pod.name` | Kubernetes pod name |
+| `container.image.repository` | Container image |
+| `fd.name` | File name |
+| `fd.directory` | File directory |
 
 ## Operators
 
-| Operator     | Matches when the field                                                      |
-| ------------ | --------------------------------------------------------------------------- |
-| `=`          | Equals the value.                                                           |
-| `!=`         | Doesn't equal the value.                                                    |
-| `startswith` | Starts with the value.                                                      |
-| `contains`   | Contains the value.                                                         |
-| `glob`       | Matches a pattern with a wildcard, e.g. `web-*`.                            |
-| `in`         | Equals any value in a comma-separated list, e.g. `kube-system, monitoring`. |
+| Operator | Matches when the field |
+| --- | --- |
+| `=` | Equals the value. |
+| `!=` | Doesn't equal the value. |
+| `startswith` | Starts with the value. |
+| `contains` | Contains the value. |
+| `glob` | Matches a pattern with a wildcard, e.g. `web-*`. |
+| `in` | Equals any value in a comma-separated list, e.g. `kube-system, monitoring`. |
 
 ## Limits
 
-* A value can be at most 250 characters.
-* A value can't contain parentheses or line breaks.
-* An exception needs a name, at least one complete condition, and at least one rule.
+- A value can be at most 250 characters.
+- A value can't contain parentheses or line breaks.
+- An exception needs a name, at least one complete condition, and at least one rule.
 
-> [!info]
-> Pod names often end in a generated suffix. When you create an exception from a detection, Aikido uses `glob` with a pattern such as `web-*` for those pods, so the exception keeps matching after a restart.
+> **Note:** Pod names often end in a generated suffix. When you create an exception from a detection, Aikido uses `glob` with a pattern such as `web-*` for those pods, so the exception keeps matching after a restart.
 
 ## Troubleshooting
 
@@ -86,6 +84,6 @@ Check that the exception lists the rule in **Rules to Apply to**, and that every
 
 ## Related
 
-[.](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview)
+- [Runtime Sensors Overview](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview.md)
 
-[detection-rules.md](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/detection-rules)
+- [Detection Rules](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/detection-rules.md)

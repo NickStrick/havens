@@ -2,7 +2,7 @@
 title: "Version difference in UI vs PR"
 source: https://help.aikido.dev/autofix-and-remediation/faq/version-difference-in-ui-vs-pr
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Version difference in UI vs PR

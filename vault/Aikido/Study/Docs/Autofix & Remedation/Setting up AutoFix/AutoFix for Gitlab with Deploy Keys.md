@@ -2,7 +2,7 @@
 title: "AutoFix for Gitlab with Deploy Keys"
 source: https://help.aikido.dev/autofix-and-remediation/configure/autofix-for-gitlab-with-deploy-keys
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # AutoFix for Gitlab with Deploy Keys
@@ -19,15 +19,13 @@ Your PAT is still required. Aikido uses it to add and remove the deploy keys thr
 
 ## Prerequisites
 
-* You are an Aikido admin.
-* A valid AutoFix Personal Access Token (PAT) is configured.
-* The PAT's GitLab user has permission to add deploy keys to the projects you select.
+- You are an Aikido admin.
+- A valid AutoFix Personal Access Token (PAT) is configured.
+- The PAT's GitLab user has permission to add deploy keys to the projects you select.
 
 ### Enable deploy keys
 
-1. In Aikido, go to [GitLab token settings](https://app.aikido.dev/onboarding/gitlab/update-workspace-access-token), open the AutoFix tab, and expand Advanced.
-
-<img src="https://help.aikido.dev/_assets/fed2e4719970/unknown.png" alt="" height="254" width="856">
+1. In Aikido, go to [GitLab token settings](https://app.aikido.dev/onboarding/gitlab/update-workspace-access-token?regionRedirect=1), open the AutoFix tab, and expand Advanced.
 
 2. Under Deploy Key, open the Repositories field and select the repositories AutoFix should push to over SSH using the deploy keys.
 3. Click Add deploy key on repos.
@@ -36,6 +34,6 @@ Wait for the Updating Repositories dialog to finish.
 
 ## Remove deploy keys
 
-1. In Aikido, go to [GitLab token settings](https://app.aikido.dev/onboarding/gitlab/update-workspace-access-token), open the AutoFix tab and expand Advanced.
+1. In Aikido, go to [GitLab token settings](https://app.aikido.dev/onboarding/gitlab/update-workspace-access-token?regionRedirect=1), open the AutoFix tab and expand Advanced.
 2. Unselect the repositories you want to remove.
 3. Click Remove deploy key from repos and confirm.

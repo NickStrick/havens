@@ -2,7 +2,7 @@
 title: "Scaleway Container Registry"
 source: https://help.aikido.dev/container-image-scanning/standalone-registries/scaleway-container-registry
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Scaleway Container Registry
@@ -15,15 +15,15 @@ Follow the simple steps below to activate this feature:
 
 We'll have to create an API key. Direct URL: [https://console.scaleway.com/iam/api-keys](https://console.scaleway.com/iam/api-keys) (see screenshots below)
 
-![User profile dropdown menu showing organization and account management options.](https://help.aikido.dev/_assets/003518fd8b25/ucarecdn-3f7b7754-adbc-4804-94ef-440983cfddc7.png)
+![User profile dropdown menu showing organization and account management options.](https://help.aikido.dev/_assets/67d0354bc917/ucarecdn-3f7b7754-adbc-4804-94ef-440983cfddc7.png)
 
-![IAM dashboard for managing users, API keys, and access permissions in an organization.](https://help.aikido.dev/_assets/3bef1a4723a0/ucarecdn-450023c8-2142-4d95-adf4-3a04e5fc81a6.png)
+![IAM dashboard for managing users, API keys, and access permissions in an organization.](https://help.aikido.dev/_assets/ef35d073f73d/ucarecdn-450023c8-2142-4d95-adf4-3a04e5fc81a6.png)
 
-![API key generation form with user options and expiration settings.](https://help.aikido.dev/_assets/734c0675e369/ucarecdn-8372224e-4e80-46b1-9b6d-6cfb559de972.png)
+![API key generation form with user options and expiration settings.](https://help.aikido.dev/_assets/3dbf6ed510e5/ucarecdn-8372224e-4e80-46b1-9b6d-6cfb559de972.png)
 
-**Step 2:** Enter the collected data in Aikido (direct link: [https://app.aikido.dev/settings/container-image-registry/add/scaleway](https://app.aikido.dev/settings/container-image-registry/add/scaleway))
+**Step 2:** Enter the collected data in Aikido (direct link: [https://app.aikido.dev/settings/container-image-registry/add/scaleway](https://app.aikido.dev/settings/container-image-registry/add/scaleway?regionRedirect=1))
 
-![Form to connect and configure a Scaleway container image registry.](https://help.aikido.dev/_assets/05099fec006d/ucarecdn-4cab47d9-c92e-4555-9c51-ac0766b728f6.png)
+![Form to connect and configure a Scaleway container image registry.](https://help.aikido.dev/_assets/f9f97e3ecd8a/ucarecdn-4cab47d9-c92e-4555-9c51-ac0766b728f6.png)
 
 **Step 3:** Aikido will now find all container repositories you can access and list them.
 

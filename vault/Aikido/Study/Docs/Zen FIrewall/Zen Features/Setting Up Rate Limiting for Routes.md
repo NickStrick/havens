@@ -2,65 +2,64 @@
 title: "Setting Up Rate Limiting for Routes"
 source: https://help.aikido.dev/zen-firewall/zen-features/setting-up-rate-limiting-for-routes
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Setting Up Rate Limiting for Routes
 
-### Introduction <a href="#introduction" id="introduction"></a>
+### Introduction
 
 Zen Firewall by Aikido allows you to **set up rate limiting on routes** to protect your application from abuse, such as preventing excessive password reset requests. You can rate limit, webpages, REST API routes as well as GraphQL APIs.
 
-> [!warning]
-> Rate limiting is not available in lambda or serverless environments
+> **Warning:** Rate limiting is not available in lambda or serverless environments
 
-### Supported Functionality <a href="#supported-functionality" id="supported-functionality"></a>
+### Supported Functionality
 
-* Set rate limiting on specific routes
-* Set rate limiting on multiple routes by adding a wildcard\* route
-* Set rate limiting on IP address or [user ID](https://help.aikido.dev/doc/block-users-with-zen/docbO6Nm6Zb1#how-to-identify-and-block-users), or a [custom group ID](https://help.aikido.dev/zen-firewall/zen-features/setting-up-rate-limiting-for-routes#how-it-works) (e.g. company ID for B2B SaaS)
-* Disable protection for a specific route instead disabling protection for your entire app.
-* [Localhost](http://localhost) or 127.0.0.1 is never rate limited
+- Set rate limiting on specific routes
+- Set rate limiting on multiple routes by adding a wildcard* route
+- Set rate limiting on IP address or [user ID](https://help.aikido.dev/doc/block-users-with-zen/docbO6Nm6Zb1#how-to-identify-and-block-users), or a [custom group ID](https://help.aikido.dev/zen-firewall/zen-features/setting-up-rate-limiting-for-routes.md#how-it-works) (e.g. company ID for B2B SaaS)
+- Disable protection for a specific route instead disabling protection for your entire app.
+- [Localhost](http://localhost) or 127.0.0.1 is never rate limited
 
-> Rate limiting is based on individual IP addresses or [user identification](https://help.aikido.dev/doc/block-users-with-zen/docbO6Nm6Zb1#how-to-identify-and-block-users).\
+> Rate limiting is based on individual IP addresses or [user identification](https://help.aikido.dev/doc/block-users-with-zen/docbO6Nm6Zb1#how-to-identify-and-block-users).
 > For example, if the limit is 10 requests per minute:
 >
-> * ❌ **Blocked**: A single IP making 11 requests will be
-> * ✅ **Allowed:** 11 different IPs making one request each
+> - ❌ **Blocked**: A single IP making 11 requests will be
+> - ✅ **Allowed:** 11 different IPs making one request each
 >
 > This helps prevent abuse while allowing normal traffic from multiple users.
 
-### How to set up rate limiting <a href="#how-to-set-up-rate-limiting" id="how-to-set-up-rate-limiting"></a>
+### How to set up rate limiting
 
 Step 1: Navigate to a specific app and open the Routes tab
 
 Step 2: Open Action Menu of the specific route you wish to apply rate limiting to. Clicking Setup rate limiting will open a modal.
 
-![API routes management interface showing method, route, app name, rate limiting, and status.](https://help.aikido.dev/_assets/5c97a4dd85f0/Screenshot-2025-10-30-at-10.38.17.png)
+![API routes management interface showing method, route, app name, rate limiting, and status.](https://help.aikido.dev/_assets/52e210317e4d/Screenshot-2025-10-30-at-10.38.17.png)
 
 **Step 3**: **Enable Rate Limiting** and specify the number of requests allowed per timeframe. Save by updating the routes.
 
-![Enable and configure rate limiting for PATCH requests to /api/v2/posts/:number.](https://help.aikido.dev/_assets/0912ad7affe7/Screenshot-2025-10-30-at-12.06.25.png)
+![Enable and configure rate limiting for PATCH requests to /api/v2/posts/:number.](https://help.aikido.dev/_assets/ec88df067f7b/Screenshot-2025-10-30-at-12.06.25.png)
 
 > Config changes take up to 1 minute to take effect.
 
-### Setting up rate limiting for multiple routes at once <a href="#setting-up-rate-limiting-for-multiple-endpoints-at-once" id="setting-up-rate-limiting-for-multiple-endpoints-at-once"></a>
+### Setting up rate limiting for multiple routes at once
 
 You can set up rate limiting for multiple routes at once by adding a wildcard route.
 
 **Step 1.** On the routes page, click **Add Route.**
 
-![API routes table showing route, app name, rate limiting, and protected status.](https://help.aikido.dev/_assets/1c31e4047d6f/Screenshot-2025-10-30-at-12.06.53.png)
+![API routes table showing route, app name, rate limiting, and protected status.](https://help.aikido.dev/_assets/f140c84b7026/Screenshot-2025-10-30-at-12.06.53.png)
 
 **Step 2.** Add a wildcard route by adding an `*` in the route.
 
-![Add an API route with rate limiting in Aikido Firewall settings.](https://help.aikido.dev/_assets/2887b088176e/Screenshot-2025-10-30-at-12.06.59.png)
+![Add an API route with rate limiting in Aikido Firewall settings.](https://help.aikido.dev/_assets/d3a52ee75a7e/Screenshot-2025-10-30-at-12.06.59.png)
 
 **Step 3.** The wildcard will appear now in the list. Proceed to set up rate limiting the same way as above.
 
-![POST /auth/\* route: Demo app, 10 requests/min, Protected status.](https://help.aikido.dev/_assets/ee55c5774c19/Screenshot-2025-10-30-at-12.07.54.png)
+![POST /auth/* route: Demo app, 10 requests/min, Protected status.](https://help.aikido.dev/_assets/6c2e0e48511b/Screenshot-2025-10-30-at-12.07.54.png)
 
-## How it works <a href="#how-it-works" id="how-it-works"></a>
+## How it works
 
 ### **Order of operations**
 
@@ -86,14 +85,14 @@ To limit the number of requests for a group of users, you can use the `setRateLi
 
 Available for:
 
-* [Node.js](https://github.com/AikidoSec/firewall-node/blob/main/docs/user.md#rate-limiting-groups)
-* [Python](https://github.com/AikidoSec/firewall-python/blob/main/docs/user.md#rate-limiting-groups)
-* [Java](https://github.com/AikidoSec/firewall-java/blob/main/docs/user.md#rate-limiting-groups)
-* [PHP](https://github.com/AikidoSec/firewall-php/blob/main/docs/user.md#rate-limiting-groups)
-* [Go](https://pkg.go.dev/github.com/AikidoSec/firewall-go/zen#SetRateLimitGroup)
-* [.NET](https://github.com/AikidoSec/firewall-dotnet/blob/main/docs/user.md#rate-limiting-groups)
-* [Ruby](https://github.com/AikidoSec/firewall-ruby/blob/main/docs/rails.md#rate-limiting-groups)
+- [Node.js](https://github.com/AikidoSec/firewall-node/blob/main/docs/user.md#rate-limiting-groups)
+- [Python](https://github.com/AikidoSec/firewall-python/blob/main/docs/user.md#rate-limiting-groups)
+- [Java](https://github.com/AikidoSec/firewall-java/blob/main/docs/user.md#rate-limiting-groups)
+- [PHP](https://github.com/AikidoSec/firewall-php/blob/main/docs/user.md#rate-limiting-groups)
+- [Go](https://pkg.go.dev/github.com/AikidoSec/firewall-go/zen#SetRateLimitGroup)
+- [.NET](https://github.com/AikidoSec/firewall-dotnet/blob/main/docs/user.md#rate-limiting-groups)
+- [Ruby](https://github.com/AikidoSec/firewall-ruby/blob/main/docs/rails.md#rate-limiting-groups)
 
 ## Exceptions
 
-* [To remove rate limits for a specific user, you can disable rate limiting.](https://help.aikido.dev/zen-firewall/zen-features/blocking-users-with-zen-firewall#remove-rate-limiting) This will cause all rate limits to be bypassed for that user.
+- [To remove rate limits for a specific user, you can disable rate limiting.](https://help.aikido.dev/zen-firewall/zen-features/blocking-users-with-zen-firewall.md#remove-rate-limiting) This will cause all rate limits to be bypassed for that user.

@@ -1,6 +1,6 @@
 ---
 generated: ingest_docs
-fetched: 2026-11-08
+fetched: 2026-11-28
 ---
 # AI & Dev Tools
 
@@ -14,18 +14,20 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
 - [[IDE Plugins]]
   - [[IDE Plugins/Cursor IDE|Cursor IDE]]
   - [[IDE Plugins/Eclipse IDE|Eclipse IDE]]
+  - [[IDE Plugins/Features|Features]]
   - [[IDE Plugins/Aikido AI in IDE|Aikido AI in IDE]]
   - [[IDE Plugins/Aikido Expansion Packs|Aikido Expansion Packs]]
   - [[IDE Plugins/Difference Between Aikido Cloud Scanning and IDE Scanning|Difference Between Aikido Cloud Scanning and IDE Scanning]]
   - [[IDE Plugins/Full Workspace Scan in IDE|Full Workspace Scan in IDE]]
   - [[IDE Plugins/IDE Adoption Stats|IDE Adoption Stats]]
   - [[IDE Plugins/Open-Source Dependency Scanning (SCA) in IDE|Open-Source Dependency Scanning (SCA) in IDE]]
-  - [[IDE Plugins/Real-time SAST, Secrets and IaC scananing in IDE|Real-time SAST, Secrets and IaC scananing in IDE]]
+  - [[IDE Plugins/Real-time SAST, Secrets and IaC scanning in IDE|Real-time SAST, Secrets and IaC scanning in IDE]]
   - [[IDE Plugins/Supported languages in IDE|Supported languages in IDE]]
   - [[IDE Plugins/Google Antigravity IDE|Google Antigravity IDE]]
   - [[IDE Plugins/Installing IDE Plugins via MDM|Installing IDE Plugins via MDM]]
   - [[IDE Plugins/JetBrains IDE|JetBrains IDE]]
   - [[IDE Plugins/Kiro IDE|Kiro IDE]]
+  - [[IDE Plugins/Troubleshooting|Troubleshooting]]
   - [[IDE Plugins/Eclipse - Information for Support|Eclipse - Information for Support]]
   - [[IDE Plugins/IDE Plugin Proxy and CA Settings|IDE Plugin Proxy and CA Settings]]
   - [[IDE Plugins/Jetbrains Proxy Setup|Jetbrains Proxy Setup]]
@@ -56,5 +58,5 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[AI Coding Assistants (MCP)/Mistral Vibe MCP|Mistral Vibe MCP]]
   - [[AI Coding Assistants (MCP)/OpenAI Codex CLI MCP|OpenAI Codex CLI MCP]]
   - [[AI Coding Assistants (MCP)/OpenCode MCP|OpenCode MCP]]
-  - [[AI Coding Assistants (MCP)/Token Authentication|Token Authentication]]
+  - [[AI Coding Assistants (MCP)/Alternative Token Authentication|Alternative Token Authentication]]
   - [[AI Coding Assistants (MCP)/Using Aikido MCP|Using Aikido MCP]]

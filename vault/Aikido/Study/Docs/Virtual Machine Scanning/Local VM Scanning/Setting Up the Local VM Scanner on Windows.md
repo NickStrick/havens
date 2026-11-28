@@ -2,7 +2,7 @@
 title: "Setting Up the Local VM Scanner on Windows"
 source: https://help.aikido.dev/virtual-machine-scanning/local-vm-scanning/setting-up-the-local-vm-scanner-windows
 section: Virtual Machine Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Setting Up the Local VM Scanner on Windows
@@ -11,31 +11,34 @@ Aikido VM Scanner is a single-package that installs on your system, automaticall
 
 ### Prerequisites
 
-* Minimum system requirements: at least 1GB RAM.
-* Preferred system requirements: at least 2GB RAM and 4 CPUs.
-* Ensure you have admin privileges on your system
-* Make sure to use the appropriate commands for your system or cloud provider
-* [On Windows, ensure that PowerShell is installed and enabled](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.5)
+- Minimum system requirements: at least 1GB RAM.
+- Preferred system requirements: at least 2GB RAM and 4 CPUs.
+- Ensure you have admin privileges on your system
+- Make sure to use the appropriate commands for your system or cloud provider
+- [On Windows, ensure that PowerShell is installed and enabled](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.5)
 
 ### Installation and Upgrade
 
-Start PowerShell in admin mode, replace `AIKIDO_TOKEN` with [valid token from Local VM scanning page in Aikido](https://app.aikido.dev/settings/integrations/vm-scan-agent). You can also specify the following optional parameters:
+Start PowerShell in admin mode, replace `AIKIDO_TOKEN` with [valid token from Local VM scanning page in Aikido](https://app.aikido.dev/settings/integrations/vm-scan-agent?regionRedirect=1). You can also specify the following optional parameters:
 
-* `VM_TYPE` as one of: `production`, `staging` or `development`.
-* `OUTPUT` as one of: `stdout`, `stderr` or `none`.
-* `INITIAL_SCAN` as one of: `1` or `0`.
+- `VM_TYPE` as one of: `production`, `staging` or `development`.
+- `OUTPUT` as one of: `stdout`, `stderr` or `none`.
+- `INITIAL_SCAN` as one of: `1` or `0`.
 
 ```
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-Invoke-WebRequest -Uri "https://aikido-vm-agent.s3.eu-west-1.amazonaws.com/v1.5.2/AikidoVmScanner.msi" -OutFile "AikidoVmScanner.msi"
+Invoke-WebRequest -Uri "https://aikido-vm-agent.s3.eu-west-1.amazonaws.com/v1.5.4/AikidoVmScanner.msi" -OutFile "AikidoVmScanner.msi"
 msiexec /i AikidoVmScanner.msi /qn /norestart AIKIDO_TOKEN=REPLACE_ME VM_TYPE=production OUTPUT=stdout INITIAL_SCAN=1
 ```
 
-<table><thead><tr><th width="99.64453125">Hash</th><th>AikidoVmScanner.msi</th></tr></thead><tbody><tr><td>MD5</td><td>e3f54b633687383fd8c65ab0a9719e97</td></tr><tr><td>SHA256</td><td>bf88e1a8ffb9084c8bd9826ab92133ea6c0905b34406720abecba313b51e2c45</td></tr></tbody></table>
+| Hash | AikidoVmScanner.msi |
+| --- | --- |
+| MD5 | cb0450b81cce1b6194cd16de8fb05dea |
+| SHA256 | a0060920dc94cbbd094fa358434e0f7b63689b0ba762c18905aa37bc7931fb3d |
 
 If you have an automated process for installation and you always want to be on the latest version, you can use the following link:
 
-* https://aikido-vm-agent.s3.eu-west-1.amazonaws.com/latest/AikidoVmScanner.msi
+- [https://aikido-vm-agent.s3.eu-west-1.amazonaws.com/latest/AikidoVmScanner.msi](https://aikido-vm-agent.s3.eu-west-1.amazonaws.com/latest/AikidoVmScanner.msi)
 
 The VM Scanner Agent runs once a day, at a random time between **4:00 AM - 8:00 AM** (machine time).
 
@@ -51,8 +54,7 @@ If your machine reaches the internet through a corporate proxy, the VM Scanner p
 
 The scan itself runs entirely locally. The only outbound traffic is HTTPS (port 443) to `bg.aikido.dev`, or the regional equivalent such as `bg.us.aikido.dev`.
 
-> [!info]
-> Proxy support is available from version 1.4.5 onwards.
+> **Note:** Proxy support is available from version 1.4.5 onwards.
 
 #### Setting the proxy for the daily scan
 
@@ -100,3 +102,9 @@ msiexec.exe /x (Get-WmiObject -Class Win32_Product | Where-Object { $_.Name -lik
 ### Logs
 
 Logs are available here, along with the last generated SBOM: `C:\ProgramData\AikidoVmScanner\Logs`
+
+### Scans that take too long
+
+If a scan on this machine is slow or doesn't finish, the scanner logs where its time went. You can also run it once in diagnostic mode for more detail:
+
+- [Diagnosing a Slow VM Scan](https://help.aikido.dev/virtual-machine-scanning/local-vm-scanning/diagnosing-a-slow-vm-scan.md)

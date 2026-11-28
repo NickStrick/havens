@@ -2,28 +2,29 @@
 title: "Request a Blocked Install from the Command Line"
 source: https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/aikidoctl-cli/request-a-blocked-install
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Request a Blocked Install from the Command Line
 
 When a package is blocked because it needs admin approval, the desktop shows **Request Access**. On a machine without that desktop, `aikidoctl request` sends the same request. On Windows, run `aikidoctl.exe`. You do not need administrator rights.
 
-The block label is **Needs Admin Approval**, from **Force Requests for New Packages**. See [Configuring Installation Policies](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/configuring-installation-policies). Admins review the request in the [Inbox](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/reviewing-install-requests).
+The block label is **Needs Admin Approval**, from **Force Requests for New Packages**. See [Configuring Installation Policies](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/configuring-installation-policies.md). Admins review the request in the [Inbox](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/reviewing-install-requests.md).
 
 The list is one row per package name, newest first. Several versions of the same package are one request. A row already sent shows **Request Sent**, **Request Approved**, or **Request Rejected**, and is not sent again. Malware, **Block All Installs**, and minimum package age blocks are not listed.
 
-> [!warning]
-> Device Protection keeps this list in memory, and only the newest 500 blocks. Restarting Device Protection, or moving the device to a different permission group, clears the list. Retry the install, then run the command again.
+> **Warning:** Device Protection keeps this list in memory, and only the newest 500 blocks. Restarting Device Protection, or moving the device to a different permission group, clears the list. Retry the install, then run the command again.
 
-**Terminal**
+## Terminal
+
 ```shell
 aikidoctl request
 ```
 
 **Space** selects or clears the highlighted package that is still waiting. **a** selects every waiting package, or clears them if they are all selected. **Enter** sends the selected packages. If none are selected, **Enter** sends the highlighted package, as long as that row is still waiting. **q** or **Esc** leaves without sending.
 
-**Script**
+## Script
+
 Without a terminal, the command prints the list and does not send anything.
 
 ```shell
@@ -34,7 +35,8 @@ aikidoctl request --event <event-id>
 
 `--yes` (or `-y`) requests every package still waiting. `--package` takes one name, repeated or comma-separated. `--event` takes the **ID** column, or a prefix that matches only one row. A name or id that is not waiting is refused, and nothing is sent. `aikidoctl request lodash` is refused too. Use `--package` or `--event`.
 
-**JSON**
+## JSON
+
 ```shell
 aikidoctl request --json
 ```

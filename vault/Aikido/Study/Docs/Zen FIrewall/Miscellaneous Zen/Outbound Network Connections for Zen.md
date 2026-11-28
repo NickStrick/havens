@@ -2,32 +2,31 @@
 title: "Outbound Network Connections for Zen"
 source: https://help.aikido.dev/zen-firewall/miscellaneous/outbound-network-connections-for-zen
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Outbound Network Connections for Zen
 
 Zen requires outbound internet access to function correctly.
 
-During operation, Zen [sends data](https://help.aikido.dev/zen-firewall/miscellaneous/data-sent-by-aikido-zen) to the following Aikido services:
+During operation, Zen [sends data](https://help.aikido.dev/zen-firewall/miscellaneous/data-sent-by-aikido-zen.md) to the following Aikido services:
 
 **EU-based domains:**
 
-* guard.aikido.dev
-* runtime.aikido.dev
+- guard.aikido.dev
+- runtime.aikido.dev
 
 **US-based domains:**
 
-* guard.us.aikido.dev
-* runtime.us.aikido.dev
+- guard.us.aikido.dev
+- runtime.us.aikido.dev
 
 **ME-based domains:**
 
-* guard.me.aikido.dev
-* runtime.me.aikido.dev
+- guard.me.aikido.dev
+- runtime.me.aikido.dev
 
-> [!warning]
-> Both domains use dynamic IPs managed by Aikido’s cloud infrastructure.
+> **Warning:** Both domains use dynamic IPs managed by Aikido’s cloud infrastructure.
 
 If your environment restricts outbound traffic, allow these domains by hostname rather than IP address.
 
@@ -54,4 +53,4 @@ Resolve-DnsName guard.aikido.dev
 Test-NetConnection guard.aikido.dev -Port 443
 ```
 
-If you use a proxy, corporate firewall, VPN, or SSL interception, verify that outbound traffic to `*.aikido.dev` on port 443 is allowed and that Aikido's certificates are not being rewritten. Proxy configuration is covered in [Proxy & Load Balancer Settings](https://help.aikido.dev/zen-firewall/zen-installation-instructions/proxy-load-balancer-settings).
+If you use a proxy, corporate firewall, VPN, or SSL interception, verify that outbound traffic to `*.aikido.dev` on port 443 is allowed and that Aikido's certificates are not being rewritten. Proxy configuration is covered in [Proxy & Load Balancer Settings](https://help.aikido.dev/zen-firewall/zen-installation-instructions/proxy-load-balancer-settings.md).

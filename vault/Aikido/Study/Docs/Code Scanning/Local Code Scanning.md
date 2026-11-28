@@ -2,60 +2,59 @@
 title: "Local Code Scanning"
 source: https://help.aikido.dev/code-scanning/local-code-scanning
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Local Code Scanning
 
 Local code scanning lets you analyze your source code directly on your own machines without sending any code to Aikido. It is useful when you want to test changes during development, work in isolated environments, or keep sensitive repositories fully local.
 
-> [!tip]
-> For most workflows we still recommend using the [standard Aikido integrations](https://help.aikido.dev/code-scanning/connect-your-source-code) as they give faster results and better coverage.
+> **Tip:** For most workflows we still recommend using the [standard Aikido integrations](https://help.aikido.dev/code-scanning/connect-your-source-code.md) as they give faster results and better coverage.
 
-Before you start, make sure you have an Aikido account/workspace that supports local scanning. Follow [Account Creation for Local Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/account-creation-for-local-scanning-on-aikido).
+Before you start, make sure you have an Aikido account/workspace that supports local scanning. Follow [Account Creation for Local Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/account-creation-for-local-scanning-on-aikido.md).
 
-To send Aikido a zip of a repository instead, follow [Upload a Repository as a Zip](https://help.aikido.dev/code-scanning/connect-your-source-code/upload-a-repository-as-a-zip). That upload sends the archive to Aikido, and Aikido stores it. Local scanning keeps the code on your machines.
+To send Aikido a zip of a repository instead, follow [Upload a Repository as a Zip](https://help.aikido.dev/code-scanning/connect-your-source-code/upload-a-repository-as-a-zip.md). That upload sends the archive to Aikido, and Aikido stores it. Local scanning keeps the code on your machines.
 
-If you are looking to scan container images instead, check the [container image scanning docs](https://help.aikido.dev/container-image-scanning/local-image-scanning).
+If you are looking to scan container images instead, check the [container image scanning docs](https://help.aikido.dev/container-image-scanning/local-image-scanning.md).
 
 ## General
 
-[account-creation-for-local-scanning-on-aikido.md](https://help.aikido.dev/code-scanning/local-code-scanning/account-creation-for-local-scanning-on-aikido)
+- [Account Creation for Local Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/account-creation-for-local-scanning-on-aikido.md)
 
-[pr-gating-for-code-using-local-scanner.md](https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner)
+- [PR Gating for Code Using Local Scanner](https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner.md)
 
-[release-gating-for-code-using-local-scanner.md](https://help.aikido.dev/code-scanning/local-code-scanning/release-gating-for-code-using-local-scanner)
+- [Release Gating for Code Using Local Scanner](https://help.aikido.dev/code-scanning/local-code-scanning/release-gating-for-code-using-local-scanner.md)
 
-[performing-nightly-scans-using-the-aikido-local-scanner.md](https://help.aikido.dev/code-scanning/local-code-scanning/performing-nightly-scans-using-the-aikido-local-scanner)
+- [Performing Nightly Scans Using Local Scanner](https://help.aikido.dev/code-scanning/local-code-scanning/performing-nightly-scans-using-the-aikido-local-scanner.md)
 
-[cli-options-for-local-scanner.md](https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner)
+- [CLI Options for local code scanning](https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner.md)
 
 ## CI/CD Integrations
 
-[azure-devops-server-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/azure-devops-server-setup-for-local-code-scanning)
+- [Azure DevOps Server Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/azure-devops-server-setup-for-local-code-scanning.md)
 
-[bitbucket-pipeline-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/bitbucket-pipeline-setup-for-local-code-scanning)
+- [Bitbucket Pipeline Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/bitbucket-pipeline-setup-for-local-code-scanning.md)
 
-[bamboo-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/bamboo-setup-for-local-code-scanning)
+- [Bamboo Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/bamboo-setup-for-local-code-scanning.md)
 
-[circleci-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/circleci-setup-for-local-code-scanning)
+- [CircleCI Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/circleci-setup-for-local-code-scanning.md)
 
-[github-action-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning)
+- [GitHub Action Setup for Local On-Prem Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning.md)
 
-[gitlab-self-managed-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/gitlab-self-managed-setup-for-local-code-scanning)
+- [GitLab Self Managed Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/gitlab-self-managed-setup-for-local-code-scanning.md)
 
-[jenkins-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/jenkins-setup-for-local-code-scanning)
+- [Jenkins Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/jenkins-setup-for-local-code-scanning.md)
 
-[teamcity-pipeline-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/teamcity-pipeline-setup-for-local-code-scanning)
+- [TeamCity Pipeline Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/teamcity-pipeline-setup-for-local-code-scanning.md)
 
 ## Operating Systems
 
-[linux-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/linux-setup-for-local-code-scanning)
+- [Linux Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/linux-setup-for-local-code-scanning.md)
 
-[mac-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/mac-setup-for-local-code-scanning)
+- [Mac Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/mac-setup-for-local-code-scanning.md)
 
-[windows-setup-for-local-code-scanning.md](https://help.aikido.dev/code-scanning/local-code-scanning/windows-setup-for-local-code-scanning)
+- [Windows Setup for Local Code Scanning](https://help.aikido.dev/code-scanning/local-code-scanning/windows-setup-for-local-code-scanning.md)
 
 ## Other
 
-[local-scanning-in-existing-scm-integrated-workspaces.md](https://help.aikido.dev/code-scanning/local-code-scanning/local-scanning-in-existing-scm-integrated-workspaces)
+- [Local Scanning in Existing SCM-Integrated Workspaces](https://help.aikido.dev/code-scanning/local-code-scanning/local-scanning-in-existing-scm-integrated-workspaces.md)

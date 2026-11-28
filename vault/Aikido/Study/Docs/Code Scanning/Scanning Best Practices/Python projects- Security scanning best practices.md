@@ -1,11 +1,11 @@
 ---
-title: "Python projects- Security scanning best practices"
+title: "Python Projects- Security Scanning Best Practices"
 source: https://help.aikido.dev/code-scanning/scanning-practices/python-projects-security-scanning-best-practices
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
-# Python projects: Security scanning best practices
+# Python Projects: Security Scanning Best Practices
 
 Aikido can find known vulnerabilities (CVEs) in your Python dependencies and flag risky or unwanted licenses used by those dependencies.
 
@@ -15,12 +15,12 @@ To do this accurately, Aikido needs access to the exact versions of all your dep
 
 Out of the box, Aikido supports the following files for dependency scanning:
 
-* `uv.lock`
-* `Pipfile.lock`
-* `poetry.lock`
-* `pdm.lock`
-* `requirements.txt` _(fallback only when no lockfile is present)_
-* `requirements.yml` _(fallback only when no lockfile is present)_
+- `uv.lock`
+- `Pipfile.lock`
+- `poetry.lock`
+- `pdm.lock`
+- `requirements.txt` *(fallback only when no lockfile is present)*
+- `requirements.yml` *(fallback only when no lockfile is present)*
 
 If your project only includes a `requirements.txt`, Aikido might not detect the full dependency tree.
 
@@ -30,18 +30,18 @@ For complete and reliable scans, we recommend using uv, a modern Python package 
 
 ## Why use lockfiles?
 
-* **Accurate security scans**: Lockfiles includes every resolved dependency with an exact version, giving Aikido a full view of your risk surface.
-* **Protection against supply chain attacks**: Locking prevents unwanted version changes that could introduce malicious packages.
-* **Predictable builds**: Every environment installs the same versions. Fewer “works on my machine” issues.
-* **Faster installs**: Once dependencies are locked, lockfiles skip heavy resolver steps.
+- **Accurate security scans**: Lockfiles includes every resolved dependency with an exact version, giving Aikido a full view of your risk surface.
+- **Protection against supply chain attacks**: Locking prevents unwanted version changes that could introduce malicious packages.
+- **Predictable builds**: Every environment installs the same versions. Fewer “works on my machine” issues.
+- **Faster installs**: Once dependencies are locked, lockfiles skip heavy resolver steps.
 
 ## How to start using lockfiles in your project
 
 ### UV
 
-To get started, [install uv](https://app.gitbook.com/u/YtGC6vBEHQUXgsipkxva6f5GDpC2) and [set up your project with a pyproject.toml](https://docs.astral.sh/uv/guides/projects/#creating-a-new-project) if it doesn’t already have one.&#x20;
+To get started, [install uv](https://app.gitbook.com/u/YtGC6vBEHQUXgsipkxva6f5GDpC2) and [set up your project with a pyproject.toml](https://docs.astral.sh/uv/guides/projects/#creating-a-new-project) if it doesn’t already have one.
 
-From there, you can [define your dependencies and let uv generate a uv.lock file](https://app.gitbook.com/u/YtGC6vBEHQUXgsipkxva6f5GDpC2) that pins exact versions for every dependency and subdependency.&#x20;
+From there, you can [define your dependencies and let uv generate a uv.lock file](https://app.gitbook.com/u/YtGC6vBEHQUXgsipkxva6f5GDpC2) that pins exact versions for every dependency and subdependency.
 
 Both pyproject.toml and uv.lock should be committed to your repository, and you should avoid editing the lockfile manually.
 
@@ -51,7 +51,7 @@ You can find detailed steps for project setup, dependency management, and migrat
 
 ### Poetry
 
-To get started, [install Poetry and set up your project with a pyproject.toml ](https://python-poetry.org/docs/)if it doesn’t already have one.
+To get started, [install Poetry and set up your project with a pyproject.toml](https://python-poetry.org/docs/)if it doesn’t already have one.
 
 From there, you can [define your dependencies and let Poetry generate a poetry.lock file](https://python-poetry.org/docs/managing-dependencies/) that pins exact versions for every dependency and the packages they rely on.
 

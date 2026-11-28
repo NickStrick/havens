@@ -5,6 +5,9 @@ import { create } from "zustand";
 export const FORGE_HTTP = process.env.NEXT_PUBLIC_FORGE_URL ?? "http://localhost:8787";
 export const FORGE_WS = FORGE_HTTP.replace(/^http/, "ws") + "/ws";
 
+/** Events that are not part of a task run: a job held by the cap, a chat reply. */
+export const LOOSE_EVENTS = new Set(["held", "chat"]);
+
 export type ForgeEvent = { ts: number; agent: string; type: string; detail: string; cost: number | null };
 export type BenderState = "idle" | "working" | "done" | "failed";
 export type Bender = {

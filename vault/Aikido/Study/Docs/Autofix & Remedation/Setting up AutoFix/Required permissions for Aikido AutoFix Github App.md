@@ -2,18 +2,18 @@
 title: "Required permissions for Aikido AutoFix Github App"
 source: https://help.aikido.dev/autofix-and-remediation/configure/required-permissions-for-aikido-autofix-github-app
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Required permissions for Aikido AutoFix Github App
 
 On Monday 24th February 2025 we added additional permissions to the Aikido Autofix GitHub App. The following permissions were added:
 
-* Code: read & write
-* PRs: read & write
-* (new) Workflows: read & write
-* (new) Checks: read
-* (new) Actions: read
+- Code: read & write
+- PRs: read & write
+- (new) Workflows: read & write
+- (new) Checks: read
+- (new) Actions: read
 
 All new installations of the Autofix GitHub app include these permissions. Users that installed the app before February 18th, received an email asking to confirm these new permissions. Until the user confirms the new permissions can be granted, the app will remain on the initial permissions.
 

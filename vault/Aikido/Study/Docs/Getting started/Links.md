@@ -60,3 +60,5 @@ https://help.aikido.dev/getting-started/chat-and-alerts
 https://help.aikido.dev/getting-started/reachability-analysis
 https://help.aikido.dev/getting-started/reachability-analysis/introduction-to-reachability-analysis
 https://help.aikido.dev/getting-started/reachability-analysis/reachability-engine-to-remove-false-positives
+https://help.aikido.dev/getting-started/first-week-setup-checklist
+https://help.aikido.dev/getting-started/automated-user-management/automated-user-management/gitlab-self-managed-integration-for-authentication-and-user-management

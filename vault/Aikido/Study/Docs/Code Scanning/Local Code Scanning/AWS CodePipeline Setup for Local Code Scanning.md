@@ -2,16 +2,16 @@
 title: "AWS CodePipeline Setup for Local Code Scanning"
 source: https://help.aikido.dev/code-scanning/local-code-scanning/aws-codepipeline-setup-for-local-code-scanning
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # AWS CodePipeline Setup for Local Code Scanning
 
 The Aikido Security Local Scanner is a tool that enables you to perform Aikido Security scans within your environment, ensuring your code never leaves your premises. The scans take place locally, and the results are then uploaded to the Aikido Security platform. This setup allows easy integration of the Local Scanner into AWS CodePipeline for reporting purposes.
 
-## How to set up Local Scanning <a href="#how-to-set-up-local-scanning" id="how-to-set-up-local-scanning"></a>
+## How to set up Local Scanning
 
-**Prerequisite**: make sure to have created an account that allows for Local Scanning. [More information on creating a Local Scanning Account](https://help.aikido.dev/code-scanning/local-code-scanning/account-creation-for-local-scanning-on-aikido).
+**Prerequisite**: make sure to have created an account that allows for Local Scanning. [More information on creating a Local Scanning Account](https://help.aikido.dev/code-scanning/local-code-scanning/account-creation-for-local-scanning-on-aikido.md).
 
 In this guide, we’ll create a CI pipeline in AWS using AWS CodePipeline and AWS CodeBuild. The pipeline will run a security scan using the Aikido Security local scanner inside a container image.
 
@@ -27,33 +27,33 @@ Navigate to CodeBuild
 
 #### Create an `aikido-security-scan` project.
 
-* Source: Select `No Source`. The source will be provided by the CodePipeline.
-*   Environment:
+- Source: Select `No Source`. The source will be provided by the CodePipeline.
 
-    * Image: Custom Image
-    * Compute: EC2
-    * Environment type: Linux Container
-    * Image registry: Other Registry
-    * External registry URL: public.ecr.aws/z1o3v2w5/aikidosecurity/local-scanner:latest
+- Environment:
 
-    <figure><img src="https://help.aikido.dev/_assets/6694d2e96302/image-253.png" alt=""><figcaption></figcaption></figure>
-*   Buildspec:
+  - Image: Custom Image
+  - Compute: EC2
+  - Environment type: Linux Container
+  - Image registry: Other Registry
+  - External registry URL: public.ecr.aws/z1o3v2w5/aikidosecurity/local-scanner:latest
 
-    ```
-    version: 0.2
+- Buildspec:
 
-    phases:
-      build:
-        commands:
-          - aikido-local-scanner scan . --apikey $AIKIDO_API_KEY --repositoryname MyRepo --branchname myDefaultBranch
-    ```
+  ```
+  version: 0.2
+
+  phases:
+    build:
+      commands:
+        - aikido-local-scanner scan . --apikey $AIKIDO_API_KEY --repositoryname MyRepo --branchname myDefaultBranch
+  ```
 
 #### Adding your API key to the CodeBuild Project
 
-* Go to the [Local Scanner setup page](https://app.aikido.dev/settings/integrations/localscan)
-* Generate an authentication token and copy. Note that you will only be able to view this token once.
-* Add this token to AWS Secrets Manager with key AIKIDO\_API\_KEY and give the it a name like aikido/local-scanner-api-key. Note the full secret ARN; you'll need it shortly.
-* Your CodeBuild project runs with an IAM service role. This role needs permission to read the secret. Add the following policy, replacing the ARN with your secret's ARN
+- Go to the [Local Scanner setup page](https://app.aikido.dev/settings/integrations/localscan?regionRedirect=1)
+- Generate an authentication token and copy. Note that you will only be able to view this token once.
+- Add this token to AWS Secrets Manager with key AIKIDO_API_KEY and give the it a name like aikido/local-scanner-api-key. Note the full secret ARN; you'll need it shortly.
+- Your CodeBuild project runs with an IAM service role. This role needs permission to read the secret. Add the following policy, replacing the ARN with your secret's ARN
 
 ```
 {
@@ -70,16 +70,16 @@ Navigate to CodeBuild
 }
 ```
 
-* Now go back to the CodeBuild Project and click Edit > Environment > Additional Configuration. Add an environment variable:
-  * Name: AIKIDO\_API\_KEY
-  * Value: aikido/local-scanner-api-key
-  * Type: Secrets Manager
+- Now go back to the CodeBuild Project and click Edit > Environment > Additional Configuration. Add an environment variable:
+  - Name: AIKIDO_API_KEY
+  - Value: aikido/local-scanner-api-key
+  - Type: Secrets Manager
 
 The value format is: \<secret-name>:\<json-key>. CodeBuild will automatically resolve this at build time and inject the value into the environment. See [AWS Docs](https://docs.aws.amazon.com/codebuild/latest/APIReference/API_EnvironmentVariable.html) for more info.
 
 ## 2. Create the CodePipeline
 
-Set up a pipeline for the repository you want to scan.\
+Set up a pipeline for the repository you want to scan.
 Add a source stage that triggers on changes to your default branch. In the Build stage. Choose AWS CodeBuild as the build provider and add the `aikido-security-scan` build project. This connects the pipeline to the build job we created earlier.
 
 ## 3. Check your scanning results

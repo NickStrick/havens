@@ -12,3 +12,5 @@ forge/events.db
 .env
 .venv
 forge/state/
+ /vault
+ vault

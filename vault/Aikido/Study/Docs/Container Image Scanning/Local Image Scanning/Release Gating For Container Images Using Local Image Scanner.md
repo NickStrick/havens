@@ -2,14 +2,14 @@
 title: "Release Gating For Container Images Using Local Image Scanner"
 source: https://help.aikido.dev/container-image-scanning/local-image-scanning/release-gating-for-container-images-using-local-image-scanner
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Release Gating For Container Images Using Local Image Scanner
 
 The Aikido Local Scanner can enforce security gates at different stages of your CI pipeline, including pull requests and releases.
 
-Release gating scans the full build artifact, such as a container image, before it is published or deployed. Unlike [PR gating](https://help.aikido.dev/container-image-scanning/local-image-scanning/pr-gating-for-container-images-using-local-image-scanner), which scans only the changes introduced in a pull request, release gating evaluates the entire build. If the scan finds issues that meet or exceed your configured severity threshold, the CI pipeline fails and the release is blocked.
+Release gating scans the full build artifact, such as a container image, before it is published or deployed. Unlike [PR gating](https://help.aikido.dev/container-image-scanning/local-image-scanning/pr-gating-for-container-images-using-local-image-scanner.md), which scans only the changes introduced in a pull request, release gating evaluates the entire build. If the scan finds issues that meet or exceed your configured severity threshold, the CI pipeline fails and the release is blocked.
 
 This ensures that the final artifact meets your security standards before it reaches production.
 
@@ -21,11 +21,11 @@ Example release gating command:
 ./aikido-local-scanner image-scan your-image-name --apikey AIK_CI_xxx --fail-on critical
 ```
 
-### Examples <a href="#examples" id="examples"></a>
+### Examples
 
-#### GitHub <a href="#github" id="github"></a>
+#### GitHub
 
-For general information about setting up the Local Scanner in a GitHub environment, check out [this article](https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning). Example `.github/workflows/aikido-scan.yml` for release gating:
+For general information about setting up the Local Scanner in a GitHub environment, check out [this article](https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning.md). Example `.github/workflows/aikido-scan.yml` for release gating:
 
 ```yaml
 name: Aikido Docker build and scan
@@ -58,9 +58,9 @@ jobs:
             --fail-on critical
 ```
 
-#### Azure DevOps Server <a href="#azure-devops-server" id="azure-devops-server"></a>
+#### Azure DevOps Server
 
-For general information about setting up the Local Scanner in an Azure DevOps environment, check out [this article](https://help.aikido.dev/container-image-scanning/local-image-scanning/azure-devops-server-setup-for-local-image-scanning). Example for release gating:
+For general information about setting up the Local Scanner in an Azure DevOps environment, check out [this article](https://help.aikido.dev/container-image-scanning/local-image-scanning/azure-devops-server-setup-for-local-image-scanning.md). Example for release gating:
 
 ```yaml
 trigger:

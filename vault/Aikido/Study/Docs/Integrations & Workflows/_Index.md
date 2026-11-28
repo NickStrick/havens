@@ -1,18 +1,19 @@
 ---
 generated: ingest_docs
-fetched: 2026-11-08
+fetched: 2026-11-28
 ---
 # Integrations & Workflows
 
 Top-level pages are the ones listed in Links.md. Indented pages are nested under them.
 
-- [[Liceses &amp; SBOM]]
-  - [[Liceses &amp; SBOM/Licenses &amp; SBOM|Licenses &amp; SBOM]]
-  - [[Liceses &amp; SBOM/SBOM|SBOM]]
-  - [[Liceses &amp; SBOM/SBOM and VEX Export|SBOM and VEX Export]]
+- [[Licenses and SBOM]]
+  - [[Licenses and SBOM/OSS Licenses|OSS Licenses]]
+  - [[Licenses and SBOM/SBOM|SBOM]]
+  - [[Licenses and SBOM/SBOM and VEX Export|SBOM and VEX Export]]
 - [[Aikido Terraform Provider]]
 - [[SIEM Connectors]]
   - [[SIEM Connectors/Coralogix|Coralogix]]
+  - [[SIEM Connectors/Cribl|Cribl]]
   - [[SIEM Connectors/CrowdStrike Falcon Next-Gen SIEM|CrowdStrike Falcon Next-Gen SIEM]]
   - [[SIEM Connectors/Datadog SIEM|Datadog SIEM]]
   - [[SIEM Connectors/Elasticsearch|Elasticsearch]]
@@ -39,7 +40,7 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
 - [[Fix Dependency Issues with AutoTriage and AutoFix]]
 - [[Linear and Slack]]
 - [[Jira Cloud and Slack]]
-- Additional Cloud Providers
+- [[Additional Cloud Providers]]
   - [[Additional Cloud Providers/Scanning Alibaba Cloud with Aikido|Scanning Alibaba Cloud with Aikido]]
   - [[Additional Cloud Providers/Scanning Fly.io with Aikido|Scanning Fly.io with Aikido]]
   - [[Additional Cloud Providers/Scanning Hetzner with Aikido|Scanning Hetzner with Aikido]]
@@ -51,3 +52,4 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Additional Cloud Providers/Scanning STACKIT with Aikido|Scanning STACKIT with Aikido]]
   - [[Additional Cloud Providers/Scanning Tencent Cloud with Aikido|Scanning Tencent Cloud with Aikido]]
   - [[Additional Cloud Providers/Scanning Vultr with Aikido|Scanning Vultr with Aikido]]
+- [[Aikido Webhooks]]

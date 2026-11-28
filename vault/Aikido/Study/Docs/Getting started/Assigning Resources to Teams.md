@@ -2,7 +2,7 @@
 title: "Assigning Resources to Teams"
 source: https://help.aikido.dev/getting-started/manage-teams-and-applications/assigning-resources-to-teams
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Assigning Resources to Teams
@@ -13,15 +13,15 @@ This page explains all available ways to assign resources, including individual 
 
 ### Assign from the Team Page
 
-1. Go to [Settings → Teams](https://app.aikido.dev/settings/teams)
+1. Go to [Settings → Teams](https://app.aikido.dev/settings/teams?regionRedirect=1)
+
 2. Select a team
-3.  Open the Responsibility tab
 
-    <figure><img src="https://help.aikido.dev/_assets/68ce964493aa/Screenshot-2026-02-23-at-11.45.39.png" alt=""><figcaption></figcaption></figure>
+3. Open the Responsibility tab
+
 4. Click "Link Resource"
-5.  Select resource type, and search and add resources<br>
 
-    <figure><img src="https://help.aikido.dev/_assets/1e08c40c54f5/Screenshot-2026-03-10-at-11.38.31.png" alt="" width="563"><figcaption></figcaption></figure>
+5. Select resource type, and search and add resources
 
 ### Assign from the Resource Page
 
@@ -31,13 +31,9 @@ You can also assign a team while viewing the resource itself.
 
 Open a Repository → Configure → Teams responsible
 
-<figure><img src="https://help.aikido.dev/_assets/9688db093cc6/LanguageTool_Overlay-1.png" alt=""><figcaption></figcaption></figure>
-
 #### Cloud Accounts
 
 Open a Cloud Connection → Configure → Teams responsible
-
-<figure><img src="https://help.aikido.dev/_assets/36b1ed37487b/LanguageTool_Overlay-2.png" alt=""><figcaption></figcaption></figure>
 
 ### Domains & API's
 
@@ -45,29 +41,20 @@ Open the Front-end, REST, or GraphQL scan configuration from the Settings page (
 
 You can link it to either a repository or a container. Once linked, the scan inherits the team permissions from that asset.
 
-<figure><img src="https://help.aikido.dev/_assets/0bc04342f35b/Screenshot-2026-02-25-at-19.05.11.png" alt=""><figcaption></figcaption></figure>
-
 ### Bulk Assignment
 
-Bulk actions are available on resource list pages in [settings](https://app.aikido.dev/settings/account).
+Bulk actions are available on resource list pages in [settings](https://app.aikido.dev/settings/account?regionRedirect=1).
 
-> [!info]
-> If bulk actions are not visible, assignment must be done individually.
+> **Note:** If bulk actions are not visible, assignment must be done individually.
 
 **Repositories**
 
-[Settings → Repositories](https://app.aikido.dev/settings/integrations/repositories) → Select multiple → Bulk Actions → Assign to team
-
-<figure><img src="https://help.aikido.dev/_assets/1297d0d34033/LanguageTool_Overlay-3.png" alt=""><figcaption></figcaption></figure>
+[Settings → Repositories](https://app.aikido.dev/settings/integrations/repositories?regionRedirect=1) → Select multiple → Bulk Actions → Assign to team
 
 **Containers**
 
-[Settings → Containers](https://app.aikido.dev/settings/container-image-registry) → Select multiple → Bulk Actions → Assign to team
-
-<figure><img src="https://help.aikido.dev/_assets/b0ed67ce280c/Screenshot_23_02_2026__11_57.png" alt=""><figcaption></figcaption></figure>
+[Settings → Containers](https://app.aikido.dev/settings/container-image-registry?regionRedirect=1) → Select multiple → Bulk Actions → Assign to team
 
 **Cloud**
 
-[Settings -> Clouds](https://app.aikido.dev/settings/integrations/clouds) -> Select multiple -> Bulk Actions -> Assign to team
-
-<figure><img src="https://help.aikido.dev/_assets/5ccf653a469d/image-363.png" alt=""><figcaption></figcaption></figure>
+[Settings -> Clouds](https://app.aikido.dev/settings/integrations/clouds?regionRedirect=1) -> Select multiple -> Bulk Actions -> Assign to team

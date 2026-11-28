@@ -2,7 +2,7 @@
 title: "Why is this IP blocked-"
 source: https://help.aikido.dev/zen-firewall/miscellaneous/why-is-this-ip-blocked
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Why is this IP blocked?
@@ -16,9 +16,6 @@ The **Why is this IP blocked?** tool lets you look up any IP address and see exa
 3. Enter an IP address in the input field.
 4. Click **Check**.
 
-Zen will show you which blocking rules match that IP, such as country blocks, known threat actor lists, user blocks, or a [playbook](https://help.aikido.dev/zen-firewall/zen-features/playbooks).
+Zen will show you which blocking rules match that IP, such as country blocks, known threat actor lists, user blocks, or a [playbook](https://help.aikido.dev/zen-firewall/zen-features/playbooks.md).
 
-<figure><img src="https://help.aikido.dev/_assets/2ed761ebf55a/Screenshot-2026-06-02-at-13.59.45.png" alt="" width="563"><figcaption></figcaption></figure>
-
-> [!info]
-> This tool checks the current state of your blocking rules. If a rule was recently changed, allow up to a minute for it to take effect before checking.
+> **Note:** This tool checks the current state of your blocking rules. If a rule was recently changed, allow up to a minute for it to take effect before checking.

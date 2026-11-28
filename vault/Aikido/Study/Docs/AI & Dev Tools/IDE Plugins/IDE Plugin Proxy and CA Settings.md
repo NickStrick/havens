@@ -2,22 +2,22 @@
 title: "IDE Plugin Proxy and CA Settings"
 source: https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/ide-plugin-proxy-and-ca-settings
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # IDE Plugin Proxy and CA Settings
 
 If your organization routes traffic through a corporate proxy or uses a custom Certificate Authority (CA) for SSL/TLS inspection, the Aikido IDE plugin may not be able to connect. You will need to configure your IDE's proxy and/or CA settings so the plugin can reach `*.aikido.dev`.
 
-Verify you can access `ide.aikido.dev` via proxy before continuing with next steps. You can [find test commands on our troubleshooting connectivity page.](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity)
+Verify you can access `ide.aikido.dev` via proxy before continuing with next steps. You can [find test commands on our troubleshooting connectivity page.](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity.md)
 
 ### VS Code (and variants like Cursor, Windsurf)
 
-[vs-code-proxy-setup.md](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/ide-plugin-proxy-and-ca-settings/vs-code-proxy-setup)
+- [VS Code Proxy Setup](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/ide-plugin-proxy-and-ca-settings/vs-code-proxy-setup.md)
 
 ### JetBrains (IntelliJ IDEA, WebStorm, PyCharm, etc.)
 
-[jetbrains-proxy-setup.md](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/ide-plugin-proxy-and-ca-settings/jetbrains-proxy-setup)
+- [Jetbrains Proxy Setup](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/ide-plugin-proxy-and-ca-settings/jetbrains-proxy-setup.md)
 
 ### Visual Studio
 
@@ -31,4 +31,4 @@ Verify you can access `ide.aikido.dev` via proxy before continuing with next ste
 
 ### Still having issues?
 
-Check the connectivity steps in [Troubleshooting IDE Plugin Connectivity](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity). If the issue persists, contact the Aikido support team with your debug logs and connectivity check output.
+Check the connectivity steps in [Troubleshooting IDE Plugin Connectivity](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity.md). If the issue persists, contact the Aikido support team with your debug logs and connectivity check output.

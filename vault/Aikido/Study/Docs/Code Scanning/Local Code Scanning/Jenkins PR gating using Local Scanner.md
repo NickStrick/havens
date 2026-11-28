@@ -2,33 +2,31 @@
 title: "Jenkins PR gating using Local Scanner"
 source: https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating/jenkins-pr-gating-using-local-scanner
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Jenkins PR gating using Local Scanner
 
 The Aikido Local Scanner can be used to enforce security gates in your CI pipeline.
 
-> [!info]
-> You can also use PR gating with your cloud-connected workspaces (GitHub, BitBucket, etc). Check out our CI [Integration section](https://help.aikido.dev/section/ci-integrations/sg3q6UrIf4qE).
+> **Note:** You can also use PR gating with your cloud-connected workspaces (GitHub, BitBucket, etc). Check out our CI [Integration section](https://help.aikido.dev/section/ci-integrations/sg3q6UrIf4qE).
 
 PR gating ensures that new code meets your security standards before it is merged into the default branch. It scans only the changes introduced in the pull request. If the scan detects new issues that meet or exceed your configured severity threshold, the CI pipeline fails.
 
 This prevents new vulnerabilities from being introduced while allowing existing findings to be addressed separately.
 
-> [!info]
-> We also support [release gating](https://help.aikido.dev/container-image-scanning/local-image-scanning/release-gating-for-container-images-using-local-image-scanner) for teams that want to enforce checks at release time.
+> **Note:** We also support [release gating](https://help.aikido.dev/container-image-scanning/local-image-scanning/release-gating-for-container-images-using-local-image-scanner.md) for teams that want to enforce checks at release time.
 
 To enable PR gating, add the `--fail-on <severity>` option to select your preferred severity level. Then, add the `--gating-mode pr` option to signify that you wish to perform PR gating. You must also specify the base (`--base-commit-id <commit-id>`) and head commit (`--head-commit-id <commit-id>`). If there a scan was previously performed on the base commit id, the scan results will be compared to those. If not, the results will be compared to the most recent scan on your default branch.
 
-For general information about setting up the Local Scanner in Jenkins environment, check out [this article](https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning).
+For general information about setting up the Local Scanner in Jenkins environment, check out [this article](https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning.md).
 
 #### How it works
 
 There are three moving parts:
 
-1. &#x20;**Integration between your SCM and Jenkins.**
-2. **A Multibranch Pipeline job** with the _Discover pull requests_ behavior. This makes Jenkins build each open pull request. On a PR build, Jenkins checks out the source branch and exposes the standard change-request environment variables (`CHANGE_ID`, `CHANGE_TARGET`, `CHANGE_BRANCH`).
+1. **Integration between your SCM and Jenkins.**
+2. **A Multibranch Pipeline job** with the *Discover pull requests* behavior. This makes Jenkins build each open pull request. On a PR build, Jenkins checks out the source branch and exposes the standard change-request environment variables (`CHANGE_ID`, `CHANGE_TARGET`, `CHANGE_BRANCH`).
 3. **The Aikido Local Scanner**, run from your `Jenkinsfile` in `--gating-mode pr`.
 
 ```
@@ -135,6 +133,6 @@ sh """
 """
 ```
 
-* **`--fail-on critical`** sets the severity threshold. Change it to `high`, `medium`, or `low` to gate more strictly.
+- **`--fail-on critical`** sets the severity threshold. Change it to `high`, `medium`, or `low` to gate more strictly.
 
 Setup the gate enforcement in your SCM to match your needs.

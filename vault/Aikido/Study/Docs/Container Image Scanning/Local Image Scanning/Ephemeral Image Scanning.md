@@ -2,7 +2,7 @@
 title: "Ephemeral Image Scanning"
 source: https://help.aikido.dev/container-image-scanning/local-image-scanning/ephemeral-image-scanning
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Ephemeral Image Scanning
@@ -13,8 +13,8 @@ To run a one-time stand-alone image scan that writes results to a file run a com
 ./aikido-local-scan ephemeral-image-scan your-image-name --apikey AIK_CI_xxx
 ```
 
-This will write findings to an `aikido-image-scan-results.json` file.\
-\
+This will write findings to an `aikido-image-scan-results.json` file.
+
 All CLI options:
 
 ```

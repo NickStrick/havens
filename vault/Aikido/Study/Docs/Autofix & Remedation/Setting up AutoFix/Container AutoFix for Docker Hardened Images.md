@@ -2,7 +2,7 @@
 title: "Container AutoFix for Docker Hardened Images"
 source: https://help.aikido.dev/autofix-and-remediation/configure/container-autofix-for-docker-hardened-images
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Container AutoFix for Docker Hardened Images
@@ -11,9 +11,10 @@ Container AutoFix can upgrade base images from Docker Hardened Images (DHI) on `
 
 ## Prerequisites
 
-* A Docker account with access to Docker Hardened Images.
-* A Dockerfile that uses `dhi.io` base images, for example:
+- A Docker account with access to Docker Hardened Images.
+- A Dockerfile that uses `dhi.io` base images, for example:
 
+**Dockerfile**
 ```dockerfile
 FROM dhi.io/node:24-alpine3.23-dev AS build-base
 # ...
@@ -34,37 +35,37 @@ The registry for the private base image could not be found, container autofix is
 
 ## Connect Docker Hub for Docker Hardened Images
 
-### Create a Docker access token
+### Step 1: Create a Docker access token
 
 In [Docker Home](https://app.docker.com/), go to **Account settings** → **Personal access tokens** and click **Generate new token**. Enter a description, set **Repository permissions** to **Repo Public Read-only**, and click **Generate**. Copy the token.
 
-<figure><img src="https://help.aikido.dev/_assets/fbddda8a9570/docker-hub-personal-access-token-repo-public-read-only.png" alt="Docker Create access token page with Repository permissions set to Repo Public Read-only"><figcaption></figcaption></figure>
+![Docker Create access token page with Repository permissions set to Repo Public Read-only](https://help.aikido.dev/_assets/24e3ec2c5b55/docker-hub-personal-access-token-repo-public-read-only.png)
 
 To use an organization access token instead, give it the **Read public repositories** permission. Use your Docker organization name as the username in the next step.
 
-### Connect Docker Hub in Aikido
+### Step 2: Connect Docker Hub in Aikido
 
-Go to [**Settings** → **Containers**](https://app.aikido.dev/settings/container-image-registry), click **Connect Registry**, and select **Docker Hub**.
+Go to [**Settings** → **Containers**](https://app.aikido.dev/settings/container-image-registry?regionRedirect=1), click **Connect Registry**, and select **Docker Hub**.
 
-<figure><img src="https://help.aikido.dev/_assets/5fe2ffa47099/connect-container-registry-docker-hub.png" alt="Scan Your Container Images modal with Docker Hub listed next to AWS Elastic Container Registry and Azure Container Registry"><figcaption></figcaption></figure>
+![Scan Your Container Images modal with Docker Hub listed next to AWS Elastic Container Registry and Azure Container Registry](https://help.aikido.dev/_assets/17721303a8e1/connect-container-registry-docker-hub.png)
 
-### Enter the credentials
+### Step 3: Enter the credentials
 
 Fill in the form and click **Save**:
 
-* **Username:** your Docker username, or your Docker organization name for an organization access token.
-* **Access token:** the token from the first step.
-* **Organization name:** optional. You don't need it for Docker Hardened Images.
+- **Username:** your Docker username, or your Docker organization name for an organization access token.
+- **Access token:** the token from the first step.
+- **Organization name:** optional. You don't need it for Docker Hardened Images.
 
-### Run Container AutoFix again
+### Step 4: Run Container AutoFix again
 
-Go to [**AutoFix** → **Cloud** → **Containers**](https://app.aikido.dev/issues/fix/container) and click **Regenerate AutoFix** in the action menu of your container, or **Create AutoFix** if it has no AutoFix yet. AutoFix now pulls the `dhi.io` base images and suggests upgrades.
+Go to [**AutoFix** → **Cloud** → **Containers**](https://app.aikido.dev/issues/fix/container?regionRedirect=1) and click **Regenerate AutoFix** in the action menu of your container, or **Create AutoFix** if it has no AutoFix yet. AutoFix now pulls the `dhi.io` base images and suggests upgrades.
 
 ## Troubleshooting
 
 ### AutoFix still can't find the registry
 
-Check that a Docker Hub registry is connected and active on [**Settings** → **Containers**](https://app.aikido.dev/settings/container-image-registry).
+Check that a Docker Hub registry is connected and active on [**Settings** → **Containers**](https://app.aikido.dev/settings/container-image-registry?regionRedirect=1).
 
 ### AutoFix can't pull the `dhi.io` image
 
@@ -72,8 +73,8 @@ Aikido uses the first active Docker Hub registry in your workspace. Check that i
 
 ## Related
 
-[setting-up-container-autofix.md](https://help.aikido.dev/autofix-and-remediation/configure/setting-up-container-autofix)
+- [Setting up Container AutoFix](https://help.aikido.dev/autofix-and-remediation/configure/setting-up-container-autofix.md)
 
-[ai-autofix-for-containers.md](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-containers)
+- [AutoFix for Containers](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-containers.md)
 
-[docker-hub-images.md](https://help.aikido.dev/container-image-scanning/standalone-registries/docker-hub-images)
+- [Docker Hub images](https://help.aikido.dev/container-image-scanning/standalone-registries/docker-hub-images.md)

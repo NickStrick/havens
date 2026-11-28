@@ -2,7 +2,7 @@
 title: "Bypassed IPs"
 source: https://help.aikido.dev/zen-firewall/zen-features/bypassed-ips
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Bypassed IPs
@@ -25,15 +25,14 @@ In some cases, you may want Zen fully enabled to observe detections and blocking
 
 ## How to configure bypassed IPs
 
-> [!danger]
-> All Zen security features will be disabled for the configured IPs, so only add sources you fully trust.
+> **Danger:** All Zen security features will be disabled for the configured IPs, so only add sources you fully trust.
 
 1. Go to the Firewall tab in the Aikido dashboard
-2.  Scroll to the Danger zone section at the bottom of the page<br>
 
-    <figure><img src="https://help.aikido.dev/_assets/59a200b0c75f/Screenshot-2026-01-13-at-16.22.24.png" alt=""><figcaption></figcaption></figure>
-3.  Select Manage Bypass List<br>
+2. Scroll to the Danger zone section at the bottom of the page
 
-    <figure><img src="https://help.aikido.dev/_assets/79fc10ede02b/Screenshot-2026-03-06-at-09.24.20.png" alt=""><figcaption></figcaption></figure>
+3. Select Manage Bypass List
+
 4. Add one or more IP addresses or CIDR ranges
+
 5. Save your changes

@@ -2,7 +2,7 @@
 title: "Gradle - Jacoco version changes"
 source: https://help.aikido.dev/autofix-and-remediation/faq/gradle-jacoco-version-changes
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Gradle - Jacoco version changes

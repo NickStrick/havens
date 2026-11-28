@@ -2,7 +2,7 @@
 title: "Deep Review Memory"
 source: https://help.aikido.dev/deep-review/memory
 section: Deep Review
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Deep Review Memory
@@ -17,23 +17,23 @@ Reply to a Deep Review comment in the pull request, in plain language. You don't
 
 Aikido adds the reply to memory when it describes a lasting choice, such as "This is intentional because we validate on the server." A reply that only closes this one finding, or that says you will fix it later, stays on that pull request.
 
-Ignoring a finding still closes that finding. See [reply in natural language](https://help.aikido.dev/deep-review/how-deep-review-works#reply-in-natural-language).
+Ignoring a finding still closes that finding. See [reply in natural language](https://help.aikido.dev/deep-review/how-deep-review-works.md#reply-in-natural-language).
 
 On later pull requests, Deep Review uses this memory so it does not repeat feedback your team already answered. A new or different issue is still reported.
 
-Memory belongs to one repository. [Linked repositories](https://help.aikido.dev/deep-review/link-repositories) add context for a review. Each repository keeps its own memory.
+Memory belongs to one repository. [Linked repositories](https://help.aikido.dev/deep-review/link-repositories.md) add context for a review. Each repository keeps its own memory.
 
-To write guidance yourself, put it in `AGENTS.md`. See [Guide Agents with Repository Files](https://help.aikido.dev/ai-and-dev-tools/guide-an-audit-with-repository-files).
+To write guidance yourself, put it in `AGENTS.md`. See [Guide Agents with Repository Files](https://help.aikido.dev/ai-and-dev-tools/guide-an-audit-with-repository-files.md).
 
 ## View memory
 
 **View Memory** is available when Deep Review is on for the repository and memory already exists.
 
-1. Open [**Repositories**](https://app.aikido.dev/repositories) and select the repository.
+1. Open [**Repositories**](https://app.aikido.dev/repositories?regionRedirect=1) and select the repository.
 2. Open its **Repository Settings**.
 3. On the **Deep PR Review** card, click **View Memory**.
 
-<div data-with-frame="true"><figure><img src="https://help.aikido.dev/_assets/0475e7b44da1/deep-review-memory.png" alt="Deep PR Review card with Memory last updated 2 hours ago and a View Memory button."><figcaption></figcaption></figure></div>
+![Deep PR Review card with Memory last updated 2 hours ago and a View Memory button.](https://help.aikido.dev/_assets/0475e7b44da1/deep-review-memory.png)
 
 The dialog is titled **Deep Review Memory** and marked **Read Only**. It shows the repository name, when memory was last updated, and the entries Aikido is using.
 
@@ -41,7 +41,7 @@ The card shows one of these:
 
 | What the card shows | What it means |
 | --- | --- |
-| Deep Review is off for this repository. | Turn on Deep Review in [PR Checks](https://help.aikido.dev/deep-review/configure-deep-review) first. |
+| Deep Review is off for this repository. | Turn on Deep Review in [PR Checks](https://help.aikido.dev/deep-review/configure-deep-review.md) first. |
 | No memory yet. Check back after a few reviews. | No reply has been stored yet. |
 | Last updated 2 hours ago. | Memory exists. The time is when Aikido last changed it. Click **View Memory**. |
 
@@ -57,10 +57,10 @@ Deep Review uses memory so it does not repeat feedback your team already answere
 
 ## Related
 
-[How Deep Review Works](https://help.aikido.dev/deep-review/how-deep-review-works)
+- [How Deep Review Works](https://help.aikido.dev/deep-review/how-deep-review-works.md)
 
-[Configure Deep Review](https://help.aikido.dev/deep-review/configure-deep-review)
+- [Configure Deep Review](https://help.aikido.dev/deep-review/configure-deep-review.md)
 
-[Link Repositories for Deep Review](https://help.aikido.dev/deep-review/link-repositories)
+- [Linked Repositories](https://help.aikido.dev/deep-review/link-repositories.md)
 
-[Guide Agents with Repository Files](https://help.aikido.dev/ai-and-dev-tools/guide-an-audit-with-repository-files)
+- [Guide Agents with Repository Files](https://help.aikido.dev/ai-and-dev-tools/guide-an-audit-with-repository-files.md): Commit markdown in the repository so Aikido agents can follow your architecture, trust boundaries, and accepted risks.

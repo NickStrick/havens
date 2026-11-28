@@ -2,7 +2,7 @@
 title: "CLI Options for Local image scanning"
 source: https://help.aikido.dev/container-image-scanning/local-image-scanning/cli-options-for-local-image-scanning
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # CLI Options for Local image scanning
@@ -44,11 +44,11 @@ Options:
   -h, --help                       display help for command
 ```
 
-For repository scanning CLI options, see [here](https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner).
+For repository scanning CLI options, see [here](https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner.md).
 
-## Common use cases <a href="#common-use-cases" id="common-use-cases"></a>
+## Common use cases
 
-Below you can find some example configurations of common use cases.<br>
+Below you can find some example configurations of common use cases.
 
 **I want to run an image scan**
 
@@ -81,6 +81,17 @@ aikido-local-scanner image-scan my-image
 --apikey AIK_CI_xxx 
 --output-cyclonedx-json sbom.json
 ```
+
+**I want to scan a directory of binaries and write a CycloneDX SBOM**
+
+```shellscript
+aikido-local-scanner image-scan /path/to/directory \
+--apikey AIK_CI_xxx \
+--image-name my-product \
+--output-cyclonedx-json sbom.json
+```
+
+The scan also creates a container in your workspace. See [Compiled artifact scanning with Local Scanner](https://help.aikido.dev/container-image-scanning/local-image-scanning/file-system-scanning-with-local-scanner.md).
 
 **I want to run an image scan on a registry image for multiple architectures in one command. This will create a separate image in feed with results per architecture.**
 

@@ -2,7 +2,7 @@
 title: "Multiple OpenAPI Specs on the Same URL"
 source: https://help.aikido.dev/dast-surface-monitoring/api-scanning/multiple-openapi-specs-on-the-same-url
 section: DAST&Surface Monitoring
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Multiple OpenAPI Specs on the Same URL
@@ -20,17 +20,16 @@ A URL fragment is the part after `#`. Browsers and HTTP clients never send it to
 
 ## Add a spec for the same URL
 
-1. Go to [Domains](https://app.aikido.dev/domains) and click **Add Domain**.
+1. Go to [Domains](https://app.aikido.dev/domains?regionRedirect=1) and click **Add Domain**.
 2. Expand **Advanced** and select **REST API**.
 3. Enter the base URL with a fragment named after the service, e.g. `https://staging.example.com/api#orders`.
-4. Add the OpenAPI spec for this service. See [REST API & Web App Scanning](https://help.aikido.dev/dast-surface-monitoring/api-scanning/rest-api-scanning) for the spec options.
+4. Add the OpenAPI spec for this service. See [REST API & Web App Scanning](https://help.aikido.dev/dast-surface-monitoring/api-scanning/rest-api-scanning.md) for the spec options.
 5. Repeat with a new fragment name, e.g. `#billing`, for each additional spec.
 
-> [!info]
-> Authentication and [additional headers](https://help.aikido.dev/dast-surface-monitoring/api-scanning/add-additional-headers-in-api-scanning) are set per domain. Configure them on every fragment domain that needs them.
+> **Note:** Authentication and [additional headers](https://help.aikido.dev/dast-surface-monitoring/api-scanning/add-additional-headers-in-api-scanning.md) are set per domain. Configure them on every fragment domain that needs them.
 
 ## Related
 
-[rest-api-scanning.md](https://help.aikido.dev/dast-surface-monitoring/api-scanning/rest-api-scanning)
+- [REST API & Web App Scanning](https://help.aikido.dev/dast-surface-monitoring/api-scanning/rest-api-scanning.md)
 
-[authenticated-api-scanning-for-rest-graphql.md](https://help.aikido.dev/dast-surface-monitoring/api-scanning/authenticated-api-scanning-for-rest-graphql)
+- [Authenticated API Scanning for REST/GraphQL](https://help.aikido.dev/dast-surface-monitoring/api-scanning/authenticated-api-scanning-for-rest-graphql.md)

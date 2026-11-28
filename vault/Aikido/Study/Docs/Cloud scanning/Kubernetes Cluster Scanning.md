@@ -2,36 +2,34 @@
 title: "Kubernetes Cluster Scanning"
 source: https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning
 section: Cloud scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Kubernetes Cluster Scanning
 
 ## Why connect your Kubernetes clusters?
 
-While Aikido [scans your infrastructure as code files](https://help.aikido.dev/code-scanning/scanning-practices/sast-by-aikido-supported-languages-and-security-focus), including Kubernetes manifests and Helm charts, connecting your cluster enables Aikido to perform more (and more powerful) checks, as well as validating your actual environments.
+While Aikido [scans your infrastructure as code files](https://help.aikido.dev/code-scanning/scanning-practices/sast-by-aikido-supported-languages-and-security-focus.md), including Kubernetes manifests and Helm charts, connecting your cluster enables Aikido to perform more (and more powerful) checks, as well as validating your actual environments.
 
-Aikido assesses your Kubernetes resources against [a set of rules](https://app.aikido.dev/clouds/checks?cloudCheckType=kubernetes), generating issues for any deviation. You can see the generated issues [in your feed](https://app.aikido.dev/queue?issue_type_filter=kubernetes), by sorting for "Kubernetes Configurations".
+Aikido assesses your Kubernetes resources against [a set of rules](https://app.aikido.dev/clouds/checks?cloudCheckType=kubernetes&regionRedirect=1), generating issues for any deviation. You can see the generated issues [in your feed](https://app.aikido.dev/queue?issue_type_filter=kubernetes&regionRedirect=1), by sorting for "Kubernetes Configurations".
 
-<figure><img src="https://help.aikido.dev/_assets/b21490ae24a8/image-154.png" alt=""><figcaption></figcaption></figure>
-
-Moreover, Aikido can scan the images deployed in your cluster. More on this [below](https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning#image-scanning).
+Moreover, Aikido can scan the images deployed in your cluster. More on this in [Kubernetes In-Cluster Image Scanning](https://help.aikido.dev/cloud-scanning/kubernetes-cluster-scanning/kubernetes-in-cluster-image-scanning.md).
 
 ## Getting Started
 
-Go to [the Clouds page](https://app.aikido.dev/clouds), click "Connect Cloud", and choose "Kubernetes". This applies to all Kubernetes environments, including AWS EKS, Azure Kubernetes Service, Google Kubernetes Engine, and other managed Kubernetes services, as well as self-managed on-premises or cloud-based deployments.
+Go to [the Clouds page](https://app.aikido.dev/clouds?regionRedirect=1), click "Connect Cloud", and choose "Kubernetes". This applies to all Kubernetes environments, including AWS EKS, Azure Kubernetes Service, Google Kubernetes Engine, and other managed Kubernetes services, as well as self-managed on-premises or cloud-based deployments.
 
 In the first step, you will provide the following:
 
-* **Cluster name**: This is used only in Aikido. You can provide any name you see fit, but it must be unique within the Aikido workspace.
-* **Excluded namespaces**: Optionally, you can exclude the collection of resources from specific Kubernetes namespaces. An option to quickly add commonly excluded namespaces is available. (e.g., kube-system, kube-public, cloud provider-specific namespaces, etc.).
-* **Image scanning**: An additional component will be installed in your cluster responsible for generating SBOMs from your container images. These SBOM are then scanned by Aikido, and you will see any issues impacting these images. See [Kubernetes In-Cluster Image Scanning](https://help.aikido.dev/~/revisions/zVer63pN7HO83qF6ZCQx/cloud-scanning/kubernetes-cluster-scanning/kubernetes-in-cluster-image-scanning).
-* **Environment**: This is identical to the purpose of cloud, allowing Aikido to adjust the severity of the findings.
+- **Cluster name**: This is used only in Aikido. You can provide any name you see fit, but it must be unique within the Aikido workspace.
+- **Excluded namespaces**: Optionally, you can exclude the collection of resources from specific Kubernetes namespaces. An option to quickly add commonly excluded namespaces is available. (e.g., kube-system, kube-public, cloud provider-specific namespaces, etc.).
+- **Image scanning**: An additional component will be installed in your cluster responsible for generating SBOMs from your container images. These SBOM are then scanned by Aikido, and you will see any issues impacting these images. See [Kubernetes In-Cluster Image Scanning](https://help.aikido.dev/~/revisions/zVer63pN7HO83qF6ZCQx/cloud-scanning/kubernetes-cluster-scanning/kubernetes-in-cluster-image-scanning).
+- **Environment**: This is identical to the purpose of cloud, allowing Aikido to adjust the severity of the findings.
 
 Next, you will install the Aikido agent in your cluster. You will need:
 
-* [The Helm CLI](https://helm.sh/docs/intro/install/)
-* Access to the cluster and permissions to install a Helm chart
+- [The Helm CLI](https://helm.sh/docs/intro/install/)
+- Access to the cluster and permissions to install a Helm chart
 
 Follow the in-app steps to install the chart that will deploy the Aikido agent as a deployment (currently running as a single pod). The agent should start in a few seconds and you should be able to finalize the onboarding.
 
@@ -39,11 +37,10 @@ Follow the in-app steps to install the chart that will deploy the Aikido agent a
 
 You can update the excluded namespaces and enable/disable the in-cluster image scanning on a cluster that's already connected.
 
-> [!info]
-> When changing the in-cluster image scanning setting, you must ensure the SBOM collector is enabled or disabled accordingly in the [Kubernetes agent Helm release](https://github.com/AikidoSec/helm-charts/blob/main/kubernetes-agent/values.yaml#L27). This setting is not updated automatically.
-> 
+> **Note:** When changing the in-cluster image scanning setting, you must ensure the SBOM collector is enabled or disabled accordingly in the [Kubernetes agent Helm release](https://github.com/AikidoSec/helm-charts/blob/main/kubernetes-agent/values.yaml#L27). This setting is not updated automatically.
+>
 > In most cases, you can apply the change with:
-> 
+>
 > ```shellscript
 > helm upgrade aikido -n aikido \
 >   aikido/kubernetes-agent \
@@ -55,8 +52,7 @@ You can update the excluded namespaces and enable/disable the in-cluster image s
 
 Runtime Sensors can monitor a connected cluster for threats. Turn on the threat detection toggle in the cluster's edit settings.
 
-> [!warning]
-> The toggle alone doesn't start threat detection. Run a Helm upgrade with `runtimeDetection.enabled=true`. For more information, see [Enable Runtime Sensors](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/enable-runtime-sensors).
+> **Warning:** The toggle alone doesn't start threat detection. Run a Helm upgrade with `runtimeDetection.enabled=true`. For more information, see [Enable Runtime Sensors](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/enable-runtime-sensors.md).
 
 ## OpenShift Support
 
@@ -68,9 +64,9 @@ OpenShift commonly uses image mirrors (for example via Quay or internal registri
 
 To achieve this, the agent reads OpenShift image mirror configuration from the cluster, including:
 
-* `ImageContentSourcePolicies`
-* `ImageDigestMirrorSets`
-* `ImageTagMirrorSets`
+- `ImageContentSourcePolicies`
+- `ImageDigestMirrorSets`
+- `ImageTagMirrorSets`
 
 This ensures accurate image identification, vulnerability correlation, and avoids duplicated or misleading image entries in the UI.
 
@@ -80,8 +76,8 @@ Some OpenShift clusters rely on custom or internal certificate authorities. Aiki
 
 The Helm chart [allows you to](https://github.com/AikidoSec/helm-charts?tab=readme-ov-file#custom-ca-certificates):
 
-* Add extra volumes and volume mounts
-* Point the agent to the custom trust bundle using standard environment variables such as `SSL_CERT_FILE` or `SSL_CERT_DIR`
+- Add extra volumes and volume mounts
+- Point the agent to the custom trust bundle using standard environment variables such as `SSL_CERT_FILE` or `SSL_CERT_DIR`
 
 ### Image pull secrets
 

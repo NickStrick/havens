@@ -2,23 +2,20 @@
 title: "Google Cloud Artifact Registry"
 source: https://help.aikido.dev/miscellaneous-integrations/private-registries/gcp-artifact-registry
 section: Integrations & Workflows
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Google Cloud Artifact Registry
 
 Route your registry traffic through Aikido's registry proxy by configuring Google Cloud Artifact Registry as an intermediary. Artifact Registry pulls packages from Aikido instead of the public registries, so every package your team installs is checked for malware, age restrictions, and known vulnerabilities.
 
-> [!warning]
-> Artifact Registry does not support NuGet, so NuGet packages cannot be routed through Aikido this way.
+> **Warning:** Artifact Registry does not support NuGet, so NuGet packages cannot be routed through Aikido this way.
 
-### Get your Aikido proxy URL
+## Step 1: Get your Aikido proxy URL
 
-Go to [Settings > Registry Proxy](https://app.aikido.dev/issues/aikido-libraries/setup-instructions), select your ecosystem and copy the upstream proxy URL
+Go to [Settings > Registry Proxy](https://app.aikido.dev/issues/aikido-libraries/setup-instructions?regionRedirect=1), select your ecosystem and copy the upstream proxy URL
 
-<figure><img src="https://help.aikido.dev/_assets/b07282b87198/Screenshot-2026-08-11-at-09.34.58.png" alt=""><figcaption></figcaption></figure>
-
-### Create a Remote Repository in Artifact Registry
+## Step 2: Create a Remote Repository in Artifact Registry
 
 1. In the Google Cloud Console, go to **Artifact Registry > Repositories**.
 2. Click **Create Repository**.
@@ -30,10 +27,9 @@ Go to [Settings > Registry Proxy](https://app.aikido.dev/issues/aikido-libraries
 8. Set **Remote repository authentication mode** to **Unauthenticated**.
 9. Choose a **Region** and click **Create**.
 
-> [!warning]
-> The **Custom repository URL** is immutable after creation. If you need to change it, delete the repository and create a new one.
+> **Warning:** The **Custom repository URL** is immutable after creation. If you need to change it, delete the repository and create a new one.
 
-### (Optional) Create a Virtual Repository
+## Step 3: (Optional) Create a Virtual Repository
 
 If you also publish internal packages to a Standard repository in Artifact Registry, create a Virtual Repository that aggregates both:
 
@@ -45,21 +41,24 @@ If you also publish internal packages to a Standard repository in Artifact Regis
 
 This gives your team a single registry endpoint that serves both internal packages and externally proxied packages through Aikido.
 
-### Configure Developer Machines to use Artifact Registry
+## Step 4: Configure Developer Machines to use Artifact Registry
 
 Point each developer's package manager at the Artifact Registry repository (the Virtual Repository, if you created one). See Google Cloud's documentation for the exact steps:
 
-**npm**
+### npm
+
 [Configure authentication for npm](https://cloud.google.com/artifact-registry/docs/nodejs/authentication)
 
-**Python**
+### Python
+
 [Configure authentication for Python](https://cloud.google.com/artifact-registry/docs/python/authentication)
 
-**Maven**
+### Maven
+
 [Configure authentication for Maven](https://cloud.google.com/artifact-registry/docs/java/authentication)
 
-### (Optional) Block the public registry with Device Protection
+## Step 5: (Optional) Block the public registry with Device Protection
 
 Once Artifact Registry is in place, developers can still bypass it by pointing their package manager directly at the public registry. Deploy Aikido Device Protection to enforce that all traffic goes through your private registry.
 
-[block-public-package-registries.md](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/block-public-package-registries)
+- [Block Public Package Registries](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/block-public-package-registries.md)

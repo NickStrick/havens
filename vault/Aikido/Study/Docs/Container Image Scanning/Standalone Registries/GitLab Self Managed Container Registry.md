@@ -1,11 +1,11 @@
 ---
-title: "GitLab Self Managed Container Registry"
+title: "Gitlab Self Managed Container Registry"
 source: https://help.aikido.dev/container-image-scanning/standalone-registries/gitlab-self-managed-container-registry
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
-# GitLab Self Managed Container Registry
+# Gitlab Self Managed Container Registry
 
 You can integrate your GitLab Self Managed Container Registry with Aikido to scan your containers for known vulnerabilities.
 
@@ -15,22 +15,15 @@ Follow the simple steps below to activate this feature:
 
 We'll have to gather your username (see screenshot)
 
-![](https://help.aikido.dev/_assets/5f47e080c18d/ucarecdn-7a56ad48-6f3c-4291-97c1-b36896ef0de0.png)
-
 **Step 2:** Copy the group ID where the container registry resides (see screenshot)
-
-![](https://help.aikido.dev/_assets/d6f5fd1508fc/ucarecdn-9c7c898a-dc4e-4169-82c2-708df1c479f1.png)
 
 **Step 3:** Go to **Personal Preferences** >> **Access tokens**, and create a new personal access token for Aikido ([direct link](https://gitlab.com/-/user_settings/personal_access_tokens)). Make sure to set the correct scopes: `read_api`, `read_registry`
 
-> [!warning]
-> Make sure to create a **Personal Access Token**, and not an **Impersonation Token**.
+> **Warning:** Make sure to create a **Personal Access Token**, and not an **Impersonation Token**.
 
-![](https://help.aikido.dev/_assets/97ead855a9bb/ucarecdn-167e7af9-436c-43f9-a585-a6bd0d693234.png)
+**Step 4:** Enter the collected data in Aikido (direct link: [https://app.aikido.dev/settings/container-image-registry/add/gitlab-self](https://app.aikido.dev/settings/container-image-registry/add/gitlab-self?regionRedirect=1))
 
-**Step 4:** Enter the collected data in Aikido (direct link: [https://app.aikido.dev/settings/container-image-registry/add/gitlab-self](https://app.aikido.dev/settings/container-image-registry/add/gitlab-self))
-
-![Form to connect GitLab self-hosted container image registry with required credentials.](https://help.aikido.dev/_assets/52a1486fa611/ucarecdn-1d74b1b9-dacb-49e5-840f-1d3e7e38ab6e.png)
+![Form to connect GitLab self-hosted container image registry with required credentials.](https://help.aikido.dev/_assets/944528c00b7b/ucarecdn-1d74b1b9-dacb-49e5-840f-1d3e7e38ab6e.png)
 
 **Step 5:** Aikido will now find all container repositories you can access and list them.
 
@@ -40,23 +33,28 @@ We'll have to gather your username (see screenshot)
 
 ## Connect a registry on an internal network (Broker)
 
-If your GitLab instance or its container registry is not reachable from the internet, connect them through the [Aikido Broker](https://help.aikido.dev/miscellaneous-info/aikido-broker-for-internal-applications).
+If your GitLab instance or its container registry is not reachable from the internet, connect them through the [Aikido Broker](https://help.aikido.dev/miscellaneous-info/aikido-broker-for-internal-applications.md).
 
-> [!warning]
-> GitLab usually serves the container registry on a different host than the GitLab instance. Add **both** as Broker resources:
-> 
+> **Warning:** GitLab usually serves the container registry on a different host than the GitLab instance. Add **both** as Broker resources:
+>
 > 1. The GitLab instance URL, for example `https://gitlab.example.com`
 > 2. The registry URL, for example `https://registry.example.com`
-> 
+>
 > You can find the registry URL in GitLab under **Deploy > Container Registry**, or in the `registry_external_url` setting of your `gitlab.rb`.
+
+### Step 1
 
 **Add both resources to the Broker**
 
-On the [Broker Clients page](https://app.aikido.dev/settings/integrations/broker/clients), add the GitLab instance URL and the registry URL as resources on your broker client.
+On the [Broker Clients page](https://app.aikido.dev/settings/integrations/broker/clients?regionRedirect=1), add the GitLab instance URL and the registry URL as resources on your broker client.
+
+### Step 2
 
 **Use the GitLab instance's Broker URL**
 
 In the Aikido registry form (Step 4), enter the Broker URL of the **GitLab instance** resource in the **Instance Url** field. You don't need to paste the registry's Broker URL anywhere.
+
+### Step 3
 
 **Scan the registry**
 

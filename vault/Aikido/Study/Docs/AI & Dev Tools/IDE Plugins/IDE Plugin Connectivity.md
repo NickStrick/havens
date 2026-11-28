@@ -2,7 +2,7 @@
 title: "IDE Plugin Connectivity"
 source: https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # IDE Plugin Connectivity
@@ -11,11 +11,11 @@ generated: ingest_docs
 
 The IDE plugin processes code **locally on your device.** Your source code is never uploaded to Aikido servers. Cloud connectivity is used for the following:
 
-| Direction   | What is transferred                                                                                         |
-| ----------- | ----------------------------------------------------------------------------------------------------------- |
-| Cloud → IDE | Scanning rules and configuration (e.g. SAST/secrets rulesets, opengrep rules)                               |
+| Direction | What is transferred |
+| --- | --- |
+| Cloud → IDE | Scanning rules and configuration (e.g. SAST/secrets rulesets, opengrep rules) |
 | IDE ↔ Cloud | Scan findings (issues) for scoring, deduplication, and applying your organisation’s ignore and triage rules |
-| IDE ↔ Cloud | AutoFix and AutoTriage requests are sent to Aikido’s backend for processing and returned to the IDE         |
+| IDE ↔ Cloud | AutoFix and AutoTriage requests are sent to Aikido’s backend for processing and returned to the IDE |
 
 This applies to SAST, secrets, SCA, and IaC scans. The same data-handling policies that apply to your connected Aikido workspace apply to the IDE plugin.
 
@@ -31,9 +31,9 @@ ide.aikido.dev
 
 More details on domains per IDE:
 
-[jetbrains-domains.md](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity/jetbrains-domains)
+- [JetBrains - domains](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity/jetbrains-domains.md)
 
-[vs-code-domains.md](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity/vs-code-domains)
+- [VS Code - domains](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity/vs-code-domains.md)
 
 ## Troubleshooting
 
@@ -69,16 +69,16 @@ Test-NetConnection ide.aikido.dev -Port 443
 
 ### 2. Verify proxy or firewall settings
 
-* Ensure your proxy or corporate firewall allows outbound HTTPS connections to \*.aikido.dev.
-* If you’re using a VPN, try disabling it temporarily to see if it affects connectivity.
-* Confirm no SSL interception or certificate pinning issues are blocking access.
+- Ensure your proxy or corporate firewall allows outbound HTTPS connections to *.aikido.dev.
+- If you’re using a VPN, try disabling it temporarily to see if it affects connectivity.
+- Confirm no SSL interception or certificate pinning issues are blocking access.
 
-[Follow this guide for more information about configuring proxy and CA within your IDE.](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/ide-plugin-proxy-and-ca-settings)
+[Follow this guide for more information about configuring proxy and CA within your IDE.](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/ide-plugin-proxy-and-ca-settings.md)
 
 ### 3. Still having issues?
 
 If all tests fail or you receive timeouts, please share the command output with the Aikido team so we can help diagnose further.
 
-[visual-studio-information-for-support.md](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/visual-studio-information-for-support)
+- [Visual Studio - Information for Support](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/visual-studio-information-for-support.md)
 
-[jetbrains-information-for-support.md](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/jetbrains-information-for-support)
+- [Jetbrains - Information for Support](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/jetbrains-information-for-support.md)

@@ -2,7 +2,7 @@
 title: "Different AutoFix Types"
 source: https://help.aikido.dev/autofix-and-remediation/scope
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Different AutoFix Types
@@ -13,22 +13,22 @@ Use the pages below to see what Aikido supports in each area.
 
 ### Open source dependencies
 
-[autofix-for-open-source-dependencies.md](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-open-source-dependencies)
+- [AutoFix for Open Source Dependencies](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-open-source-dependencies.md)
 
-[aikido-libraries-overview](https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview)
+- [Aikido Libraries](https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview.md): Secured, drop-in replacements for vulnerable packages. No upgrades. No breaking changes.
 
 ### Code
 
-[ai-autofix-for-sast-and-iac-issues.md](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-sast-and-iac-issues)
+- [AutoFix for SAST](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-sast-and-iac-issues.md)
 
-[autofix-for-ai-code-analysis.md](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-ai-code-analysis)
+- [AutoFix for AI Scans](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-ai-code-analysis.md)
 
-[autofix-for-pentest.md](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-pentest)
+- [AutoFix for Pentest](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-pentest.md)
 
 ### Cloud
 
-[autofix-for-infrastructure-as-code.md](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-infrastructure-as-code)
+- [AutoFix for Infrastructure as Code](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-infrastructure-as-code.md)
 
-[ai-autofix-for-containers.md](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-containers)
+- [AutoFix for Containers](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-containers.md)
 
-[autofix-for-containers-using-aikido-images.md](https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images)
+- [AutoFix for Containers: Aikido Images](https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images.md)

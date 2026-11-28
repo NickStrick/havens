@@ -15,6 +15,8 @@ const QUALITY = 82;
 
 function targetWidth(file, width) {
   if (/benders[\\/][^\\/]+[\\/]sheet\.svg$/.test(file)) return width; // native
+  if (/wildlife[\\/]/.test(file)) return width;                      // creature sheets: native
+  if (/(fx|ambient|weather|ui)[\\/]/.test(file)) return width;        // effects, loops, weather, interface: native
   if (width <= 256) return width * 2;                                 // single poses
   return 768;                                                         // 512 boards
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { ForgeEvent } from "./forge";
+import { LOOSE_EVENTS, type ForgeEvent } from "./forge";
 
 // Status precedence from the guide: failed, working, done, review, asleep, idle.
 export type TownState = "failed" | "working" | "done" | "review" | "asleep" | "idle";
@@ -9,7 +9,7 @@ export const ASLEEP_AFTER_S = 3 * 24 * 3600;
 export const BADGE: Partial<Record<TownState, string>> = { failed: "!", working: "⚒", done: "✓", review: "?" };
 
 export function townState(agent: string, events: ForgeEvent[], now: number | null): TownState {
-  const mine = events.filter((e) => e.agent === agent && e.type !== "held");
+  const mine = events.filter((e) => e.agent === agent && !LOOSE_EVENTS.has(e.type));
   const last = mine[0];
   if (!last) return "idle";
   if (last.type === "failed") return "failed";

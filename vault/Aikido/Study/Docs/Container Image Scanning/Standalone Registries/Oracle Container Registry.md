@@ -2,29 +2,31 @@
 title: "Oracle Container Registry"
 source: https://help.aikido.dev/container-image-scanning/standalone-registries/oracle-container-registry
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Oracle Container Registry
 
-Use this guide to connect your Oracle container registry to Aikido for image scanning.<br>
+Use this guide to connect your Oracle container registry to Aikido for image scanning.
 
 Aikido only needs read (pull) access, and needs to be able to view an index of all the repositories. We never push, modify, or delete images.
 
 ## Prerequisites
 
-* The registry url for your Oracle Container Registry (what you use during docker login)
-*   A user with pull permissions for the repositories you want scanned.
+- The registry url for your Oracle Container Registry (what you use during docker login)
 
-    Scope it to the minimum set of repos or namespaces, make sure we can get a list of the repositories.
-* (Optional) If your registry is behind a firewall, allowlist Aikido’s egress IPs.
+- A user with pull permissions for the repositories you want scanned.
+
+  Scope it to the minimum set of repos or namespaces, make sure we can get a list of the repositories.
+
+- (Optional) If your registry is behind a firewall, allowlist Aikido’s egress IPs.
 
 ## Set-up
 
 ### Step 1: Create credentials for Aikido
 
-* Create a new user with the correct permissions: needs to have pull permissions & needs to be able to view all repositories.
-* [Generate an auth token](https://docs.oracle.com/en-us/iaas/Content/Registry/Tasks/registrygettingauthtoken.htm) for this new user.
+- Create a new user with the correct permissions: needs to have pull permissions & needs to be able to view all repositories.
+- [Generate an auth token](https://docs.oracle.com/en-us/iaas/Content/Registry/Tasks/registrygettingauthtoken.htm) for this new user.
 
 ### Step 2: Verify with docker login
 
@@ -49,14 +51,12 @@ If this fails, adjust the token scope or repository permissions in your registry
 
 We don't have an explicit entry for Oracle Container Registries, but the OCI option works with a lot of container registries, including Oracle Container Registry.
 
-<figure><img src="https://help.aikido.dev/_assets/0b4262cb83b3/Screenshot-2025-10-02-at-20.03.57.png" alt=""><figcaption></figcaption></figure>
-
 In Container image registry connection, enter:
 
-| Field in Aikido | What to enter                                     | Example                  |
-| --------------- | ------------------------------------------------- | ------------------------ |
-| Username        | The username or service/robot account you created | robot\_aikido            |
-| Access token    | The token/password used with docker login         | ••••••••                 |
-| Registry name   | Your registry hostname (no protocol)              | registry.example.ocir.io |
+| Field in Aikido | What to enter | Example |
+| --- | --- | --- |
+| Username | The username or service/robot account you created | robot_aikido |
+| Access token | The token/password used with docker login | •••••••• |
+| Registry name | Your registry hostname (no protocol) | registry.example.ocir.io |
 
 Click Save.

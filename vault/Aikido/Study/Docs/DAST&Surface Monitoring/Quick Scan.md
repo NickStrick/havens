@@ -2,11 +2,11 @@
 title: "Quick Scan"
 source: https://help.aikido.dev/dast-surface-monitoring/front-end-scanning
 section: DAST&Surface Monitoring
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Quick Scan
 
-[scan-front-end-app-domains-with-aikido.md](https://help.aikido.dev/dast-surface-monitoring/front-end-scanning/scan-front-end-app-domains-with-aikido)
+- [Scan Front-End App Domains with Aikido](https://help.aikido.dev/dast-surface-monitoring/front-end-scanning/scan-front-end-app-domains-with-aikido.md)
 
-[authenticated-scanning-for-front-end-apps.md](https://help.aikido.dev/dast-surface-monitoring/front-end-scanning/authenticated-scanning-for-front-end-apps)
+- [Authenticated Scanning for Front-End Apps](https://help.aikido.dev/dast-surface-monitoring/front-end-scanning/authenticated-scanning-for-front-end-apps.md)

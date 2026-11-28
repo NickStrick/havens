@@ -2,25 +2,25 @@
 title: "Installing Zen Firewall"
 source: https://help.aikido.dev/zen-firewall/zen-installation-instructions
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Installing Zen Firewall
 
 ## Installation & Configuration
 
-[zen-firewall-for-dotnet](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-dotnet)
+- [Zen Firewall for Dotnet](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-dotnet.md)
 
-[zen-firewall-for-golang](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-golang)
+- [Zen Firewall for Golang](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-golang.md)
 
-[zen-firewall-for-java-kotlin-and-groovy](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-java-kotlin-and-groovy)
+- [Zen Firewall for Java, Kotlin and Groovy](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-java-kotlin-and-groovy.md)
 
-[zen-firewall-for-nodejs-javascript-and-typescript](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-nodejs-javascript-and-typescript)
+- [Zen Firewall for Nodejs (JavaScript & TypeScript)](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-nodejs-javascript-and-typescript.md)
 
-[zen-firewall-for-php](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-php)
+- [Zen Firewall for PHP](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-php.md)
 
-[zen-firewall-for-python](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-python)
+- [Zen Firewall for Python](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-python.md)
 
-[zen-firewall-for-ruby](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-ruby)
+- [Zen Firewall for Ruby](https://help.aikido.dev/zen-firewall/zen-installation-instructions/zen-firewall-for-ruby.md)
 
-[setup-and-installation-of-zen-firewall-for-serverless-environments.md](https://help.aikido.dev/zen-firewall/zen-installation-instructions/setup-and-installation-of-zen-firewall-for-serverless-environments)
+- [Zen Firewall for Serverless Environments](https://help.aikido.dev/zen-firewall/zen-installation-instructions/setup-and-installation-of-zen-firewall-for-serverless-environments.md)

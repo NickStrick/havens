@@ -2,7 +2,7 @@
 title: "Ruby - Bundler version"
 source: https://help.aikido.dev/autofix-and-remediation/faq/ruby-bundler-version
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Ruby / Bundler version
@@ -11,6 +11,7 @@ AutoFix uses the Ruby & Bundler versions defined in the Gemfile. If these versio
 
 Example of a minimal Gemfile with the versions defined:
 
+**Gemfile**
 ```
 source 'https://rubygems.org'
 

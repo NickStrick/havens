@@ -2,7 +2,7 @@
 title: "OpenCode MCP"
 source: https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/opencode-mcp
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # OpenCode MCP
@@ -13,13 +13,15 @@ AI assistants can review their own output, but that review is not perfect. Aikid
 
 **Why use Aikido MCP**
 
-* Deterministic, independent security checks on every AI generated snippet before it is committed
-* Immediate detection and remediation of vulnerabilities and hardcoded secrets in AI assisted workflows
-* Real time feedback, making AI driven development safer by default
+- Deterministic, independent security checks on every AI generated snippet before it is committed
+- Immediate detection and remediation of vulnerabilities and hardcoded secrets in AI assisted workflows
+- Real time feedback, making AI driven development safer by default
 
-For the full list of tools the MCP server exposes, see [Available tools](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/using-aikido-mcp#available-tools).
+For the full list of tools the MCP server exposes, see [Available tools](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/using-aikido-mcp.md#available-tools).
 
 ## Installation
+
+### Step 1
 
 **Add Aikido MCP server to your OpenCode config**
 
@@ -38,9 +40,13 @@ Open or create `~/.config/opencode/opencode.json` and add the following to the f
 }
 ```
 
+### Step 2
+
 **Authenticate**
 
 On first use, the MCP server will detect no authentication is set. Ask the agent to run `aikido_login`. It will return a browser link. Follow the link to log in to Aikido. Your token is stored securely once login is complete.
+
+### Step 3
 
 **Add the Aikido rule to Global AGENTS file**
 
@@ -57,14 +63,14 @@ curl -fsSL "https://gist.githubusercontent.com/kidk/1d2c1e754d5a5ddd05c9966d2507
   -o ~/.config/opencode/skills/aikido/SKILL.md
 ```
 
+### Step 4
+
 **Finished**
 
 Aikido MCP is now available in OpenCode.
 
-> [!info]
-> Restart OpenCode if it was open.
+> **Note:** Restart OpenCode if it was open.
 
-> [!info]
-> For CI/CD or headless setups where browser login is not possible, see [Token Authentication](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/token-authentication).
+> **Note:** For CI/CD or headless setups where browser login is not possible, see [Token Authentication](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/token-authentication.md).
 
-For ways to ask your agent to use Aikido, see [Example prompts](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/using-aikido-mcp#example-prompts).
+For ways to ask your agent to use Aikido, see [Example prompts](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/using-aikido-mcp.md#example-prompts).

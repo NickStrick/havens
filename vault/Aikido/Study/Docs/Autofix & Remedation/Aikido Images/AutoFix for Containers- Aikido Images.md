@@ -2,7 +2,7 @@
 title: "AutoFix for Containers- Aikido Images"
 source: https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # AutoFix for Containers: Aikido Images
@@ -21,21 +21,17 @@ Aikido Images are continuously rebuilt as new CVEs are reported, so the base ima
    1. **Note:** You can alternatively navigate to **AutoFix > Containers** and click **View Fix** under the **Status** column for that issue.
 2. AutoFix for containers will automatically propose an Aikido Image when available. The image is hosted on `docker.aikido.io`.
 
-<figure><img src="https://help.aikido.dev/_assets/8e55b33fc463/image-328.png" alt=""><figcaption></figcaption></figure>
-
 In this example we see a Dockerfile using a `node:20-bookworm` base image. Switching to the Aikido Images variant resolves 322 issues present in that base image.
 
 3. Select **Create PR** to open a pull request in your SCM to apply the fix.
 
 ### Using Aikido Images with the Local Scanner
 
-Aikido Images are also available when you scan images with the [Aikido Local Scanner](https://help.aikido.dev/container-image-scanning/local-image-scanning/setting-up-image-scanning-with-local-scanner). Because the Local Scanner is used when Aikido does not have access to your source code, AutoFix cannot open a pull request against your Dockerfile. Instead, Aikido shows the suggested Aikido Image in the UI and you apply the change yourself by following the [Manually changing the base image](https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images#manually-changing-the-base-image) steps below.
+Aikido Images are also available when you scan images with the [Aikido Local Scanner](https://help.aikido.dev/container-image-scanning/local-image-scanning/setting-up-image-scanning-with-local-scanner.md). Because the Local Scanner is used when Aikido does not have access to your source code, AutoFix cannot open a pull request against your Dockerfile. Instead, Aikido shows the suggested Aikido Image in the UI and you apply the change yourself by following the [Manually changing the base image](https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images.md#manually-changing-the-base-image) steps below.
 
 ## Aikido Images availability
 
-In Aikido, you can view the available base images on [**AutoFix** > **Cloud** > **Containers** > **Aikido Images**](https://app.aikido.dev/issues/aikido-images).
-
-<figure><img src="https://help.aikido.dev/_assets/f25ae7cffc64/image-447.png" alt=""><figcaption></figcaption></figure>
+In Aikido, you can view the available base images on [**AutoFix** > **Cloud** > **Containers** > **Aikido Images**](https://app.aikido.dev/issues/aikido-images?regionRedirect=1).
 
 All images are available for both `amd64` and `arm64` architectures.
 

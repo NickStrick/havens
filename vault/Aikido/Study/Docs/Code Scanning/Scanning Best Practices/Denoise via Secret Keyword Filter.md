@@ -2,23 +2,22 @@
 title: "Denoise via Secret Keyword Filter"
 source: https://help.aikido.dev/code-scanning/scanning-practices/denoise-via-secret-keyword-filter
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Denoise via Secret Keyword Filter
 
 The Secret Keyword Filter reduces noise in secrets scanning. It lets workspace admins skip lines that contain known safe keywords before gitleaks evaluates them.
 
-> [!warning]
-> This filter skips the **entire line** from secrets scanning. Use it carefully. A broad keyword can hide real secrets on matching lines.
+> **Warning:** This filter skips the **entire line** from secrets scanning. Use it carefully. A broad keyword can hide real secrets on matching lines.
 
 ### Use Cases
 
 Use the Secret Keyword Filter when:
 
-* The same false positive appears across many files or repositories
-* The trigger is a stable string, such as a config key or variable name
-* You want a workspace-wide setting instead of per-line comments
+- The same false positive appears across many files or repositories
+- The trigger is a stable string, such as a config key or variable name
+- You want a workspace-wide setting instead of per-line comments
 
 Do **not** use it as a general allowlist replacement. It complements gitleaks allowlists. It does not replace them.
 
@@ -26,19 +25,15 @@ Do **not** use it as a general allowlist replacement. It complements gitleaks al
 
 **Step 1.** Go to **Settings** → **Advanced** → **Secret Keyword filter** and click Manage
 
-<figure><img src="https://help.aikido.dev/_assets/68a10cbee6a3/image-237.png" alt=""><figcaption></figcaption></figure>
-
-**Step 2. Add a keyword** in the input fields. Multiple can be added.<br>
-
-<figure><img src="https://help.aikido.dev/_assets/cad168723f08/image-238.png" alt=""><figcaption></figcaption></figure>
+**Step 2. Add a keyword** in the input fields. Multiple can be added.
 
 **Step 3. Hit save and run a scan for the changes to apply**
 
 ### Important notes
 
-* **Minimum 5 characters:** shorter keywords are rejected
-* **Case-sensitive:** `MySecret` and `mysecret` are different keywords
-* **Next scan only:** saved changes apply to future scans only
+- **Minimum 5 characters:** shorter keywords are rejected
+- **Case-sensitive:** `MySecret` and `mysecret` are different keywords
+- **Next scan only:** saved changes apply to future scans only
 
 ### How matching works
 
@@ -59,28 +54,28 @@ If the first line contained a real secret as well, that secret would also be ski
 
 ### Best practices
 
-* Use specific keywords, not generic terms
-* Prefer stable identifiers like config keys or variable names
-* Add multiple casing variants when needed
-* Review matches carefully before saving
-* Re-scan after changes to confirm noise dropped without hiding real issues
+- Use specific keywords, not generic terms
+- Prefer stable identifiers like config keys or variable names
+- Add multiple casing variants when needed
+- Review matches carefully before saving
+- Re-scan after changes to confirm noise dropped without hiding real issues
 
 Good candidates:
 
-* `EXAMPLE_SENDGRID_KEY`
-* `dummyStripeSecret`
-* `integration_test_token`
+- `EXAMPLE_SENDGRID_KEY`
+- `dummyStripeSecret`
+- `integration_test_token`
 
 Poor candidates:
 
-* `token`
-* `secret`
-* `auth`
+- `token`
+- `secret`
+- `auth`
 
 ### Alternative Suppression Methods
 
 Use the Secret Keyword Filter for **repeated, workspace-wide false positives**.
 
-Use [code comments](https://help.aikido.dev/code-scanning/scanning-practices/ignoring-secrets-via-code-comments) when you want to suppress a **single known-safe line** in code.
+Use [code comments](https://help.aikido.dev/code-scanning/scanning-practices/ignoring-secrets-via-code-comments.md) when you want to suppress a **single known-safe line** in code.
 
-Use [.aikido file exclusions](https://help.aikido.dev/code-scanning/scanning-practices/ignore-via-code-with-aikido-files) when you want to exclude **specific files or paths** from scanning.
+Use [.aikido file exclusions](https://help.aikido.dev/code-scanning/scanning-practices/ignore-via-code-with-aikido-files.md) when you want to exclude **specific files or paths** from scanning.

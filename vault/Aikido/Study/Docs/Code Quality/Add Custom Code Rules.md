@@ -2,7 +2,7 @@
 title: "Add Custom Code Rules"
 source: https://help.aikido.dev/code-quality/add-custom-code-rules
 section: Code Quality
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Add Custom Code Rules
@@ -13,14 +13,15 @@ Custom Code Rules allow you to enforce team-specific coding standards and patter
 
 Custom Code Rules are AI-powered checks that you define to match your team's specific requirements. Unlike default checks that apply general best practices, custom rules enforce standards unique to your codebase, architecture, or business logic.
 
-> [!info]
-> If you want to implement global or repo-specific guidelines, check out our [Code Context](https://help.aikido.dev/code-quality/add-extra-code-context) functionality.
+> **Note:** If you want to implement global or repo-specific guidelines, check out our [Code Context](https://help.aikido.dev/code-quality/add-extra-code-context.md) functionality.
 
 ### Creating a Custom Code Rule
 
+#### Step 1
+
 **Define your rule**
 
-1. Navigate to [**Code Quality** > **Checks**](https://app.aikido.dev/code-quality/checks) tab
+1. Navigate to [**Code Quality** > **Checks**](https://app.aikido.dev/code-quality/checks?regionRedirect=1) tab
 2. Click **Add Custom Code Rule**
 3. Write a clear description of what the rule should detect:
 
@@ -30,15 +31,19 @@ Example:
 Allow only Alpine base images in Dockerfiles as base images
 ```
 
+#### Step 2
+
 **Select target languages**
 
 Choose which programming languages this rule applies to
 
+#### Step 3
+
 **Generate and refine examples**
 
-* Click **Generate Examples** to let AI create initial code samples
-* Review and modify the generated examples
-* Provide both compliant and non-compliant examples:
+- Click **Generate Examples** to let AI create initial code samples
+- Review and modify the generated examples
+- Provide both compliant and non-compliant examples:
 
 **Compliant example:**
 
@@ -56,18 +61,22 @@ FROM ubuntu:latest
 RUN apt-get update && apt-get install nodejs
 ```
 
+#### Step 4
+
 **Validate your rule**
 
 1. Click **Validate Rule** to test your examples
 2. The system will verify that:
-   * Your compliant examples pass the rule
-   * Your non-compliant examples are correctly flagged
-   * The rule logic is consistent and clear
+   - Your compliant examples pass the rule
+   - Your non-compliant examples are correctly flagged
+   - The rule logic is consistent and clear
 3. Adjust examples if validation fails
+
+#### Step 5
 
 **Add an AutoFix prompt**
 
-This step is optional. [AutoFix](https://help.aikido.dev/autofix-and-remediation/overview-aikido-autofix) must be enabled for the workspace.
+This step is optional. [AutoFix](https://help.aikido.dev/autofix-and-remediation/overview-aikido-autofix.md) must be enabled for the workspace.
 
 1. Write a prompt that tells AutoFix how to correct a violation. For the Alpine example: `Replace the base image with alpine`.
 2. Click **Validate Prompt**. Aikido applies the prompt to your non-compliant example, then checks the result against the rule.
@@ -76,24 +85,30 @@ This step is optional. [AutoFix](https://help.aikido.dev/autofix-and-remediation
 
 Click **Skip** to save the rule without AutoFix. Aikido offers AutoFix for a custom rule after you save a prompt that passes validation. Edit the rule later to add or change the prompt. Changing the prompt requires validation again before you can save.
 
+#### Step 6
+
 **Configure rule details**
 
 Once validated, provide additional information about your rule:
 
-1.  **Title:** Give your rule a clear, descriptive name
+1. **Title:** Give your rule a clear, descriptive name
 
-    ```
-    Use Alpine base images in Docker containers
-    ```
-2.  **TL;DR:** Write a brief summary of the issue
+   ```
+   Use Alpine base images in Docker containers
+   ```
 
-    ```
-    Non-Alpine base images increase container size and attack surface
-    ```
-3.  **How to fix:** Provide actionable guidance for developers. This text is what people see on the finding. The AutoFix prompt from the previous step is what Aikido uses to generate the change.
+2. **TL;DR:** Write a brief summary of the issue
 
-    <pre data-overflow="wrap"><code>Replace your base image with an Alpine Linux variant. For example, change 'FROM node:18' to 'FROM node:18-alpine'. You may need to adjust package installation commands from apt-get to apk.
-    </code></pre>
+   ```
+   Non-Alpine base images increase container size and attack surface
+   ```
+
+3. **How to fix:** Provide actionable guidance for developers. This text is what people see on the finding. The AutoFix prompt from the previous step is what Aikido uses to generate the change.
+
+   ```
+   Replace your base image with an Alpine Linux variant. For example, change 'FROM node:18' to 'FROM node:18-alpine'. You may need to adjust package installation commands from apt-get to apk.
+   ```
+
 4. Click **Save Rule** to activate it
 
 Your custom rule will now appear in the Checks tab and begin scanning new pull requests in enabled repositories.
@@ -121,16 +136,16 @@ Custom rules work best for detecting logical patterns rather than formatting:
 
 ✅ **Good custom rule candidates:**
 
-* API authentication requirements
-* Database transaction patterns
-* Security header implementations
-* Business logic validations
+- API authentication requirements
+- Database transaction patterns
+- Security header implementations
+- Business logic validations
 
 ❌ **Better handled by linters:**
 
-* Indentation and spacing
-* Bracket placement
-* Variable naming style
+- Indentation and spacing
+- Bracket placement
+- Variable naming style
 
 ### Common Custom Rule examples
 

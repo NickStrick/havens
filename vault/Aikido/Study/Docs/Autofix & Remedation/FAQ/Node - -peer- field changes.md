@@ -2,7 +2,7 @@
 title: "Node - -peer- field changes"
 source: https://help.aikido.dev/autofix-and-remediation/faq/node-peer-field-changes
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Node - "peer" field changes

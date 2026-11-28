@@ -2,16 +2,16 @@
 title: "Aikido CLI- PR Gating"
 source: https://help.aikido.dev/pr-and-release-gating/cli-for-pr-and-release-gating/aikido-cli-pr-gating
 section: PR & Release Gating
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Aikido CLI: PR Gating
 
-### Use Cases <a href="#use-cases" id="use-cases"></a>
+### Use Cases
 
-* **Pull Request Checks**: Automatically add pass/fail checks to pull requests.
+- **Pull Request Checks**: Automatically add pass/fail checks to pull requests.
 
-### Step-by-Step Guide <a href="#step-by-step-guide" id="step-by-step-guide"></a>
+### Step-by-Step Guide
 
 **Step 1**: Install the [`@aikidosec/ci-api-client`](https://www.npmjs.com/package/@aikidosec/ci-api-client) package globally.
 
@@ -25,14 +25,14 @@ $ yarn global add @aikidosec/ci-api-client
 
 **Step 2**: Configure your Aikido API key
 
-1. Obtain the API key from the [Continuous Integration Settings page](https://app.aikido.dev/settings/integrations/continuous-integration).
+1. Obtain the API key from the [Continuous Integration Settings page](https://app.aikido.dev/settings/integrations/continuous-integration?regionRedirect=1).
 2. Set the API key globally:
 
 ```
 $ aikido-api-client apikey <your-api-key-here>
 ```
 
-**Step 3**: Run a pull request scan\
+**Step 3**: Run a pull request scan
 The `scan` command is used for **pull request gating**.
 
 ```
@@ -47,7 +47,7 @@ Flags for this command are documented on the [`@aikidosec/ci-api-client`](https:
 aikido-api-client help scan
 ```
 
-**Step 4**: Upload custom test results (only supported for the `scan` command)\
+**Step 4**: Upload custom test results (only supported for the `scan` command)
 You can optionally upload custom test results using the following command:
 
 ```

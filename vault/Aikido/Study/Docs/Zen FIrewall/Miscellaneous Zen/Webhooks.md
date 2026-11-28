@@ -2,12 +2,12 @@
 title: "Webhooks"
 source: https://help.aikido.dev/zen-firewall/miscellaneous/webhooks
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Webhooks
 
-In addition to Slack and Microsoft Teams notifications it's also possible to setup Webhooks for Zen events. To create or modify a Webhook, open the [Webhooks page](https://app.aikido.dev/settings/integrations/api/webhooks) .
+In addition to Slack and Microsoft Teams notifications it's also possible to setup Webhooks for Zen events. To create or modify a Webhook, open the [Webhooks page](https://app.aikido.dev/settings/integrations/api/webhooks?regionRedirect=1) .
 
 Aikido will attempt to re-submit the notification 5 times if the request is not successful. A request is deemed unsuccessful if HTTP status other than 200 is returned or if a timeout occurs. [This page](https://apidocs.aikido.dev/reference/verirfying-webhooks) describes how webhook events can be verified.
 
@@ -15,9 +15,7 @@ Aikido will attempt to re-submit the notification 5 times if the request is not 
 
 The following events are currently sent:
 
-<details>
-
-<summary>Attack detected (Sample)</summary>
+#### Attack detected (Sample)
 
 ```json
 {
@@ -57,11 +55,7 @@ The following events are currently sent:
 }
 ```
 
-</details>
-
-<details>
-
-<summary>Attack wave detected (Sample)</summary>
+#### Attack wave detected (Sample)
 
 ```json
 {
@@ -96,11 +90,7 @@ The following events are currently sent:
 }
 ```
 
-</details>
-
-<details>
-
-<summary>New outbound connection (Sample)</summary>
+#### New outbound connection (Sample)
 
 ```json
 {
@@ -119,5 +109,3 @@ The following events are currently sent:
    "timestamp": 1757599746000
 }
 ```
-
-</details>

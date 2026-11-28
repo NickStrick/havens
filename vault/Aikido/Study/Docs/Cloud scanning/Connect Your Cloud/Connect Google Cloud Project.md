@@ -2,25 +2,22 @@
 title: "Connect Google Cloud Project"
 source: https://help.aikido.dev/cloud-scanning/connect-your-cloud/gcp/connect-gcp-account-to-aikido
 section: Cloud scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Connect Google Cloud Project
 
 Securing your cloud infrastructure is crucial to protecting your data. You can leverage Aikido's security checks to detect and address any misconfigurations in your infrastructure.
 
-To view the list of security checks performed by Aikido on your cloud environment, go to the 'checks' tab on the [cloud overview page](https://app.aikido.dev/clouds). Filter to GCP to see specific checks performed on your connected GCP project(s).
+To view the list of security checks performed by Aikido on your cloud environment, go to the 'checks' tab on the [cloud overview page](https://app.aikido.dev/clouds?regionRedirect=1). Filter to GCP to see specific checks performed on your connected GCP project(s).
 
-To get started, head to the [cloud overview page](https://app.aikido.dev/clouds) on Aikido and click 'Connect cloud.' Follow the step-by-step setup wizard to connect your GCP project with Aikido.
-
-<figure><img src="https://help.aikido.dev/_assets/7f388dc59d6a/image-246.png" alt=""><figcaption></figcaption></figure>
+To get started, head to the [cloud overview page](https://app.aikido.dev/clouds?regionRedirect=1) on Aikido and click 'Connect cloud.' Follow the step-by-step setup wizard to connect your GCP project with Aikido.
 
 First, you'll need to provide the project ID to help identify the correct project. Then, you'll be prompted to enable API access to specific GCP services. This is a critical step that enables Aikido to inspect the security of your cloud resources through API requests.
 
 After enabling API access, the setup wizard will guide you through creating a service account with limited, read-only access to specific services in your GCP project. This account will be associated with the necessary roles and permissions, all of which are read-only. This ensures that Aikido can perform its security checks without the risk of unintended modifications to your resources.
 
-> [!info]
-> Consider [Workload Identity Federation](https://help.aikido.dev/cloud-scanning/connect-your-cloud/gcp/google-cloud-workload-identity-federation-setup) instead of the service account-based setup. You can choose it during the onboarding process.
+> **Note:** Consider [Workload Identity Federation](https://help.aikido.dev/cloud-scanning/connect-your-cloud/gcp/google-cloud-workload-identity-federation-setup.md) instead of the service account-based setup. You can choose it during the onboarding process.
 
 ### Custom Role
 
@@ -174,12 +171,10 @@ Once the service account is created, you'll need to generate an access key and u
 
 Finally, you can name your connected project in Aikido and specify the environment it operates in. This information helps Aikido prioritize findings based on the severity and impact to your business.
 
-![](https://help.aikido.dev/_assets/d1adef33fcba/ucarecdn-355246ac-82c7-438a-a675-3dbd9eb7d1a5.jpeg)
-
 Within 1-2 minutes after connecting your account, Aikido will report misconfigurations that could pose a threat.
 
 ### Advanced Rules
 
-Besides the checks mentioned above, Aikido offers a suite of complementary checks/rules that you can enable. We call these advanced cloud rules and you can find them [here](https://app.aikido.dev/clouds/checks?cloudCheckType=advanced). After enabling any of these rules, you can expect to see the results (as new issues in [the feed](https://app.aikido.dev/queue)) within a few seconds.
+Besides the checks mentioned above, Aikido offers a suite of complementary checks/rules that you can enable. We call these advanced cloud rules and you can find them [here](https://app.aikido.dev/clouds/checks?cloudCheckType=advanced&regionRedirect=1). After enabling any of these rules, you can expect to see the results (as new issues in [the feed](https://app.aikido.dev/queue?regionRedirect=1)) within a few seconds.
 
-Just like the standard checks, these are evaluated with each scan of your cloud environments. Moreover, they are mapped to the compliance reports. By default, the advanced rules will appear as _disabled_ in the compliance reports, unless you activate them.
+Just like the standard checks, these are evaluated with each scan of your cloud environments. Moreover, they are mapped to the compliance reports. By default, the advanced rules will appear as *disabled* in the compliance reports, unless you activate them.

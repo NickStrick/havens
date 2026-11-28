@@ -2,7 +2,7 @@
 title: "Why does AutoFix close PRs-"
 source: https://help.aikido.dev/autofix-and-remediation/faq/why-does-autofix-close-prs
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Why does AutoFix close PRs?

@@ -2,19 +2,19 @@
 title: "Introduction to Reachability Analysis"
 source: https://help.aikido.dev/getting-started/reachability-analysis/introduction-to-reachability-analysis
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Introduction to Reachability Analysis
 
-Aikido’s reachability analysis is focused on identifying whether a vulnerability is actually exploitable in the context of your application. Instead of flagging every vulnerable dependency or risky pattern as equally critical, Aikido builds a graph of modules, functions, and data flows within your codebase. It then asks a key question: _**Is there an execution path from real application behavior to the vulnerable code?**_ Only when such a path exists is the finding considered truly security-relevant.
+Aikido’s reachability analysis is focused on identifying whether a vulnerability is actually exploitable in the context of your application. Instead of flagging every vulnerable dependency or risky pattern as equally critical, Aikido builds a graph of modules, functions, and data flows within your codebase. It then asks a key question: ***Is there an execution path from real application behavior to the vulnerable code?*** Only when such a path exists is the finding considered truly security-relevant.
 
 ### Conceptual Overview
 
 At a high level, Aikido constructs an abstract program graph in which:
 
-* **Nodes** represent functions, methods, modules, files, and sometimes higher-level components.
-* **Edges** represent relations such as function calls, imports, dependency inclusion, and data-flow between variables and parameters.
+- **Nodes** represent functions, methods, modules, files, and sometimes higher-level components.
+- **Edges** represent relations such as function calls, imports, dependency inclusion, and data-flow between variables and parameters.
 
 Vulnerabilities are anchored at specific nodes in this graph (for example, a known vulnerable function in a third-party library, or a sink such as a SQL execution point). Aikido then computes whether there exists a path from **entry points** (HTTP handlers, CLI commands, background jobs, etc.) to these vulnerable nodes. If no such path exists under the current code and configuration, the vulnerability is treated as non-reachable for that project revision.
 
@@ -24,11 +24,11 @@ In this way, reachability transforms a flat list of alerts into a structured sub
 
 Aikido uses several complementary notions of reachability. They share the same foundation, but operate at different levels of abstraction:
 
-| Type                     | Scope                       | Main Question                                            | Typical Signals                                    |
-| ------------------------ | --------------------------- | -------------------------------------------------------- | -------------------------------------------------- |
-| **Dependency-level**     | SCA / package dependencies  | “Does the project ever call into the vulnerable symbol?” | Imports, symbol references, dependency manifests   |
-| **Function-level**       | SAST / taint analysis       | “Can untrusted input flow into a dangerous sink?”        | Sources, sanitizers, sinks, inter-procedural flows |
-| **Contextual (runtime)** | Build & runtime environment | “Does this code execute in the actual runtime context?”  | Prod vs dev deps, dead code, build-only tooling    |
+| Type | Scope | Main Question | Typical Signals |
+| --- | --- | --- | --- |
+| **Dependency-level** | SCA / package dependencies | “Does the project ever call into the vulnerable symbol?” | Imports, symbol references, dependency manifests |
+| **Function-level** | SAST / taint analysis | “Can untrusted input flow into a dangerous sink?” | Sources, sanitizers, sinks, inter-procedural flows |
+| **Contextual (runtime)** | Build & runtime environment | “Does this code execute in the actual runtime context?” | Prod vs dev deps, dead code, build-only tooling |
 
 These categories are not mutually exclusive. A typical Aikido finding may be filtered first by dependency-level reachability, then refined by function-level reachability, and finally reinterpreted in the context of how the project is built and deployed.
 
@@ -38,19 +38,19 @@ These categories are not mutually exclusive. A typical Aikido finding may be fil
 
 For each project, Aikido constructs a lightweight, language- and framework-aware graph:
 
-* **Structural relations**: imports, requires, module references, inheritance, and other static relationships.
-* **Call relations**: function calls, method invocations, event handlers.
-* **Data-flow relations**: propagation of potentially tainted data through variables, parameters, and return values.
+- **Structural relations**: imports, requires, module references, inheritance, and other static relationships.
+- **Call relations**: function calls, method invocations, event handlers.
+- **Data-flow relations**: propagation of potentially tainted data through variables, parameters, and return values.
 
 This graph is intentionally approximate but designed to preserve the properties needed to answer “is there a path?” questions efficiently.
 
 #### 2. Anchoring vulnerabilities
 
-The scanners then map each raw finding to one or more _anchor points_ in the graph:
+The scanners then map each raw finding to one or more *anchor points* in the graph:
 
-* For **SCA**, the anchor is usually a vulnerable symbol (a specific function, class, method, or module) associated with a CVE or advisory.
-* For **SAST**, the anchor is a code location of interest, often a security sink such as `exec`, SQL queries, file system access, or deserialization.
-* For **infrastructure scans**, anchor points may correspond to images, packages, or configuration elements that participate in the runtime execution environment.
+- For **SCA**, the anchor is usually a vulnerable symbol (a specific function, class, method, or module) associated with a CVE or advisory.
+- For **SAST**, the anchor is a code location of interest, often a security sink such as `exec`, SQL queries, file system access, or deserialization.
+- For **infrastructure scans**, anchor points may correspond to images, packages, or configuration elements that participate in the runtime execution environment.
 
 #### 3. Reachability queries
 
@@ -62,11 +62,11 @@ Algorithmically, this reduces to graph reachability (forward or backward travers
 
 #### 4. Integration with triage and prioritization
 
-Reachability is applied _before_ higher-level triage:
+Reachability is applied *before* higher-level triage:
 
-* Findings with **no reachable path** are removed or heavily downgraded.
-* Findings with a **clear, explainable path** are retained and passed to later stages (e.g., risk scoring, business impact analysis).
-* Developers can inspect the concrete path (call stack and data-flow) to understand how the issue becomes exploitable.
+- Findings with **no reachable path** are removed or heavily downgraded.
+- Findings with a **clear, explainable path** are retained and passed to later stages (e.g., risk scoring, business impact analysis).
+- Developers can inspect the concrete path (call stack and data-flow) to understand how the issue becomes exploitable.
 
 This pipeline ensures that most “cry-wolf” findings are filtered out at the structural level rather than simply hidden behind severity tuning.
 
@@ -74,18 +74,21 @@ This pipeline ensures that most “cry-wolf” findings are filtered out at the 
 
 Reachability analysis has several practical consequences for how teams experience Aikido:
 
-1.  **Noise reduction**
+1. **Noise reduction**
 
-    Many alerts produced by traditional tools stem from dependencies that are present but never invoked, or from code paths that are effectively dead. By eliminating issues without a demonstrable execution path, Aikido substantially reduces false positives and redundant tickets.
-2.  **More meaningful severity**
+   Many alerts produced by traditional tools stem from dependencies that are present but never invoked, or from code paths that are effectively dead. By eliminating issues without a demonstrable execution path, Aikido substantially reduces false positives and redundant tickets.
 
-    Severity is no longer just a property of the CVE or rule; it is a property of the CVE _plus_ the project’s usage. A medium-severity library issue that is deeply embedded on a hot path may be more urgent than a high-severity issue in a dev-only tool that is never executed in production.
-3.  **Developer-aligned explanations**
+2. **More meaningful severity**
 
-    Showing the concrete path (“request handler → service → library function → vulnerable symbol”) reframes security findings as recognizable program behavior. This lowers the cognitive overhead for developers and makes remediation efforts more targeted and efficient.
-4.  **Stable signal over time**
+   Severity is no longer just a property of the CVE or rule; it is a property of the CVE *plus* the project’s usage. A medium-severity library issue that is deeply embedded on a hot path may be more urgent than a high-severity issue in a dev-only tool that is never executed in production.
 
-    Because reachability is recomputed as code and dependencies change, the issue backlog tracks actual architectural evolution. As dead dependencies are removed or code is refactored, previously reachable findings may transition to non-reachable, and vice versa, providing a dynamic, architecture-aware view of risk.
+3. **Developer-aligned explanations**
+
+   Showing the concrete path (“request handler → service → library function → vulnerable symbol”) reframes security findings as recognizable program behavior. This lowers the cognitive overhead for developers and makes remediation efforts more targeted and efficient.
+
+4. **Stable signal over time**
+
+   Because reachability is recomputed as code and dependencies change, the issue backlog tracks actual architectural evolution. As dead dependencies are removed or code is refactored, previously reachable findings may transition to non-reachable, and vice versa, providing a dynamic, architecture-aware view of risk.
 
 ### Limitations and Design Choices
 
@@ -93,8 +96,8 @@ Aikido’s reachability engine uses a ‘conservative **under-approximation**,�
 
 This trade-off strikes a balance between two goals:
 
-* Reducing noise by filtering out issues that are definitely not reachable at runtime.
-* Preventing a false sense of security when reachability can’t be determined with certainty.
+- Reducing noise by filtering out issues that are definitely not reachable at runtime.
+- Preventing a false sense of security when reachability can’t be determined with certainty.
 
 ### Summary
 

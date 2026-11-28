@@ -2,18 +2,18 @@
 title: "Patch Creation SLA"
 source: https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview/patch-creation-sla
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Patch Creation SLA
 
 For every new CVE that is detected in an existing **Aikido Image**, or in an **Aikido Library**, the following SLA apply:
 
-| Severity        | SLA                     |
-| --------------- | ----------------------- |
-| CISA KEV        | 48 hours                |
-| Critical / High | 7 days                  |
-| Medium / Low    | Commercially reasonable |
+| Severity | SLA |
+| --- | --- |
+| CISA KEV | 48 hours |
+| Critical / High | 7 days |
+| Medium / Low | Commercially reasonable |
 
 SLA timelines start once a CVE is published and a valid fix candidate is available in the upstream ecosystem.
 

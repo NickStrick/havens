@@ -2,14 +2,14 @@
 title: "Bot Protection Details"
 source: https://help.aikido.dev/zen-firewall/miscellaneous/bot-protection-details
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Bot Protection Details
 
 This document lists the specific user agent strings that Zen uses to identify and block automated traffic. When a request matches any of these user agents, Zen will automatically flag it as bot traffic.
 
-## AI Data Scrapers <a href="#ai-data-scrapers" id="ai-data-scrapers"></a>
+## AI Data Scrapers
 
 ```
 AI2Bot
@@ -36,7 +36,7 @@ VelenPublicWebCrawler
 Webzio-Extended
 ```
 
-## Archivers <a href="#archivers" id="archivers"></a>
+## Archivers
 
 ```
 archive.org_bot
@@ -47,7 +47,7 @@ ia_archiver-web\.archive.org
 NiceCrawler
 ```
 
-## SEO Crawlers <a href="#seo-crawlers" id="seo-crawlers"></a>
+## SEO Crawlers
 
 ```
 AhrefsBot
@@ -81,7 +81,7 @@ Siteimprove\.com
 ZoomBot
 ```
 
-## Search Engines <a href="#search-engines" id="search-engines"></a>
+## Search Engines
 
 ```
 360Spider
@@ -126,7 +126,7 @@ YisouSpider
 ZumBot
 ```
 
-## AI Search Crawlers <a href="#ai-search-crawlers" id="ai-search-crawlers"></a>
+## AI Search Crawlers
 
 ```
 Amazonbot
@@ -140,7 +140,7 @@ PhindBot
 YouBot
 ```
 
-## AI Assistants <a href="#ai-assistants" id="ai-assistants"></a>
+## AI Assistants
 
 ```
 ChatGPT-User
@@ -155,7 +155,7 @@ NovaAct
 Perplexity-User
 ```
 
-## Vulnerability Scanners <a href="#vulnerability-scanners" id="vulnerability-scanners"></a>
+## Vulnerability Scanners
 
 ```
 absinthe
@@ -203,14 +203,14 @@ WPScan
 ZmEu
 ```
 
-## Headless Browsers <a href="#headless-browsers" id="headless-browsers"></a>
+## Headless Browsers
 
 ```
 HeadlessChrome
 HeadlessEdg
 ```
 
-## Social Media Bots <a href="#social-media-bots" id="social-media-bots"></a>
+## Social Media Bots
 
 ```
 Bluesky Cardyb
@@ -229,7 +229,7 @@ vkShare
 XING-contenttabreceiver
 ```
 
-## Data Harvesters <a href="#data-harvesters" id="data-harvesters"></a>
+## Data Harvesters
 
 ```
 Email Extractor
@@ -242,7 +242,7 @@ MailSweeper
 WebDataExtractor
 ```
 
-## Advertisement Bots <a href="#a-dvertisement-bots" id="a-dvertisement-bots"></a>
+## Advertisement Bots
 
 ```
 adbeat_bot

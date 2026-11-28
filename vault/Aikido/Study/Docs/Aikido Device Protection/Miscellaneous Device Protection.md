@@ -2,17 +2,17 @@
 title: "Miscellaneous Device Protection"
 source: https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Miscellaneous Device Protection
 
 Reference and troubleshooting pages: how Device Protection works under the hood, what it supports, and what to do when something is not behaving as expected.
 
-[how-does-endpoint-protection-work.md](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/how-does-endpoint-protection-work)
+- [How Does Device Protection Work?](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/how-does-endpoint-protection-work.md)
 
-[supported-ecosystems.md](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/supported-ecosystems)
+- [Supported Operating Systems & Ecosystems](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/supported-ecosystems.md)
 
-[how-to-test-device-protection.md](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/how-to-test-device-protection)
+- [How to test if Device Protection is working](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/how-to-test-device-protection.md)
 
-[endpoint-information-for-support.md](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/endpoint-information-for-support)
+- [Report a Problem / Device Protection Support](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/endpoint-information-for-support.md)

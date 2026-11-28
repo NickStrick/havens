@@ -2,7 +2,7 @@
 title: "How Is Fix Time Calculated"
 source: https://help.aikido.dev/getting-started/core-functionalities/how-is-fix-time-calculated
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # How Is Fix Time Calculated
@@ -19,8 +19,8 @@ Aikido uses a custom algorithm per issue type. Here’s how it works:
 
 Fix time depends on the type of version upgrade:
 
-* Minor upgrade (e.g. 4.5.1 → 4.5.2) → 5–15 minutes
-* Major upgrade (e.g. 1.0 → 3.0, or across EOL boundaries) → at least 1 hour
+- Minor upgrade (e.g. 4.5.1 → 4.5.2) → 5–15 minutes
+- Major upgrade (e.g. 1.0 → 3.0, or across EOL boundaries) → at least 1 hour
 
 #### 🔍 SAST (Code Issues)
 
@@ -28,8 +28,8 @@ Calculated as: Issue count × static time per issue type
 
 Examples:
 
-* SQL Injection ≈ 30 min/issue
-* Secrets ≈ 10 min/issue
+- SQL Injection ≈ 30 min/issue
+- Secrets ≈ 10 min/issue
 
 #### ☁️ Cloud Issues
 
@@ -39,5 +39,4 @@ Similar logic as SAST: static values per issue type, multiplied by count.
 
 One fixed estimate per issue (e.g., rotate a key = 5–10 minutes).
 
-> [!tip]
-> When there's an [Aikido AutoFix ](https://help.aikido.dev/autofix-and-remediation/overview-aikido-autofix)available, the actual fix time will be lower
+> **Tip:** When there's an [Aikido AutoFix](https://help.aikido.dev/autofix-and-remediation/overview-aikido-autofix.md)available, the actual fix time will be lower

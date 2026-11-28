@@ -2,45 +2,49 @@
 title: "Task Management Tools"
 source: https://help.aikido.dev/getting-started/task-management-systems
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Task Management Tools
 
+Connect your task tracker to turn Aikido issues into tasks your team already works from. Create tasks manually or automatically, route them to the right project per team or repository, and close them when the Aikido issue is resolved.
+
+[Video](https://vimeo.com/1247187249)
+
 ### Jira
 
-[jira-cloud.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/jira-cloud)
+- [Jira Cloud](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/jira-cloud.md)
 
-[troubleshoot-jira-task-creation-set-up-default-issue-types.md](https://help.aikido.dev/getting-started/task-management-systems/troubleshoot-jira-task-creation-set-up-default-issue-types)
+- [Troubleshoot Jira Task Creation: Set Up Default Issue Types](https://help.aikido.dev/getting-started/task-management-systems/troubleshoot-jira-task-creation-set-up-default-issue-types.md)
 
-[jira-data-center.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/jira-data-center)
+- [Jira Data Center](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/jira-data-center.md)
 
-[auto-close-jira-tasks-when-aikido-issues-are-resolved.md](https://help.aikido.dev/getting-started/task-management-systems/advanced-functionalities/auto-close-jira-tasks-when-aikido-issues-are-resolved)
+- [Auto-Close Jira Tasks When Aikido Issues Are Resolved / Ignored](https://help.aikido.dev/getting-started/task-management-systems/advanced-functionalities/auto-close-jira-tasks-when-aikido-issues-are-resolved.md)
 
 ### Linear
 
-[linear.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/linear)
+- [Linear](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/linear.md)
 
-[auto-close-linear-tasks-when-aikido-issues-are-resolved.md](https://help.aikido.dev/getting-started/task-management-systems/advanced-functionalities/auto-close-linear-tasks-when-aikido-issues-are-resolved)
+- [Auto-Close Linear Tasks When Aikido Issues Are Resolved / Ignored](https://help.aikido.dev/getting-started/task-management-systems/advanced-functionalities/auto-close-linear-tasks-when-aikido-issues-are-resolved.md)
 
 ### Others
 
-[asana.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/asana)
+- [Asana](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/asana.md)
 
-[azure-devops-boards.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/azure-devops-boards)
+- [Azure DevOps Boards](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/azure-devops-boards.md)
 
-[clickup.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/clickup)
+- [ClickUp](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/clickup.md)
 
-[github-issues.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/github-issues)
+- [GitHub Issues](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/github-issues.md)
 
-[github-enterprise-cloud-issues.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/github-enterprise-cloud-issues)
+- [GitHub Enterprise Cloud Issues](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/github-enterprise-cloud-issues.md)
 
-[gitlab-issues.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/gitlab-issues)
+- [GitLab Issues](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/gitlab-issues.md)
 
-[gitlab-issues-self-managed.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/gitlab-issues-self-managed)
+- [GitLab Issues Self-Managed](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/gitlab-issues-self-managed.md)
 
-[jetbrains-youtrack.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/jetbrains-youtrack)
+- [JetBrains YouTrack](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/jetbrains-youtrack.md)
 
-[mondaycom.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/mondaycom)
+- [Monday.com](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/mondaycom.md)
 
-[shortcut.md](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/shortcut)
+- [Shortcut](https://help.aikido.dev/getting-started/task-management-systems/all-supported-task-trackers/shortcut.md)

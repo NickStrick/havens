@@ -1,13 +1,13 @@
 ---
-title: "C-C++ Lockfile-less Scanning"
+title: "C-C++ Lockfile-Less Scanning"
 source: https://help.aikido.dev/code-scanning/scanning-practices/c-c-lockfile-less-scanning
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
-# C/C++ Lockfile-less Scanning
+# C/C++ Lockfile-Less Scanning
 
-In many C/C++ projects, libraries are often included directly in the source code folder. Our product offers a unique lockfile-less scanning method to address this issue effectively. 
+In many C/C++ projects, libraries are often included directly in the source code folder. Our product offers a unique lockfile-less scanning method to address this issue effectively.
 
 ### Benefits {#benefits}
 
@@ -17,6 +17,6 @@ In many C/C++ projects, libraries are often included directly in the source code
 
 ### How It Works {#how-it-works}
 
-1. **Database of Open Source Libraries**: We maintain a large database of popular open-source libraries, including all its versions and files. 
+1. **Database of Open Source Libraries**: We maintain a large database of popular open-source libraries, including all its versions and files.
 2. **Hashing Source Files**: When a repository is scanned, our tool hashes all relevant C/C++ files in the project. These hashes are then compared with the hashes in our database.
 3. **Matching and Detection**: If there are sufficient matches between the hashes from the project and those in the database, we identify the library versions that are used.

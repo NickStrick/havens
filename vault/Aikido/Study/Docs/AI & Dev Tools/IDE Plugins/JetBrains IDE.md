@@ -2,7 +2,7 @@
 title: "JetBrains IDE"
 source: https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/jetbrains-ide-plugins
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # JetBrains IDE
@@ -11,37 +11,37 @@ Aikido integrates with the majority of Jetbrains IDEs and scans your codebases f
 
 Every time you make and save changes in a file, a scan runs. If any issues are detected, they are highlighted in the editor and also displayed in the Problems panel. When you hover over a detected SAST issue, additional context about the problem is provided.
 
-![Code editor highlighting security warnings in an Express.js application, including missing security headers.](https://help.aikido.dev/_assets/2adbdc6e5963/ucarecdn-530564ed-8698-4161-b13e-4aa301e00836.png)
+![Code editor highlighting security warnings in an Express.js application, including missing security headers.](https://help.aikido.dev/_assets/51682e8c5b41/ucarecdn-530564ed-8698-4161-b13e-4aa301e00836.png)
 
-## Supported IDEs <a href="#supported-ides" id="supported-ides"></a>
+## Supported IDEs
 
 We support the majority of Jetbrain IDEs
 
-* IntelliJ IDEA (Java/Kotlin/Spring)
-* GoLand (Go/JS/TS)
-* PhpStorm (PHP/Laravel/Symfony)
-* PyCharm (Python/Django)
-* Rider (C#/.NET/ASP.NET)
-* WebStorm (JS/TS/React)
-* RubyMine (Ruby/Rails)
-* RustRover (Rust)
-* Android Studio (Android)
-* CLion (C and C++)
+- IntelliJ IDEA (Java/Kotlin/Spring)
+- GoLand (Go/JS/TS)
+- PhpStorm (PHP/Laravel/Symfony)
+- PyCharm (Python/Django)
+- Rider (C#/.NET/ASP.NET)
+- WebStorm (JS/TS/React)
+- RubyMine (Ruby/Rails)
+- RustRover (Rust)
+- Android Studio (Android)
+- CLion (C and C++)
 
-## How to Install and Test <a href="#how-to-install-and-test" id="how-to-install-and-test"></a>
+## How to Install and Test
 
 > This plugin is only available on paid plans.
 
 **Step 1.** Head over to the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/24993-aikido-security) and click **Get.** After installation, you will be asked to add your personal access token (step 2).
 
-**Step 2.** In Aikido, go to the [JetBrains IDE Integration Screen](https://app.aikido.dev/settings/integrations/ide/jetbrains) and create your token.
+**Step 2.** In Aikido, go to the [JetBrains IDE Integration Screen](https://app.aikido.dev/settings/integrations/ide/jetbrains?regionRedirect=1) and create your token.
 
-![JetBrains IDE Plugin user access and activity log with token generation options.](https://help.aikido.dev/_assets/65162c3a0f85/ucarecdn-3fefe56c-0d6a-43b6-a61d-6bf47f6c7118.png)
+![JetBrains IDE Plugin user access and activity log with token generation options.](https://help.aikido.dev/_assets/43afc23657c2/ucarecdn-3fefe56c-0d6a-43b6-a61d-6bf47f6c7118.png)
 
 **Step 3.** Check out the examples in our docs on the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/24993-aikido-security) to test whether everything works well.
 
 ## Troubleshooting
 
-[jetbrains-plugin-access-token-not-stored.md](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/jetbrains-plugin-access-token-not-stored)
+- [JetBrains Plugin - Access Token Not Stored](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/jetbrains-plugin-access-token-not-stored.md)
 
-[jetbrains-information-for-support.md](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/jetbrains-information-for-support)
+- [Jetbrains - Information for Support](https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/jetbrains-information-for-support.md)

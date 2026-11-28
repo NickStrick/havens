@@ -2,15 +2,14 @@
 title: "Monorepos That Test Only Changed Paths"
 source: https://help.aikido.dev/code-quality/code-coverage/monorepos-that-test-only-changed-paths
 section: Code Quality
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Monorepos That Test Only Changed Paths
 
 Run coverage for every app and upload every report on each run. This is the simple setup. One test run and one upload stay correct as apps are added, renamed, or removed, without a store of old reports to maintain.
 
-> [!warning]
-> Each upload replaces coverage for that repository and branch. Aikido does not merge it with the previous upload. If you upload only the app that changed, every other app is removed from Code Coverage until a later upload includes it again.
+> **Warning:** Each upload replaces coverage for that repository and branch. Aikido does not merge it with the previous upload. If you upload only the app that changed, every other app is removed from Code Coverage until a later upload includes it again.
 
 Skipping tests for apps that did not change is an optimization for a faster pipeline. The upload still has to contain every app. Keep the latest report for each app that did not run, and send it with the reports from the apps that did.
 
@@ -22,11 +21,11 @@ When you use that optimization, keep one artifact per app and upload all of them
 2. When an app's path does not change, download that app's artifact from the last successful run and publish the same report again. Republishing refreshes how long the artifact is kept, so an app that rarely changes is not dropped when the previous artifact expires.
 3. In a final job, download every app's artifact from this run and pass every report path in one upload. A second upload replaces the first.
 
-> [!warning]
-> Run coverage for every app once on the main branch before you start skipping unchanged apps. The upload step expects a report for every app, so the job fails until those artifacts exist on main.
+> **Warning:** Run coverage for every app once on the main branch before you start skipping unchanged apps. The upload step expects a report for every app, so the job fails until those artifacts exist on main.
 
 ## GitHub Actions
 
+**.github/workflows/coverage.yml**
 ```yaml
 name: Coverage
 
@@ -102,10 +101,10 @@ Name the workflow file `coverage.yml`. On a pull request, download the saved rep
 
 ## Other CI platforms
 
-GitLab CI, Bitbucket Pipelines, and Azure DevOps can use the same optimization. Publish each app's report, restore the reports this pipeline did not regenerate, and upload every report together. [Upload a coverage report](https://help.aikido.dev/code-quality/code-coverage#upload-a-coverage-report) shows the upload step for each platform.
+GitLab CI, Bitbucket Pipelines, and Azure DevOps can use the same optimization. Publish each app's report, restore the reports this pipeline did not regenerate, and upload every report together. [Upload a coverage report](https://help.aikido.dev/code-quality/code-coverage.md#upload-a-coverage-report) shows the upload step for each platform.
 
 ## Related
 
-[.](https://help.aikido.dev/code-quality/code-coverage)
+- [Code Coverage](https://help.aikido.dev/code-quality/code-coverage.md): Upload test coverage from CI and track it per repository, file, and line in Aikido.
 
-[pr-gating-on-code-coverage.md](https://help.aikido.dev/code-quality/code-coverage/pr-gating-on-code-coverage)
+- [PR Gating on Code Coverage](https://help.aikido.dev/code-quality/code-coverage/pr-gating-on-code-coverage.md): Fail a GitHub pull request check when uploaded test coverage is below your minimum threshold.

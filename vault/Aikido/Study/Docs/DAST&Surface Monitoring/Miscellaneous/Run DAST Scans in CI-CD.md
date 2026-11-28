@@ -2,7 +2,7 @@
 title: "Run DAST Scans in CI-CD"
 source: https://help.aikido.dev/dast-surface-monitoring/miscellaneous/run-dast-scans-in-ci-cd
 section: DAST&Surface Monitoring
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Run DAST Scans in CI/CD
@@ -11,9 +11,9 @@ Scan your staging environment with Aikido DAST on every deploy, and fail the bui
 
 ## Prerequisites
 
-* A staging or test environment that your pipeline deploys to, reachable from the [Aikido scanning IP addresses](https://help.aikido.dev/dast-surface-monitoring/miscellaneous/allowing-ip-addresses-for-dast-surface-monitoring).
-* API client credentials with the `domains:read`, `domains:write`, and `issues:read` scopes. A workspace admin creates them on the [REST API integration page](https://app.aikido.dev/settings/integrations/api/aikido/rest).
-* `curl` and `jq` on the CI runner.
+- A staging or test environment that your pipeline deploys to, reachable from the [Aikido scanning IP addresses](https://help.aikido.dev/dast-surface-monitoring/miscellaneous/allowing-ip-addresses-for-dast-surface-monitoring.md).
+- API client credentials with the `domains:read`, `domains:write`, and `issues:read` scopes. A workspace admin creates them on the [REST API integration page](https://app.aikido.dev/settings/integrations/api/aikido/rest?regionRedirect=1).
+- `curl` and `jq` on the CI runner.
 
 ## How it works
 
@@ -27,30 +27,30 @@ The pipeline calls 3 endpoints of the [Aikido public API](https://apidocs.aikido
 
 ## Set up DAST in your pipeline
 
-### Add the staging domain
+### Step 1: Add the staging domain
 
-Add the staging or CI/CD endpoint as a domain in Aikido. Pick the scan type that fits it: [front-end](https://help.aikido.dev/dast-surface-monitoring/front-end-scanning/scan-front-end-app-domains-with-aikido), [REST API](https://help.aikido.dev/dast-surface-monitoring/api-scanning/rest-api-scanning), or [GraphQL API](https://help.aikido.dev/dast-surface-monitoring/api-scanning/graphql-api-scanning). Configure [authentication](https://help.aikido.dev/dast-surface-monitoring/api-scanning/authenticated-api-scanning-for-rest-graphql) if the app needs a login.
+Add the staging or CI/CD endpoint as a domain in Aikido. Pick the scan type that fits it: [front-end](https://help.aikido.dev/dast-surface-monitoring/front-end-scanning/scan-front-end-app-domains-with-aikido.md), [REST API](https://help.aikido.dev/dast-surface-monitoring/api-scanning/rest-api-scanning.md), or [GraphQL API](https://help.aikido.dev/dast-surface-monitoring/api-scanning/graphql-api-scanning.md). Configure [authentication](https://help.aikido.dev/dast-surface-monitoring/api-scanning/authenticated-api-scanning-for-rest-graphql.md) if the app needs a login.
 
-### Set the scanning frequency to on demand
+### Step 2: Set the scanning frequency to on demand
 
 Open the domain's settings page, go to **Scanning Frequency**, select **Only on demand**, and click **Save Scanning Frequency**. Aikido then only scans the domain when your pipeline asks for it, so scheduled scans don't hit the environment while it is being redeployed.
 
-<figure><img src="https://help.aikido.dev/_assets/cc3ba0e296df/dast-scanning-frequency-on-demand.png" alt="Choose Scanning Frequency dialog with Only on demand selected"><figcaption></figcaption></figure>
+![Choose Scanning Frequency dialog with Only on demand selected](https://help.aikido.dev/_assets/d71fd6d5d261/dast-scanning-frequency-on-demand.png)
 
-### Find the domain ID
+### Step 3: Find the domain ID
 
 The script needs the numeric ID of the domain. Open the domain in the Aikido app and copy the number from the URL. For `https://app.aikido.dev/domain/50866/settings`, the domain ID is `50866`.
 
-### Store the credentials in your CI/CD
+### Step 4: Store the credentials in your CI/CD
 
 Add these to your pipeline:
 
-* `AIKIDO_CLIENT_ID` and `AIKIDO_CLIENT_SECRET`: your API client credentials. Store them as secrets.
-* `AIKIDO_DOMAIN_ID`: the domain ID from the previous step. This isn't sensitive, so a plain variable works.
+- `AIKIDO_CLIENT_ID` and `AIKIDO_CLIENT_SECRET`: your API client credentials. Store them as secrets.
+- `AIKIDO_DOMAIN_ID`: the domain ID from the previous step. This isn't sensitive, so a plain variable works.
 
 The script reads all 3 from environment variables. GitLab CI and Bitbucket Pipelines expose variables to the script automatically. GitHub Actions and Azure Pipelines don't do that for secrets (GitHub Actions doesn't for plain variables either), so map them in the step's `env:` block. See the [GitHub Actions example](#github-actions-example).
 
-### Add the scan script to your pipeline
+### Step 5: Add the scan script to your pipeline
 
 Commit the script below to your repository and run it after the deploy to staging has finished.
 
@@ -58,8 +58,9 @@ Commit the script below to your repository and run it after the deploy to stagin
 
 The script starts a scan, waits until `last_scanned_at` is later than the start time, and fails with exit code 1 when the domain has open critical or high issues. Change `SEVERITIES` to gate on other levels.
 
-If your workspace is not in the EU region, change `AIKIDO_URL` to `https://app.us.aikido.dev`, `https://app.au.aikido.dev`, or `https://app.me.aikido.dev`.
+If your workspace is not in the EU region, change `AIKIDO_URL` to `https://app.us.aikido.dev` or `https://app.au.aikido.dev`.
 
+**aikido-dast-scan.sh**
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -136,8 +137,7 @@ fi
 echo "No open issues with severity $SEVERITIES"
 ```
 
-> [!info]
-> A full scan can take from a few minutes to over an hour, depending on the size of the app and the scan type. Raise `TIMEOUT_SECONDS` if your scans take longer.
+> **Note:** A full scan can take from a few minutes to over an hour, depending on the size of the app and the scan type. Raise `TIMEOUT_SECONDS` if your scans take longer.
 
 ## GitHub Actions example
 
@@ -145,6 +145,7 @@ This workflow runs the scan after your staging deploy job. It assumes the script
 
 Add `AIKIDO_CLIENT_ID` and `AIKIDO_CLIENT_SECRET` under **Settings** → **Secrets and variables** → **Actions** → **Secrets**, and `AIKIDO_DOMAIN_ID` under the **Variables** tab.
 
+**.github/workflows/aikido-dast.yml**
 ```yaml
 name: Deploy staging and run DAST
 
@@ -180,12 +181,12 @@ jobs:
 
 ## Troubleshooting
 
-* **The script times out.** Check the domain in the Aikido app. If the scan failed because Aikido could not reach the environment, allowlist the [scanning IP addresses](https://help.aikido.dev/dast-surface-monitoring/miscellaneous/allowing-ip-addresses-for-dast-surface-monitoring).
-* **`curl` returns 401 or 403.** The access token is missing a scope. Check that the API client has `domains:read`, `domains:write`, and `issues:read`.
-* **`curl` returns 404 on `/domains/scan`.** The `AIKIDO_DOMAIN_ID` does not match a domain in this workspace, or `AIKIDO_URL` points at the wrong region.
+- **The script times out.** Check the domain in the Aikido app. If the scan failed because Aikido could not reach the environment, allowlist the [scanning IP addresses](https://help.aikido.dev/dast-surface-monitoring/miscellaneous/allowing-ip-addresses-for-dast-surface-monitoring.md).
+- **`curl` returns 401 or 403.** The access token is missing a scope. Check that the API client has `domains:read`, `domains:write`, and `issues:read`.
+- **`curl` returns 404 on `/domains/scan`.** The `AIKIDO_DOMAIN_ID` does not match a domain in this workspace, or `AIKIDO_URL` points at the wrong region.
 
 ## Related
 
-[rest-api-scanning.md](https://help.aikido.dev/dast-surface-monitoring/api-scanning/rest-api-scanning)
+- [REST API & Web App Scanning](https://help.aikido.dev/dast-surface-monitoring/api-scanning/rest-api-scanning.md)
 
-[allowing-ip-addresses-for-dast-surface-monitoring.md](https://help.aikido.dev/dast-surface-monitoring/miscellaneous/allowing-ip-addresses-for-dast-surface-monitoring)
+- [IP Addresses for Domain Scanning](https://help.aikido.dev/dast-surface-monitoring/miscellaneous/allowing-ip-addresses-for-dast-surface-monitoring.md)

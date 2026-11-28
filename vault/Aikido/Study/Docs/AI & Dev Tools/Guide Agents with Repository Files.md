@@ -2,22 +2,22 @@
 title: "Guide Agents with Repository Files"
 source: https://help.aikido.dev/ai-and-dev-tools/guide-an-audit-with-repository-files
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Guide Agents with Repository Files
 
-Aikido agents read markdown in your repositories. This applies to all AI features, such as pentests, Code Quality, Deep Review, and AI Code Analysis. Use the files to explain how the system is built, which behavior is intentional, and which risks you already accept.
+Aikido agents read markdown in your repositories. This applies to all AI features, such as pentests, Code Quality, Deep Review, and AI Scans. Use the files to explain how the system is built, which behavior is intentional, and which risks you already accept.
 
-Commit that guidance in the repository when it should apply every time Aikido reviews the code. Use notes on a single run when the context is missing from the source and only applies to that run.
+Commit that guidance in the repository when it should apply every time Aikido reviews the code. In the setup flow, upload a document or add notes when the context is missing from the source and only applies to that run.
 
 ## Add a markdown file
 
 Put standing instructions in `AGENTS.md` at the repository root. Aikido also checks these files for accepted risk:
 
-* `CLAUDE.md`
-* `.claude/`
-* `.cursor/`
+- `CLAUDE.md`
+- `.claude/`
+- `.cursor/`
 
 A risk these files already accept stays unreported, unless a change widens that risk.
 
@@ -25,6 +25,7 @@ Keep `AGENTS.md` at the repository root. `README.md`, `ARCHITECTURE.md`, and `SE
 
 On **Exclude Paths**, exclude unrelated applications or services. Leave documentation included so Aikido can read it.
 
+**AGENTS.md**
 ```markdown
 # Security context
 
@@ -45,31 +46,31 @@ End-user requests are authenticated at the gateway. This service trusts the `X-U
 
 Name the path, role, or flow, and say what the agent should treat as intended. Also say what should still be reported.
 
-* **Be specific.** "Admins in `billing/refunds` may read any tenant. Report the same check missing on any other route."
-* **Separate intended behavior from bugs.** "Webhook signatures are verified in the gateway, before traffic reaches this service."
-* **Use headings.** One topic per section, so an agent can find the relevant part.
-* **Keep secrets out.** Do not commit credentials, tokens, customer data, or production connection strings.
-* **Keep exceptions narrow.** "Ignore security issues" hides real findings. Name the folder or the behavior.
+- **Be specific.** "Admins in `billing/refunds` may read any tenant. Report the same check missing on any other route."
+- **Separate intended behavior from bugs.** "Webhook signatures are verified in the gateway, before traffic reaches this service."
+- **Use headings.** One topic per section, so an agent can find the relevant part.
+- **Keep secrets out.** Do not commit credentials, tokens, customer data, or production connection strings.
+- **Keep exceptions narrow.** "Ignore security issues" hides real findings. Name the folder or the behavior.
 
 ## Choose where the context goes
 
-| Where                      | When to use it                                                                                                                                        |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where | When to use it |
+| --- | --- |
 | Markdown in the repository | Context that should apply every time Aikido reviews this repository: architecture, trust boundaries, accepted risks, and how a flow is meant to work. |
-| Notes on a single run      | Context that is missing from the source and applies to that run only. Up to 2000 characters. Runtime configuration, a proxy, or a one-off exception.  |
-| **Exclude Paths**          | Drop an unrelated application in a monorepo. Leave documentation included.                                                                            |
+| Notes or an uploaded document | Context that is missing from the source and applies to that run only. Add it in the setup flow. Runtime configuration, a proxy, a one-off exception, or a document that is not in the repository. |
+| **Exclude Paths** | Drop an unrelated application in a monorepo. Leave documentation included. |
 
-Notes apply to that run. A markdown file stays in the repository, so the next review can use it too. Put the durable guidance in the file. Use notes for what the file does not cover.
+Notes and uploaded documents apply to that run. A markdown file stays in the repository, so the next review can use it too. Put the durable guidance in the file. Use notes or an uploaded document for what the file does not cover.
 
 ## What to include
 
-* How requests enter, and which folders are production code.
-* Trust boundaries, authentication, authorization, and multi-tenant rules.
-* Accepted risks, and what should still be reported.
-* Data that is intentionally public or internal, and where a gateway redacts fields.
-* Trusted admin, keeper, and oracle roles when the repository contains contracts. Put target chains and deployed addresses in the run notes when they are not in the repository.
-* How a cloud account is meant to be segmented, and which exceptions are intentional. Markdown in the infrastructure as code (IaC) repositories explains how a live setting is defined.
-* Quality conventions the team already accepts, such as where strict error handling does not apply.
+- How requests enter, and which folders are production code.
+- Trust boundaries, authentication, authorization, and multi-tenant rules.
+- Accepted risks, and what should still be reported.
+- Data that is intentionally public or internal, and where a gateway redacts fields.
+- Trusted admin, keeper, and oracle roles when the repository contains contracts. Put target chains and deployed addresses in the run notes, or in an uploaded file, when they are not in the repository.
+- How a cloud account is meant to be segmented, and which exceptions are intentional. Markdown in the infrastructure as code (IaC) repositories explains how a live setting is defined.
+- Quality conventions the team already accepts, such as where strict error handling does not apply.
 
 ## FAQ
 
@@ -79,22 +80,22 @@ Aikido checks `AGENTS.md`, `CLAUDE.md`, `.claude/`, and `.cursor/` for accepted 
 
 ### Do these files replace rules and ignores?
 
-These files guide the agents. [Static application security testing (SAST)](https://help.aikido.dev/code-scanning/scanning-practices/sast-by-aikido-supported-languages-and-security-focus) rules, [custom code rules](https://help.aikido.dev/code-quality/add-custom-code-rules), and [`.aikido` ignores](https://help.aikido.dev/code-scanning/scanning-practices/ignore-via-code-with-aikido-files) still apply on their own.
+These files guide the agents. [Static application security testing (SAST)](https://help.aikido.dev/code-scanning/scanning-practices/sast-by-aikido-supported-languages-and-security-focus.md) rules, [custom code rules](https://help.aikido.dev/code-quality/add-custom-code-rules.md), and [`.aikido` ignores](https://help.aikido.dev/code-scanning/scanning-practices/ignore-via-code-with-aikido-files.md) still apply on their own.
 
 ## Related
 
-[leveraging-code-and-documentation.md](https://help.aikido.dev/pentests/configure-a-pentest/leveraging-code-and-documentation)
+- [Leveraging Code and Documentation](https://help.aikido.dev/pentests/configure-a-pentest/leveraging-code-and-documentation.md)
 
-[add-extra-code-context.md](https://help.aikido.dev/code-quality/add-extra-code-context)
+- [Add Extra Code Context](https://help.aikido.dev/code-quality/add-extra-code-context.md)
 
-[how-deep-review-works.md](https://help.aikido.dev/deep-review/how-deep-review-works)
+- [How Deep Review Works](https://help.aikido.dev/deep-review/how-deep-review-works.md)
 
-[ai-code-analysis.md](https://help.aikido.dev/ai-code-analysis/ai-code-analysis)
+- [AI Scans](https://help.aikido.dev/ai-scans/ai-code-analysis.md): Choose an AI Code, AI Data Exposure, AI Cloud, or AI Smart Contract scan.
 
-[create-an-ai-code-audit.md](https://help.aikido.dev/ai-code-analysis/ai-code-audit-overview/create-an-ai-code-audit)
+- [Create an AI Code scan](https://help.aikido.dev/ai-scans/ai-code-audit-overview/create-an-ai-code-audit.md): Select AI Code scan, choose repositories, and confirm the credit cost.
 
-[data-exposure-audit.md](https://help.aikido.dev/ai-code-analysis/what-is-dspm/data-exposure-audit)
+- [Run an AI Data Exposure scan](https://help.aikido.dev/ai-scans/what-is-dspm/data-exposure-audit.md): Select AI Data Exposure scan, choose repositories, and confirm the credit cost.
 
-[run-a-cloud-security-audit.md](https://help.aikido.dev/ai-code-analysis/cloud-security-audit/run-a-cloud-security-audit)
+- [Run an AI Cloud scan](https://help.aikido.dev/ai-scans/cloud-security-audit/run-a-cloud-security-audit.md): Select connected clouds, optionally add IaC repositories, and start an AI Cloud scan.
 
-[run-a-smart-contract-audit.md](https://help.aikido.dev/ai-code-analysis/smart-contract-audit/run-a-smart-contract-audit)
+- [Run an AI Smart Contract scan](https://help.aikido.dev/ai-scans/smart-contract-audit/run-a-smart-contract-audit.md): Select contract repositories, add chain context, and start an AI Smart Contract scan.

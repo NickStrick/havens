@@ -2,22 +2,21 @@
 title: "Assign Team Responsibilities with Gitlab Topics"
 source: https://help.aikido.dev/getting-started/manage-teams-and-applications/assign-team-responsibilities-with-gitlab-topics
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Assign Team Responsibilities with Gitlab Topics
 
 Aikido allows you to use **Gitlab Project Topics** to automatically manage team assignments in Aikido. This streamlines issue management in large organizations and enables more granular reporting without manual setup.
 
-### Use Cases <a href="#use-cases" id="use-cases"></a>
+### Use Cases
 
-* **Clear ownership across many repos**: In large orgs, each repo has a defined owning team, making it easier to track who is responsible.
-* **Automatic onboarding**: When new repos are created with the right topic, they’re instantly assigned to the correct team in Aikido.
+- **Clear ownership across many repos**: In large orgs, each repo has a defined owning team, making it easier to track who is responsible.
+- **Automatic onboarding**: When new repos are created with the right topic, they’re instantly assigned to the correct team in Aikido.
 
-### Configuration <a href="#assigning-specific-paths" id="assigning-specific-paths"></a>
+### Configuration
 
-> [!warning]
-> This feature is **not enabled by default** and needs to be activated for your account. Please contact **Aikido support** for assistance.&#x20;
+> **Warning:** This feature is **not enabled by default** and needs to be activated for your account. Please contact **Aikido support** for assistance.
 
 For each repository you want managed by Aikido:
 

@@ -2,7 +2,7 @@
 title: "On-Prem Registry Proxy"
 source: https://help.aikido.dev/miscellaneous-integrations/private-registries/on-premise-transparent-proxy
 section: Integrations & Workflows
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # On-Prem Registry Proxy
@@ -14,8 +14,6 @@ The Aikido On-Prem Registry Proxy can be deployed as a **transparent package fir
 Instead of configuring clients to use private registry URLs or special proxy paths, organizations redirect supported public package registries to the Aikido Registry Proxy using corporate DNS. Developers continue using the default package manager configuration, while the proxy transparently evaluates requests before retrieving content from the public registries.
 
 ## Architecture
-
-<figure><img src="https://help.aikido.dev/_assets/ad876eb22a45/image-375.png" alt=""><figcaption></figcaption></figure>
 
 ## Running the Proxy
 
@@ -29,18 +27,26 @@ A health endpoint is available at `GET /health` (no authentication required), su
 
 ## Configuration
 
-<table data-search="false"><thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>DEPLOYMENT_MODE</code></td><td>Required to override default and set to <code>onprem</code></td><td>Required to setup the DNS Proxy</td></tr><tr><td><code>UPSTREAM_DNS</code></td><td><code>1.1.1.1</code></td><td>Public DNS resolver used for the proxy's own outbound calls. Must point to a real public resolver, not the intercepting corporate DNS. Accepts comma-separated values for multiple resolvers.</td></tr><tr><td><code>MINIMUM_PACKAGE_AGE_HOURS</code></td><td><code>48</code></td><td>Block packages published more recently than this threshold.</td></tr><tr><td><code>NPM_UPSTREAM_URL</code></td><td><code>https://registry.npmjs.org</code></td><td>Override to point at an internal npm mirror.</td></tr><tr><td><code>PYPI_UPSTREAM_URL</code></td><td><code>https://pypi.org</code></td><td>Override to point at an internal PyPI mirror.</td></tr><tr><td><code>PYPI_FILES_UPSTREAM_URL</code></td><td><code>https://files.pythonhosted.org</code></td><td>Override to point at an internal PyPI files mirror.</td></tr><tr><td><code>MAVEN_UPSTREAM_URL</code></td><td><code>https://repo1.maven.org/maven2</code></td><td>Override to point at an internal Maven mirror.</td></tr></tbody></table>
+| Variable | Default | Description |
+| --- | --- | --- |
+| `DEPLOYMENT_MODE` | Required to override default and set to `onprem` | Required to setup the DNS Proxy |
+| `UPSTREAM_DNS` | `1.1.1.1` | Public DNS resolver used for the proxy's own outbound calls. Must point to a real public resolver, not the intercepting corporate DNS. Accepts comma-separated values for multiple resolvers. |
+| `MINIMUM_PACKAGE_AGE_HOURS` | `48` | Block packages published more recently than this threshold. |
+| `NPM_UPSTREAM_URL` | `https://registry.npmjs.org` | Override to point at an internal npm mirror. |
+| `PYPI_UPSTREAM_URL` | `https://pypi.org` | Override to point at an internal PyPI mirror. |
+| `PYPI_FILES_UPSTREAM_URL` | `https://files.pythonhosted.org` | Override to point at an internal PyPI files mirror. |
+| `MAVEN_UPSTREAM_URL` | `https://repo1.maven.org/maven2` | Override to point at an internal Maven mirror. |
 
 ## Supported Host Mapping
 
 The Registry Proxy routes requests to the appropriate ecosystem based on the incoming HTTP Host header.
 
-| Public Hostname        | Ecosystem     |
-| ---------------------- | ------------- |
-| registry.npmjs.org     | npm           |
-| pypi.org               | PyPI          |
-| files.pythonhosted.org | PyPI          |
-| repo1.maven.org        | Maven Central |
+| Public Hostname | Ecosystem |
+| --- | --- |
+| registry.npmjs.org | npm |
+| pypi.org | PyPI |
+| files.pythonhosted.org | PyPI |
+| repo1.maven.org | Maven Central |
 
 ## Registry Compatibility
 
@@ -48,17 +54,17 @@ Metadata responses do not rewrite URLs to proxy paths. Clients receive URLs in t
 
 ### npm
 
-* Packument responses remain compatible with `registry.npmjs.org`.
-* Tarball downloads use the standard npm workflow.
+- Packument responses remain compatible with `registry.npmjs.org`.
+- Tarball downloads use the standard npm workflow.
 
 ### PyPI
 
-* Metadata requests are served from `pypi.org`.
-* Package downloads are served from `files.pythonhosted.org`.
+- Metadata requests are served from `pypi.org`.
+- Package downloads are served from `files.pythonhosted.org`.
 
 ### Maven
 
-* Requests to Maven Central use the standard `/maven2/...` path.
+- Requests to Maven Central use the standard `/maven2/...` path.
 
 ## Egress IP and Rate Limiting
 

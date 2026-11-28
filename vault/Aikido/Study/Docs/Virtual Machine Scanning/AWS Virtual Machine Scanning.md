@@ -2,13 +2,13 @@
 title: "AWS Virtual Machine Scanning"
 source: https://help.aikido.dev/virtual-machine-scanning/aws
 section: Virtual Machine Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # AWS Virtual Machine Scanning
 
-[aws-ec2-virtual-machine-scanning-setup.md](https://help.aikido.dev/virtual-machine-scanning/aws/aws-ec2-virtual-machine-scanning-setup)
+- [AWS EC2 Virtual Machine Scanning Setup](https://help.aikido.dev/virtual-machine-scanning/aws/aws-ec2-virtual-machine-scanning-setup.md)
 
-[aws-ec2-kms-key-management-service-support.md](https://help.aikido.dev/virtual-machine-scanning/aws/aws-ec2-kms-key-management-service-support)
+- [AWS EC2 KMS (Key Management Service) Support](https://help.aikido.dev/virtual-machine-scanning/aws/aws-ec2-kms-key-management-service-support.md)
 
-[managing-which-vms-are-scanned.md](https://help.aikido.dev/virtual-machine-scanning/aws/managing-which-vms-are-scanned)
+- [Managing Which VMs Are Scanned](https://help.aikido.dev/virtual-machine-scanning/aws/managing-which-vms-are-scanned.md)

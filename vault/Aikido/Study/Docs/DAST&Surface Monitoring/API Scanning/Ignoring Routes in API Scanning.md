@@ -2,7 +2,7 @@
 title: "Ignoring Routes in API Scanning"
 source: https://help.aikido.dev/dast-surface-monitoring/api-scanning/ignoring-routes-in-api-scanning
 section: DAST&Surface Monitoring
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Ignoring Routes in API Scanning
@@ -13,17 +13,14 @@ Our API scanning solution helps protect your endpoints by identifying potential 
 
 Excluding a route from scanning is straightforward:
 
-* Navigate to the Routes page of the domain you would like to modify
-* Locate the specific route you wish to exclude
-* Hover over the route to reveal the action menu on the right side
-* Click on the action menu and select "Exclude from scan"
+- Navigate to the Routes page of the domain you would like to modify
+- Locate the specific route you wish to exclude
+- Hover over the route to reveal the action menu on the right side
+- Click on the action menu and select "Exclude from scan"
 
 Once ignored, the route will be excluded from future security scans until you choose to re-enable it.
 
-> [!warning]
-> While ignoring routes can be necessary, remember that each excluded endpoint represents a potential security gap. Only ignore routes when there’s a clear justification, and regularly review your ignored routes list.
-
-<figure><img src="https://help.aikido.dev/_assets/1adbf5e21921/Screenshot-2025-07-15-at-13.00.12.png" alt=""><figcaption></figcaption></figure>
+> **Warning:** While ignoring routes can be necessary, remember that each excluded endpoint represents a potential security gap. Only ignore routes when there’s a clear justification, and regularly review your ignored routes list.
 
 ### Use Cases
 

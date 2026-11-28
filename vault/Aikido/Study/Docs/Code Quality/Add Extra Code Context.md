@@ -2,14 +2,14 @@
 title: "Add Extra Code Context"
 source: https://help.aikido.dev/code-quality/add-extra-code-context
 section: Code Quality
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Add Extra Code Context
 
 Code Context helps Aikido understand your team’s unique coding practices and exceptions. By providing context about your codebase, you can fine-tune how Code Quality analyzes your pull requests, reducing noise and making reviews more relevant to your team’s standards.
 
-The same guidance can live in the repository. Commit `AGENTS.md` at the root when it should apply to every review. See [Guide Agents with Repository Files](https://help.aikido.dev/ai-and-dev-tools/guide-an-audit-with-repository-files).
+The same guidance can live in the repository. Commit `AGENTS.md` at the root when it should apply to every review. See [Guide Agents with Repository Files](https://help.aikido.dev/ai-and-dev-tools/guide-an-audit-with-repository-files.md).
 
 ### What is Code Context?
 
@@ -57,36 +57,31 @@ Performance-critical functions in our real-time-processing module can skip certa
 
 ### How to Add Extra Code Context
 
-**Step 1.** Go to [Code Quality Checks](https://app.aikido.dev/code-quality/checks) page and click Code Context
-
-<figure><img src="https://help.aikido.dev/_assets/7e1b25ee33e7/image-57.png" alt=""><figcaption></figcaption></figure>
+**Step 1.** Go to [Code Quality Checks](https://app.aikido.dev/code-quality/checks?regionRedirect=1) page and click Code Context
 
 **Step 2.** Click **Add Code Context** to add new code context.
 
 **Step 3.** Define the Code Context
 
-* Write a clear description explaining your team’s practice or exception
-* Choose the scope:
-  * **All repositories** - Applies to your entire organization
-  * **Selected repositories** - Only applies to specific repos
+- Write a clear description explaining your team’s practice or exception
+- Choose the scope:
+  - **All repositories** - Applies to your entire organization
+  - **Selected repositories** - Only applies to specific repos
 
-<figure><img src="https://help.aikido.dev/_assets/1802a4dbd1c4/image-58.png" alt=""><figcaption></figcaption></figure>
-
-> [!info]
-> **Tips on Writing Effective Context**
-> 
+> **Note:** **Tips on Writing Effective Context**
+>
 > **Do:**
-> 
-> * Be specific about when and why exceptions apply
-> * Reference specific folders, file patterns, or repositories
-> * Explain the reasoning behind architectural decisions
-> * Use clear, concise language
-> 
+>
+> - Be specific about when and why exceptions apply
+> - Reference specific folders, file patterns, or repositories
+> - Explain the reasoning behind architectural decisions
+> - Use clear, concise language
+>
 > **Don’t:**
-> 
-> * Create overly broad exceptions that defeat the purpose of quality checks
-> * Duplicate what’s already handled by toggling checks on/off
-> * Write vague statements without clear scope
+>
+> - Create overly broad exceptions that defeat the purpose of quality checks
+> - Duplicate what’s already handled by toggling checks on/off
+> - Write vague statements without clear scope
 
 ### Code Context vs Custom Code Rules
 
@@ -94,16 +89,16 @@ Here some small guidelines to understand when to use which functionality
 
 #### Use Code Context when:
 
-* You have **acceptable exceptions** to best practices in certain areas
-* You need to **adjust existing rules** for specific situations
-* You want to **provide explanations** for architectural decisions
+- You have **acceptable exceptions** to best practices in certain areas
+- You need to **adjust existing rules** for specific situations
+- You want to **provide explanations** for architectural decisions
 
 #### Use Custom Code Rules when:
 
-* You need to **enforce new standards** not covered by default checks
-* You want to **detect specific patterns** unique to your codebase
-* You need **hard enforcement** with consistent detection
-* You want to **block PRs** for specific violations
+- You need to **enforce new standards** not covered by default checks
+- You want to **detect specific patterns** unique to your codebase
+- You need **hard enforcement** with consistent detection
+- You want to **block PRs** for specific violations
 
 ## Use feedback to generate Code Context
 

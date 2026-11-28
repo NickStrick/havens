@@ -2,7 +2,7 @@
 title: "AGI Readiness"
 source: https://help.aikido.dev/ai-and-dev-tools/agi-readiness
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # AGI Readiness
@@ -11,24 +11,22 @@ The AI era ships more code. It pulls in more dependencies. It expands the surfac
 
 AGI Readiness helps you stay ahead of that curve. Automatically fix vulnerabilities before they accumulate. Audit your code and APIs with AI-powered security testing. Review pull requests with Deep Review so complex issues don't land in main.
 
-<figure><img src="https://help.aikido.dev/_assets/f88f8c3c8e6e/image-403.png" alt=""><figcaption></figcaption></figure>
-
 ### What AGI Readiness includes
 
 #### Set up automated PR creation
 
 Use AutoFix to create reviewable pull requests automatically. That keeps remediation moving without adding manual busywork.
 
-Start with [Automatic Creation of Pull Requests](https://help.aikido.dev/autofix-and-remediation/automation-and-merging/automatic-creation-of-pull-requests).
+Start with [Automatic Creation of Pull Requests](https://help.aikido.dev/autofix-and-remediation/automation-and-merging/automatic-creation-of-pull-requests.md).
 
 #### Run AI-powered code and API audits
 
-Use AI Code Analysis for pentest-grade reasoning on source code. Use Pentest to validate exploitability against live apps and APIs.
+Use AI Scans for pentest-grade reasoning on source code. Use Pentest to validate exploitability against live apps and APIs.
 
-Start with [AI Code Analysis](https://help.aikido.dev/ai-code-analysis/ai-code-analysis) and [Pentest Overview](https://help.aikido.dev/pentests/aikido-pentest).
+Start with [AI Scans](https://help.aikido.dev/ai-scans/ai-code-analysis.md) and [Pentest Overview](https://help.aikido.dev/pentests/aikido-pentest.md).
 
 #### Activate Deep Review on pull requests
 
 Use Deep Review to review each pull request with context beyond the diff. It covers both security and quality, and posts feedback on the PR.
 
-Start with [How Deep Review Works](https://help.aikido.dev/deep-review/how-deep-review-works) and [Configure Deep Review](https://help.aikido.dev/deep-review/configure-deep-review).
+Start with [How Deep Review Works](https://help.aikido.dev/deep-review/how-deep-review-works.md) and [Configure Deep Review](https://help.aikido.dev/deep-review/configure-deep-review.md).

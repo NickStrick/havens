@@ -1,11 +1,11 @@
 ---
-title: "Ignoring secrets via code comments"
+title: "Ignoring Secrets via Code Comments"
 source: https://help.aikido.dev/code-scanning/scanning-practices/ignoring-secrets-via-code-comments
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
-# Ignoring secrets via code comments
+# Ignoring Secrets via Code Comments
 
 While you can use the Aikido UI to snooze or ignore secrets, you may also mark secrets as safe via code comments.
 

@@ -2,14 +2,14 @@
 title: "Why is a Package Not Blocked-"
 source: https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/why-is-a-package-not-blocked
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Why is a Package Not Blocked?
 
 If a package installed despite your block rules, one of the following is usually the cause.
 
-Not sure if Device Protection is active on the device? [Test it first.](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/how-to-test-device-protection)
+Not sure if Device Protection is active on the device? [Test it first.](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/how-to-test-device-protection.md)
 
 ### The package was already cached
 
@@ -19,11 +19,11 @@ This applies to packages cached before Device Protection was deployed, and packa
 
 **Fix:** clear the package manager cache, or force a fresh download.
 
-| Ecosystem | Cache location    | Force fresh install                    |
-| --------- | ----------------- | -------------------------------------- |
-| pip       | `~/.cache/pip`    | `pip install <package> --no-cache-dir` |
-| npm       | `~/.npm/_cacache` | `npm cache clean --force`              |
-| yarn      | `~/.cache/yarn`   | `yarn cache clean`                     |
+| Ecosystem | Cache location | Force fresh install |
+| --- | --- | --- |
+| pip | `~/.cache/pip` | `pip install <package> --no-cache-dir` |
+| npm | `~/.npm/_cacache` | `npm cache clean --force` |
+| yarn | `~/.cache/yarn` | `yarn cache clean` |
 
 We recommend clearing caches on every device after rolling out Device Protection.
 
@@ -33,19 +33,19 @@ Editors in the VS Code family keep a local copy of extensions you downloaded ear
 
 To confirm that blocking works, force a fresh download: open the extension page, click the gear icon, and choose **Download VSIX**. That always fetches from the marketplace, so a blocked extension fails there.
 
-<figure><img src="https://help.aikido.dev/_assets/4b0291924072/vscode-download-vsix.png" alt="The VS Code extension page with the gear menu open on Download VSIX"><figcaption></figcaption></figure>
+![The VS Code extension page with the gear menu open on Download VSIX](https://help.aikido.dev/_assets/140784d4037d/vscode-download-vsix.png)
 
 ### The ecosystem is not supported
 
 Device Protection only intercepts supported package ecosystems. Installs from other sources pass through unchanged.
 
-[Check the supported ecosystems list to confirm.](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/supported-ecosystems)
+[Check the supported ecosystems list to confirm.](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/supported-ecosystems.md)
 
 ### The agent is not running
 
 If the agent is stopped or has not synced recently, it cannot enforce policy.
 
-[Check the agent status on the device, and confirm the last heartbeat in the Aikido dashboard.](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/end-user-experience)
+[Check the agent status on the device, and confirm the last heartbeat in the Aikido dashboard.](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/end-user-experience.md)
 
 ### The policy has not synced yet
 
@@ -53,8 +53,8 @@ New rules and exceptions reach the device on the next sync, which runs every 10 
 
 ### The install ran inside a container
 
-Enable **Protect Containers** to protect Docker. Containers with the opt-out label are skipped. See [Device Protection in Docker Containers](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/device-protection-in-docker-containers).
+Enable **Protect Containers** to protect Docker. Containers with the opt-out label are skipped. See [Device Protection in Docker Containers](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/device-protection-in-docker-containers.md).
 
 ### Still stuck?
 
-Contact support and include your [Device Protection Information for Support](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/endpoint-information-for-support).
+Contact support and include your [Device Protection Information for Support](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/endpoint-information-for-support.md).

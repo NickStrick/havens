@@ -2,19 +2,19 @@
 title: "Lockfile-only updates"
 source: https://help.aikido.dev/autofix-and-remediation/faq/lockfile-only-updates
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Lockfile-only updates
 
 AutoFix makes the smallest changes required to update dependencies. This means we perform lockfile-only updates whenever applicable for the following package managers:
 
-* NPM
-* Yarn
-* PNPM
-* Bun
-* Poetry
-* UV
+- NPM
+- Yarn
+- PNPM
+- Bun
+- Poetry
+- UV
 
 **The example below uses NPM, but the same logic applies for the other package mangers mentioned above.**
 
@@ -22,6 +22,7 @@ Updates to `package.json` are required in most scenarios, however for transitive
 
 For example, you project includes axios 1.15.0:
 
+**package.json**
 ```json
 {
 	"dependencies": {
@@ -32,6 +33,7 @@ For example, you project includes axios 1.15.0:
 
 Axios itself depends on `follow-redirects` :
 
+**package.json (axios)**
 ```json
 {
     "dependencies": {

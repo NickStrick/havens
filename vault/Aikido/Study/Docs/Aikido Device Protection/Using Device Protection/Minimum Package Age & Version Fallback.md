@@ -2,15 +2,14 @@
 title: "Minimum Package Age & Version Fallback"
 source: https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/minimum-package-age-fallback
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Minimum Package Age & Version Fallback
 
-> [!danger]
-> Malware is **always** blocked, no matter its age or which version was requested. The behavior below only applies to packages that are not identified as malware.
+> **Danger:** Malware is **always** blocked, no matter its age or which version was requested. The behavior below only applies to packages that are not identified as malware.
 
-The [Minimum Package Age](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/configuring-installation-policies#minimum-package-age) policy sets how long a version must have existed before it can be installed. For example, with a minimum age of 24 hours, any version published less than 24 hours ago is considered **too new**.
+The [Minimum Package Age](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/configuring-installation-policies.md#minimum-package-age) policy sets how long a version must have existed before it can be installed. For example, with a minimum age of 24 hours, any version published less than 24 hours ago is considered **too new**.
 
 What happens when a version is too new depends on how the install was requested: for a **specific version** or for the **latest** version.
 
@@ -18,15 +17,15 @@ What happens when a version is too new depends on how the install was requested:
 
 When an install pins an exact version, Aikido can only accept or reject that exact version. There is nothing to fall back to.
 
-* **Version meets the minimum age** → the install is **allowed**.
-* **Version is too new** → the install is **blocked**, and an event is shown so you can see what was held back.
+- **Version meets the minimum age** → the install is **allowed**.
+- **Version is too new** → the install is **blocked**, and an event is shown so you can see what was held back.
 
 ## Latest version requested
 
 When an install asks for the latest version, Aikido has room to fall back. Instead of blocking outright, it returns the newest version that still meets the minimum age.
 
-* **Latest version meets the minimum age** → the latest version is returned.
-* **Latest version is too new** → Aikido falls back to the newest version that meets the minimum age, and that version is returned instead.
+- **Latest version meets the minimum age** → the latest version is returned.
+- **Latest version is too new** → Aikido falls back to the newest version that meets the minimum age, and that version is returned instead.
 
 This keeps installs working while still holding back versions that are too new to have been vetted by the community.
 
@@ -68,5 +67,4 @@ flowchart TD
     class MB,BLK block;
 ```
 
-> [!info]
-> Need a specific new version that the minimum age policy is holding back? Add an exception and set its age limit to **Allow all versions (no age limit)**. See [Configuring Installation Policies](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/configuring-installation-policies#exceptions).
+> **Note:** Need a specific new version that the minimum age policy is holding back? Add an exception and set its age limit to **Allow all versions (no age limit)**. See [Configuring Installation Policies](https://help.aikido.dev/aikido-device-protection/using-aikido-endpoint/configuring-installation-policies.md#exceptions).

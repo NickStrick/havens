@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { DISTRICTS } from "@/lib/districts";
+import { CREW } from "@/lib/districts";
 import { useForge, type ForgeEvent } from "@/lib/forge";
 import { group, type Item, type Run } from "@/lib/feed";
 import type { Pick } from "./Ellora";
@@ -13,7 +13,7 @@ type Show = "all" | "running" | "done" | "failed" | "held";
 const SHOWS: [Show, string][] = [["all", "All"], ["running", "Running"], ["done", "Done"], ["failed", "Failed"], ["held", "Held"]];
 const PAGE = 40;
 
-const first = (k: string) => DISTRICTS[k]?.name.split(" ")[0] ?? k;
+const first = (k: string) => CREW[k]?.name.split(" ")[0] ?? k;
 const clock = (ts: number) => new Date(ts * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 const money = (c: number | null) => (c != null ? `$${c.toFixed(c < 0.1 ? 3 : 2)}` : null);
 function span(s: number) {
@@ -34,7 +34,7 @@ const keep = (it: Item, who: string | null, show: Show) => {
   const agent = it.kind === "run" ? it.run.agent : it.e.agent;
   if (who && agent !== who) return false;
   if (show === "all") return true;
-  if (show === "held") return it.kind === "event";
+  if (show === "held") return it.kind === "event" && it.e.type === "held";
   return it.kind === "run" && (it.run.outcome === show || (show === "failed" && it.run.outcome === "other"));
 };
 
@@ -61,7 +61,7 @@ export function Feed({ onSelect }: { onSelect: (p: Pick) => void }) {
       <div className="space-y-2">
         <div className="flex flex-wrap gap-1" role="group" aria-label="Filter by bender">
           <Chip on={who === null} onClick={() => { setWho(null); setLimit(PAGE); }}>Everyone</Chip>
-          {Object.entries(DISTRICTS).map(([k, d]) => (
+          {Object.entries(CREW).map(([k, d]) => (
             <Chip key={k} on={who === k} onClick={() => { setWho(who === k ? null : k); setLimit(PAGE); }}>
               <span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: d.color }} aria-hidden />{first(k)}
             </Chip>
@@ -86,7 +86,7 @@ export function Feed({ onSelect }: { onSelect: (p: Pick) => void }) {
               {header && <h4 className="mb-1.5 mt-3 text-[11px] font-semibold uppercase tracking-wider text-[#a9a28e] first:mt-0">{header}</h4>}
               {it.kind === "run"
                 ? <RunCard run={it.run} open={openRuns.has(it.run.id)} onToggle={() => toggle(it.run.id)} onSelect={onSelect} />
-                : <HeldRow e={it.e} onSelect={onSelect} />}
+                : <LooseRow e={it.e} onSelect={onSelect} />}
             </li>
           );
         })}
@@ -110,7 +110,7 @@ const OUTCOME = {
 };
 
 function RunCard({ run, open, onToggle, onSelect }: { run: Run; open: boolean; onToggle: () => void; onSelect: (p: Pick) => void }) {
-  const o = OUTCOME[run.outcome], d = DISTRICTS[run.agent];
+  const o = OUTCOME[run.outcome], d = CREW[run.agent];
   const tools = run.steps.filter((s) => s.type === "tool").length;
   return (
     <div className={`rounded-md border text-xs ${run.outcome === "failed" ? "border-[#d03b3b]/40" : "border-white/10"} bg-white/[0.02]`}>
@@ -155,15 +155,16 @@ function Step({ ts, label, text, dim }: { ts: number; label: string; text: strin
   );
 }
 
-function HeldRow({ e, onSelect }: { e: ForgeEvent; onSelect: (p: Pick) => void }) {
+function LooseRow({ e, onSelect }: { e: ForgeEvent; onSelect: (p: Pick) => void }) {
+  const held = e.type === "held";
   return (
-    <div className="grid grid-cols-[auto_1fr_auto] items-start gap-2 rounded-md border border-[#eda100]/30 bg-[#eda100]/5 p-2 text-xs">
-      <span className="mt-0.5 font-bold text-[#eda100]" aria-label="Held">‖</span>
+    <div className={`grid grid-cols-[auto_1fr_auto] items-start gap-2 rounded-md border p-2 text-xs ${held ? "border-[#eda100]/30 bg-[#eda100]/5" : "border-white/10 bg-white/[0.02]"}`}>
+      <span className={`mt-0.5 font-bold ${held ? "text-[#eda100]" : "text-[#cfc8b2]"}`} aria-label={held ? "Held" : "Chat"}>{held ? "‖" : "💬"}</span>
       <span className="min-w-0">
         <button onClick={() => onSelect({ key: e.agent, kind: "bender" })} className="font-semibold hover:underline"
-          style={{ color: DISTRICTS[e.agent]?.color }}>{first(e.agent)}</button>{" "}
-        <span className="text-[#f3ead2]">held</span>
-        <span className="block wrap-break-word text-[#cfc8b2]">{e.detail}</span>
+          style={{ color: CREW[e.agent]?.color }}>{first(e.agent)}</button>{" "}
+        <span className="text-[#f3ead2]">{held ? "held" : "chat"}</span>
+        <span className="block wrap-break-word text-[#cfc8b2]">{e.detail}{e.cost != null ? ` · $${e.cost.toFixed(3)}` : ""}</span>
       </span>
       <span className="text-[#8f8977] tabular-nums">{clock(e.ts).slice(0, 5)}</span>
     </div>

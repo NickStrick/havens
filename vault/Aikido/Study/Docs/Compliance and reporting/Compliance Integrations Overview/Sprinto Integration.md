@@ -2,25 +2,30 @@
 title: "Sprinto Integration"
 source: https://help.aikido.dev/compliance-and-reporting/iso-27001-and-soc-2-compliance-overview/sprinto-compliance-integration
 section: Compliance and reporting
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Sprinto Integration
 
 The Sprinto integration automatically pushes vulnerabilities to Sprinto for SOC2 and ISO27001:2022.
 
-> [!info]
-> Aikido syncs repositories and vulnerabilities to Sprinto every 24 hours.
+> **Note:** Aikido syncs repositories and vulnerabilities to Sprinto every 24 hours.
 
-### Set up the Sprinto integration <a href="#set-up-the-sprinto-integration" id="set-up-the-sprinto-integration"></a>
+### Set up the Sprinto integration
+
+#### Step 1
 
 **Add the integration**
 
-To activate the Sprinto integration, in Aikido: Go to [Settings > Integrations > Sprinto](https://app.aikido.dev/settings/integrations/compliance/sprinto) and click 'Add Sprinto integration'.
+To activate the Sprinto integration, in Aikido: Go to [Settings > Integrations > Sprinto](https://app.aikido.dev/settings/integrations/compliance/sprinto?regionRedirect=1) and click 'Add Sprinto integration'.
+
+#### Step 2
 
 **Create an API key**
 
 You'll need to create a Sprinto API Key. You can generate such key in Sprinto via [Settings > Developer API > Generate API Key](https://app.sprinto.com/app/admin/developerApi)
+
+#### Step 3
 
 **Save the API key**
 
@@ -28,10 +33,12 @@ Next, copy your generated API Key.
 
 Back in Aikido, paste the API Key, select your region and click 'Save'.
 
-![Paste your Sprinto API key in Aikido, select the region, and save the integration.](https://help.aikido.dev/_assets/588285352a32/image-146.png)
+![Paste your Sprinto API key in Aikido, select the region, and save the integration.](https://help.aikido.dev/_assets/bf9cdcb15c5f/image-146.png)
+
+#### Step 4
 
 **Done**
 
 Aikido will now sync repositories and vulnerabilities to Sprinto every 24 hours.
 
-![Sprinto integration connected and ready to sync vulnerability data from Aikido.](https://help.aikido.dev/_assets/aeccd8dae1a7/image-1-4.png)
+![Sprinto integration connected and ready to sync vulnerability data from Aikido.](https://help.aikido.dev/_assets/6af8d308646c/image-1-4.png)

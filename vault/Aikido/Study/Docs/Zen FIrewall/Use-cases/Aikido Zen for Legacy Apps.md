@@ -2,7 +2,7 @@
 title: "Aikido Zen for Legacy Apps"
 source: https://help.aikido.dev/zen-firewall/use-cases/aikido-zen-for-legacy-apps
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Aikido Zen for Legacy Apps

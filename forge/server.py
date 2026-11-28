@@ -8,9 +8,10 @@ from datetime import datetime, date, timedelta
 from pathlib import Path
 import yaml
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
-import run_queue, settings
+import chat, inbox, run_queue, settings
 from benders import BENDERS, VAULT
 
 # ---------- events: SQLite log + WebSocket fan-out ----------
@@ -281,6 +282,65 @@ def monthly_themes(profile):
         profile)
 
 
+def help_desk(profile):
+    """Sahrin has no clock: the queue runner queues her when a task fails (run_queue.queue_help)."""
+    return False
+
+
+def chat_desk(profile):
+    """No clock: POST /chat answers Nick live."""
+    return False
+
+
+def relay_desk(profile):
+    """Also no clock: POST /relay queues Sahrin with Nick's message."""
+    return False
+
+
+def digest_facts(hours=24, now=None):
+    """Everything Sahrin needs for the daily summary, counted by code."""
+    now = now or time.time()
+    since = now - hours * 3600
+    team = {k: {"name": b["name"], "role": b["role"], "done": [], "failed": [], "held": [],
+                "cost_usd": 0.0, "files_written": []} for k, b in BENDERS.items()}
+    for agent, typ, detail, cost in db.execute(
+            "select agent, type, detail, cost from events where ts >= ? and ts <= ? "
+            "and type in ('done', 'failed', 'held') order by ts", (since, now)):
+        if agent in team:
+            team[agent][typ].append(detail)
+            team[agent]["cost_usd"] += cost or 0
+    for k, b in BENDERS.items():
+        files = []
+        for w in b["writes"]:
+            root = VAULT / w
+            if root.exists() and w != "Agents/Queue":
+                files += [p.relative_to(VAULT).as_posix() for p in root.rglob("*.md") if since <= p.stat().st_mtime <= now]
+        team[k]["files_written"] = sorted(files)[:20]
+        team[k]["cost_usd"] = round(team[k]["cost_usd"], 4)
+    unanswered = [i["id"] for i in inbox.items(now) if not i["done"] and (i["needs_nick"] or i["has_form"])]
+    upcoming = []
+    if sched:
+        for jb in sched.get_jobs():
+            if jb.next_run_time and jb.next_run_time.timestamp() - now < 86400:
+                upcoming.append({"job": JOB_BY_NAME[jb.id]["label"], "agent": JOB_BY_NAME[jb.id]["agent"],
+                                 "at": f"{jb.next_run_time:%a %H:%M}"})
+    s = settings.load()
+    return {"window_hours": hours, "team": team, "waiting_on_nick": unanswered[:20], "next_24h": upcoming,
+            "month_spend_usd": month_spend(), "monthly_cap_usd": s["monthly_cap_usd"]}
+
+
+def daily_digest(profile):
+    facts = digest_facts()
+    active = any(t["done"] or t["failed"] or t["files_written"] for t in facts["team"].values())
+    if not active and not facts["waiting_on_nick"]:
+        return False  # a quiet day: no run, no cost
+    return queue_task("aide", "digest",
+        "Daily digest. The facts below are computed by code: use as given, never recount.\n"
+        f"```json\n{json.dumps(facts, indent=2)}\n```\n"
+        f"Check the files each bender wrote, then write Agents/Digest/{today()}.md, following your role.",
+        profile)
+
+
 S, H = settings.SONNET, settings.HAIKU
 
 
@@ -322,8 +382,32 @@ JOBS = [
     dict(fn=inbox_triage, agent="runner", label="Inbox triage", priority=3,
          when="Hourly 8-20, only if new notes", cron=dict(hour="8-20", minute=5),
          runs=20, normal=P(H, "low", 0.05, 0.01), saver=P(H, "low", 0.05, 0.01)),
+    dict(fn=help_desk, agent="aide", label="Help desk", priority=1,
+         when="When a task fails (one retry max)", cron=None,
+         runs=4, normal=P(S, "low", 0.15, 0.05), saver=P(H, "low", 0.06, 0.02)),
+    dict(fn=daily_digest, agent="aide", label="Daily digest", priority=1,
+         when="Daily 18:30 (skipped on quiet days)", cron=dict(hour=18, minute=30),
+         runs=30, normal=P(S, "low", 0.25, 0.06), saver=P(H, "low", 0.08, 0.02)),
+    dict(fn=chat_desk, agent="aide", label="Chat with Sahrin", priority=2,
+         when="When you message her (per reply)", cron=None,
+         runs=60, normal=P(S, "low", 0.10, 0.02), saver=P(H, "low", 0.04, 0.006)),
+    dict(fn=relay_desk, agent="aide", label="Relay to the team", priority=1,
+         when="When you message Sahrin", cron=None,
+         runs=8, normal=P(H, "low", 0.06, 0.01), saver=P(H, "low", 0.06, 0.01)),
 ]
 JOB_BY_NAME = {j["fn"].__name__: j for j in JOBS}
+
+
+def help_profile():
+    """Profile for Sahrin's next help run, or None when the help desk is switched off or capped."""
+    s = settings.load()
+    if not s["jobs"].get("help_desk", True) or month_spend() >= s["monthly_cap_usd"]:
+        return None
+    j = JOB_BY_NAME["help_desk"]
+    return {k: v for k, v in (j["saver"] if saver_active(s) else j["normal"]).items() if k != "est"}
+
+
+run_queue.help_profile = help_profile
 DOW = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
 
@@ -367,7 +451,7 @@ async def lifespan(app):
     run_queue.reset_stuck()
     sched = AsyncIOScheduler()
     for name, j in JOB_BY_NAME.items():
-        if j["agent"] in BENDERS:
+        if j["agent"] in BENDERS and j["cron"]:
             sched.add_job(fire, "cron", args=[name], id=name, misfire_grace_time=3600, **j["cron"])
     sched.start()
     for jb in sched.get_jobs():
@@ -507,6 +591,114 @@ async def trigger_job(name: str):
     if JOB_BY_NAME[name]["agent"] not in BENDERS:
         return {"ok": False, "reason": "bender not recruited"}
     return await fire(name, manual=True)
+
+
+# ---------- Sahrin: relay Nick's changes to the team ----------
+
+def job_profile(name):
+    """The job's normal or saver profile, or None when it is switched off."""
+    s = settings.load()
+    if not s["jobs"].get(name, True):
+        return None
+    j = JOB_BY_NAME[name]
+    return {k: v for k, v in (j["saver"] if saver_active(s) else j["normal"]).items() if k != "est"}
+
+
+@app.post("/relay")
+async def relay(body: dict):
+    """Nick tells Sahrin something; she updates the team's standing notes and replies."""
+    msg = str(body.get("message", "")).strip()
+    if not msg:
+        return {"ok": False, "reason": "The message is empty."}
+    if len(msg) > 2000:
+        return {"ok": False, "reason": "Keep it under 2,000 characters."}
+    if "aide" not in BENDERS:
+        return {"ok": False, "reason": "Sahrin isn't recruited."}
+    profile = job_profile("relay_desk")
+    if not profile:
+        return {"ok": False, "reason": "Relay is switched off on the dashboard."}
+    if (held := gate()):
+        return {"ok": False, "reason": held}
+    stamp = datetime.now().strftime("%H%M%S")
+    team = {k: {"name": b["name"], "role": b["role"], "territory": b["writes"]}
+            for k, b in BENDERS.items() if k != "aide"}
+    notes = sorted(p.name for p in run_queue.NOTES.glob("*.md")) if run_queue.NOTES.exists() else []
+    queued = queue_task("aide", f"relay-{stamp}",
+        "Nick sent a message for the team. Relay it, following your role.\n\n"
+        f"<message>\n{msg}\n</message>\n\n"
+        f"The team (code-made, use as given):\n```json\n{json.dumps(team, indent=2)}\n```\n"
+        f"Standing notes files that exist now in Agents/Notes/: {', '.join(notes) or 'none'}\n\n"
+        f"Write your reply to Agents/Relay/{today()}-{stamp}.md.", profile)
+    if queued:
+        asyncio.create_task(drain())
+    return {"ok": bool(queued), "task": f"{today()}-relay-{stamp}"}
+
+
+# ---------- chat with Sahrin (read-only; streams newline-delimited JSON) ----------
+
+chat_lock = asyncio.Lock()
+
+
+@app.post("/chat")
+async def chat_reply(body: dict):
+    messages = [m for m in (body.get("messages") or []) if isinstance(m, dict)]
+    problem = (
+        "Send a message first." if not messages or messages[-1].get("role") != "user"
+        else "Sahrin isn't recruited." if "aide" not in BENDERS
+        else gate()
+    )
+    profile = None if problem else job_profile("chat_desk")
+    if not problem and not profile:
+        problem = "Chat is switched off on the dashboard."
+    if not problem and chat_lock.locked():
+        problem = "Sahrin is still answering your last message."
+
+    line = lambda ev: json.dumps(ev) + "\n"
+
+    async def stream():
+        if problem:
+            yield line({"t": "error", "v": problem})
+            return
+        async with chat_lock:
+            cost = None
+            try:
+                facts = await asyncio.to_thread(digest_facts)
+                async for ev in chat.reply(messages, facts, profile):
+                    if ev["t"] == "done":
+                        cost = ev.get("cost")
+                    yield line(ev)
+            except Exception as e:
+                yield line({"t": "error", "v": f"The forge hit an error: {e}"})
+            # the event log is the budget's source of truth; the text itself is never stored
+            await emit("aide", "chat", "answered Nick in chat", cost)
+
+    return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+
+# ---------- inbox: lessons, quizzes, digests and notes, at Nick's pace ----------
+
+@app.get("/inbox")
+def get_inbox():
+    items = inbox.items()
+    return {"items": items, "unread": sum(1 for i in items if not i["seen"] and not i["done"])}
+
+
+@app.get("/inbox/item")
+def get_inbox_item(id: str):
+    item = inbox.read(id)
+    return item or {"error": "not found"}
+
+
+@app.post("/inbox/mark")
+def mark_inbox(body: dict):
+    flags = {k: bool(body[k]) for k in ("seen", "done") if k in body}
+    return {"ok": inbox.mark(str(body.get("id", "")), **flags)}
+
+
+@app.post("/inbox/submit")
+def submit_inbox(body: dict):
+    result = inbox.submit(str(body.get("id", "")), body.get("answers") or {})
+    return {"ok": result is not None, "result": result}
 
 
 @app.websocket("/ws")

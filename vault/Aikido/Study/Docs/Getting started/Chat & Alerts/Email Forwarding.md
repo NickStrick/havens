@@ -2,7 +2,7 @@
 title: "Email Forwarding"
 source: https://help.aikido.dev/getting-started/chat-and-alerts/email-forwarding
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Email Forwarding
@@ -13,9 +13,13 @@ Use it for shared inboxes like `security@company.com`, forward to robot emails, 
 
 #### Set up Email Forwarding
 
+##### Step 1
+
 **Open the integration**
 
 Go to **Settings** → **Integrations** → Email Forwarding
+
+##### Step 2
 
 **Configure forwarding**
 
@@ -25,16 +29,18 @@ Choose a minimum severity (`Critical, High, etc` )
 
 The address will receive alerts for that severity and anything higher.
 
+##### Step 3
+
 **Save additional addresses if needed**
 
 Repeat the same setup for every inbox that should receive alerts.
 
 Each forwarding address can have its own minimum severity.
 
+##### Step 4
+
 **Send a test email**
 
 Click **Send Test Email** to confirm the integration works.
 
 Use this after setup to verify delivery to the target inbox.
-
-<figure><img src="https://help.aikido.dev/_assets/1de018d78598/image-257.png" alt=""><figcaption></figcaption></figure>

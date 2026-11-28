@@ -2,24 +2,24 @@
 title: "Azure DevOps Server Setup for Local Image Scanning"
 source: https://help.aikido.dev/container-image-scanning/local-image-scanning/azure-devops-server-setup-for-local-image-scanning
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Azure DevOps Server Setup for Local Image Scanning
 
 The Aikido Security Local Scanner is a tool that enables you to perform Aikido Security scans within your environment, ensuring your data never leaves your premises. The scans take place locally, and the results are then uploaded to the Aikido Security platform. This setup allows you to scan any images locally on your own machine or in your CI/CD pipeline before they get sent to the registry.
 
-## How to set up Local Scanning for images <a href="#how-to-set-up-local-scanning-for-images" id="how-to-set-up-local-scanning-for-images"></a>
+## How to set up Local Scanning for images
 
-### 1. Get your authentication token <a href="#id-1-get-your-authentication-token" id="id-1-get-your-authentication-token"></a>
+### 1. Get your authentication token
 
-1. Go to the [Local Scanner Image setup page](https://app.aikido.dev/settings/container-image-registry/add/localscan)
+1. Go to the [Local Scanner Image setup page](https://app.aikido.dev/settings/container-image-registry/add/localscan?regionRedirect=1)
 2. Generate an authentication token and copy. Note that you will only be able to view this token once.
 3. You'll need this token in the Pipeline setup.
 
-### 2. Running the Local Scanner <a href="#id-2-running-the-local-scanner" id="id-2-running-the-local-scanner"></a>
+### 2. Running the Local Scanner
 
-Navigate to Pipelines in the left hand navigation, click _Pipelines_ and select _New Pipeline_ or _Create Pipeline_. In the Configure step, select _Starter Pipeline_.
+Navigate to Pipelines in the left hand navigation, click *Pipelines* and select *New Pipeline* or *Create Pipeline*. In the Configure step, select *Starter Pipeline*.
 
 ```yaml
 trigger:
@@ -78,9 +78,8 @@ stages:
         displayName: 'Scan Docker image with Aikido'
 ```
 
-\
-Now it is time to add the api key as a secret variable. Click variables in the right hand corner and add a new variable. Fill in AIKIDO\_API\_KEY as the name. Check the _Keep this value secret_ checkbox. Now save and run your pipeline.
+Now it is time to add the api key as a secret variable. Click variables in the right hand corner and add a new variable. Fill in AIKIDO_API_KEY as the name. Check the *Keep this value secret* checkbox. Now save and run your pipeline.
 
-### 3. Check your scanning results <a href="#id-3-check-your-scanning-results" id="id-3-check-your-scanning-results"></a>
+### 3. Check your scanning results
 
 After your first scan is done, you can go to the Aikido Feed to check out your results. An image with the name you specified will have been created in the Aikido UI, containing all results from the scanning.

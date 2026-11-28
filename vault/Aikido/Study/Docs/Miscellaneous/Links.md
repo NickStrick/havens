@@ -6,3 +6,4 @@ https://help.aikido.dev/miscellaneous-info/using-azure-devops-projects-as-worksp
 https://help.aikido.dev/miscellaneous-info/aikido-broker-for-internal-applications
 https://help.aikido.dev/miscellaneous-info/domain-verification
 https://help.aikido.dev/miscellaneous-info/ip-allowlisting-for-your-git-provider
+https://help.aikido.dev/miscellaneous-info/contact-support

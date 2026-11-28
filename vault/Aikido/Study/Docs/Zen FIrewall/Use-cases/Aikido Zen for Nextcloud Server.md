@@ -2,7 +2,7 @@
 title: "Aikido Zen for Nextcloud Server"
 source: https://help.aikido.dev/zen-firewall/use-cases/aikido-zen-for-nextcloud-server
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Aikido Zen for Nextcloud Server
@@ -19,9 +19,9 @@ Aikido Zen is an in app firewall. It embeds into your runtime and instruments ke
 
 For a Nextcloud admin this matters because:
 
-* Nextcloud relies on a database (MySQL or PostgreSQL) and file system access to manage permissions, shares and comments.
-* A single injection or path traversal bug in custom plugins, third party apps or surrounding services can expose a lot of data at once.
-* Nextcloud is often internet facing, which makes it a frequent target for bots and known threat actors.
+- Nextcloud relies on a database (MySQL or PostgreSQL) and file system access to manage permissions, shares and comments.
+- A single injection or path traversal bug in custom plugins, third party apps or surrounding services can expose a lot of data at once.
+- Nextcloud is often internet facing, which makes it a frequent target for bots and known threat actors.
 
 Zen adds an extra safety net on the server where Nextcloud runs, without changing how users access the platform.
 

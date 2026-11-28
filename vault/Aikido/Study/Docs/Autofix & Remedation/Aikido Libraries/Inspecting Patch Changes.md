@@ -2,7 +2,7 @@
 title: "Inspecting Patch Changes"
 source: https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview/inspecting-patch-changes
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Inspecting Patch Changes

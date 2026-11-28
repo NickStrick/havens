@@ -2,7 +2,7 @@
 title: "Aikido Zen for Chatwoot Self-Hosted"
 source: https://help.aikido.dev/zen-firewall/use-cases/aikido-zen-for-chatwoot-self-hosted
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Aikido Zen for Chatwoot Self-Hosted
@@ -19,9 +19,9 @@ Aikido Zen is an in app firewall. It embeds into your runtime and instruments ke
 
 For a Chatwoot admin this matters because:
 
-* Chatwoot relies on a database (PostgreSQL) and file/object storage for inbox settings, conversations, contacts, and attachments.
-* A single injection or path traversal bug in custom code, integrations, or surrounding services can expose a lot of data at once.
-* Chatwoot is often internet facing, which makes it a frequent target for bots and known threat actors.
+- Chatwoot relies on a database (PostgreSQL) and file/object storage for inbox settings, conversations, contacts, and attachments.
+- A single injection or path traversal bug in custom code, integrations, or surrounding services can expose a lot of data at once.
+- Chatwoot is often internet facing, which makes it a frequent target for bots and known threat actors.
 
 Zen adds an extra safety net on the server where Chatwoot runs, without changing how users access the platform.
 

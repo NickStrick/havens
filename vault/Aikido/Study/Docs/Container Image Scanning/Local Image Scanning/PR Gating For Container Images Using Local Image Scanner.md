@@ -2,7 +2,7 @@
 title: "PR Gating For Container Images Using Local Image Scanner"
 source: https://help.aikido.dev/container-image-scanning/local-image-scanning/pr-gating-for-container-images-using-local-image-scanner
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # PR Gating For Container Images Using Local Image Scanner
@@ -13,8 +13,7 @@ PR gating ensures that new code meets your security standards before it is merge
 
 This prevents new vulnerabilities from being introduced while allowing existing findings to be addressed separately.
 
-> [!info]
-> We also support [release gating](https://help.aikido.dev/container-image-scanning/local-image-scanning/release-gating-for-container-images-using-local-image-scanner) for teams that want to enforce checks at release time.
+> **Note:** We also support [release gating](https://help.aikido.dev/container-image-scanning/local-image-scanning/release-gating-for-container-images-using-local-image-scanner.md) for teams that want to enforce checks at release time.
 
 To enable PR gating, add the `--fail-on <severity>` option to select your preferred severity level. Then, add the `--gating-mode pr` option to signify that you wish to perform PR gating. You must also specify the base (`--base-commit-id <commit-id>`) and head commit (`--head-commit-id <commit-id>`). If there a scan was previously performed on the base commit id, the scan results will be compared to those. If not, the results will be compared to the most recent scan on your image.
 
@@ -24,11 +23,11 @@ Example PR gating command:
 ./aikido-local-scanner image-scan your-image-name --apikey AIK_CI_xxx --fail-on critical --gating-mode pr --base-commit-id abc123 --head-commit-id def456 
 ```
 
-### Examples <a href="#examples" id="examples"></a>
+### Examples
 
-#### GitHub <a href="#github" id="github"></a>
+#### GitHub
 
-For general information about setting up the Local Scanner in a GitHub environment, check out [this article](https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning).&#x20;
+For general information about setting up the Local Scanner in a GitHub environment, check out [this article](https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning.md).
 
 Example `.github/workflows/aikido-scan.yml` for PR gating:
 
@@ -66,9 +65,9 @@ jobs:
             --head-commit-id ${{ github.event.pull_request.head.sha }} 
 ```
 
-#### Azure DevOps Server <a href="#azure-devops-server" id="azure-devops-server"></a>
+#### Azure DevOps Server
 
-For general information about setting up the Local Scanner in an Azure DevOps environment, check out [this article](https://help.aikido.dev/container-image-scanning/local-image-scanning/azure-devops-server-setup-for-local-image-scanning).
+For general information about setting up the Local Scanner in an Azure DevOps environment, check out [this article](https://help.aikido.dev/container-image-scanning/local-image-scanning/azure-devops-server-setup-for-local-image-scanning.md).
 
 Example for PR gating:
 
@@ -103,4 +102,4 @@ Make sure to add this pipeline as a Build Validation to your main branch:
 3. Add Build Validation
 4. Choose this pipeline
 5. Set:
-   * Trigger: Automatic
+   - Trigger: Automatic

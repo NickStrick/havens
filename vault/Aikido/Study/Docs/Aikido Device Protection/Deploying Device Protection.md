@@ -2,7 +2,7 @@
 title: "Deploying Device Protection"
 source: https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Deploying Device Protection
@@ -11,16 +11,16 @@ Deploy Aikido Device Protection across your organization using MDM or a manual i
 
 If you manage different teams, device types, or security requirements, you can create multiple groups. Groups let you apply different configurations, define exceptions, and roll out changes in stages before deploying them more broadly.
 
-[user-groups-for-aikido-endpoint.md](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/user-groups-for-aikido-endpoint)
+- [User Groups for Device Protection](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/user-groups-for-aikido-endpoint.md)
 
 ## Connecting and managing devices
 
-[connecting-and-managing-devices.md](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/connecting-and-managing-devices)
+- [Connecting and Managing Devices](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/connecting-and-managing-devices.md)
 
 ## Supported MDM solutions
 
-[device-protection-mdm-for-macos](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/device-protection-mdm-guides/device-protection-mdm-for-macos)
+- [Deploying on macOS](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/device-protection-mdm-guides/device-protection-mdm-for-macos.md)
 
-[windows](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/device-protection-mdm-guides/windows)
+- [Deploying on Windows](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/device-protection-mdm-guides/windows.md)
 
-[linux](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/device-protection-mdm-guides/linux)
+- [Deploying on Linux](https://help.aikido.dev/aikido-device-protection/deploying-aikido-endpoint/device-protection-mdm-guides/linux.md)

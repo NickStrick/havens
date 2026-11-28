@@ -2,7 +2,7 @@
 title: "Protect Your App with Zen Firewall"
 source: https://help.aikido.dev/zen-firewall/protect-your-app-with-zen-firewall
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Protect Your App with Zen Firewall
@@ -13,46 +13,46 @@ Installing Zen Firewall is the first step. Work through this checklist next to g
 
 Zen starts in Detection Mode: it reports injection attacks but lets them through. Switch to Blocking Mode in the **Block Attacks** section of your app's **Firewall** tab so Zen stops them.
 
-See [Blocking vs Detection Mode in Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-vs-detection-mode-in-zen-firewall).
+See [Blocking vs Detection Mode in Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-vs-detection-mode-in-zen-firewall.md).
 
 ## Block attackers with playbooks
 
 Blocking Mode stops a single attack request. A playbook blocks the IP behind it, so the attacker can't keep trying. Add playbooks for **Attack wave detected** and **Injection attack detected** on the **Playbooks** tab.
 
-See [Playbooks](https://help.aikido.dev/zen-firewall/zen-features/playbooks).
+See [Playbooks](https://help.aikido.dev/zen-firewall/zen-features/playbooks.md).
 
 ## Block known threat actors
 
 Block IPs that threat intelligence lists flag as botnets, brute forcers, or exploit scanners. Click **Manage Threat Actors** on the **Firewall** tab.
 
-See [Blocking Known Threat Actors with Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-known-threat-actors-with-zen-firewall).
+See [Blocking Known Threat Actors with Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-known-threat-actors-with-zen-firewall.md).
 
 ## Monitor or block bots
 
 Choose per bot category whether to ignore, monitor, or block it, for example scrapers or vulnerability scanners. Click **Manage Bots** on the **Firewall** tab.
 
-See [Blocking Bot Traffic with Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-bot-traffic-with-zen-firewall).
+See [Blocking Bot Traffic with Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-bot-traffic-with-zen-firewall.md).
 
 ## Block traffic by country
 
 Block countries you don't serve, or allow only the ones you do. Click **Manage Countries** on the **Firewall** tab.
 
-See [Blocking Traffic by Country with Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-traffic-by-country-with-zen-firewall).
+See [Blocking Traffic by Country with Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-traffic-by-country-with-zen-firewall.md).
 
 ## Identify your users
 
 Call `setUser` in your app so Zen links attacks and requests to a user. You can then block a user or rate limit per user instead of per IP.
 
-See [Tracking Users with Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-users-with-zen-firewall).
+See [Tracking Users with Zen Firewall](https://help.aikido.dev/zen-firewall/zen-features/blocking-users-with-zen-firewall.md).
 
 ## Set up rate limiting
 
 Limit how often a route can be called, for example login or password reset, to slow down brute force and abuse. Set it up per route on the **Routes** tab. Rate limiting isn't available in serverless environments.
 
-See [Setting Up Rate Limiting for Routes](https://help.aikido.dev/zen-firewall/zen-features/setting-up-rate-limiting-for-routes).
+See [Setting Up Rate Limiting for Routes](https://help.aikido.dev/zen-firewall/zen-features/setting-up-rate-limiting-for-routes.md).
 
 ## Review outbound domains
 
 Check which external domains and IPs your app talks to, and turn on alerts for new ones. Open the **Outbound Domains** tab.
 
-See [Monitor Outbound Domains](https://help.aikido.dev/zen-firewall/zen-features/monitor-outbound-domains).
+See [Monitor Outbound Domains](https://help.aikido.dev/zen-firewall/zen-features/monitor-outbound-domains.md).

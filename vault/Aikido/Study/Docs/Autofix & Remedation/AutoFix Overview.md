@@ -2,31 +2,31 @@
 title: "AutoFix Overview"
 source: https://help.aikido.dev/autofix-and-remediation/overview-aikido-autofix
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # AutoFix Overview
 
 While most security programs are optimized for finding vulnerabilities instead of fixing them, **AutoFix** treats remediation as a core workflow in the Aikido platform. AutoFix generates concrete, reviewable patches for open-source dependencies, application code, infrastructure as code, containers, and even pentest findings, and delivers them through the same channels engineers already use: PRs, CI gating, and IDEs.
 
+[Video](https://vimeo.com/1247186818)
+
 AutoFix is available for the following use cases
 
-* [Open-source dependencies](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-open-source-dependencies) (including [Aikido Libraries](https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview) drop-in replacements)
-* [SAST and IaC issues](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-sast-and-iac-issues)
-* [Containers](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-containers) (including [Aikido Images](https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images) zero-CVE base images)
-* [Code Quality](https://help.aikido.dev/code-quality/code-quality-overview)
-* Pentest Issues
-* AI Code Audit issues
-
-***
+- [Open-source dependencies](https://help.aikido.dev/autofix-and-remediation/scope/autofix-for-open-source-dependencies.md) (including [Aikido Libraries](https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview.md) drop-in replacements)
+- [SAST and IaC issues](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-sast-and-iac-issues.md)
+- [Containers](https://help.aikido.dev/autofix-and-remediation/scope/ai-autofix-for-containers.md) (including [Aikido Images](https://help.aikido.dev/autofix-and-remediation/aikido-images/autofix-for-containers-using-aikido-images.md) zero-CVE base images)
+- [Code Quality](https://help.aikido.dev/code-quality/code-quality-overview.md)
+- Pentest Issues
+- AI Scans issues
 
 ### How AutoFix fits into your workflows
 
 AutoFix is designed to show up where you already work:
 
-* **IDE integration.** Aikido’s IDE plugins surface SAST, IaC, and dependency issues directly in the editor. When an issue is detected, AutoFix offers an inline diff that you can apply to your working copy, preventing the vulnerability from ever reaching a shared branch.
-* **CI and PR gating.** When PR and release gating is enabled, Aikido scans pipeline branches and pull requests for new SAST and IaC issues. If new problems are introduced, AutoFix offers remediation suggestions that can be applied with a click.
-* **Manual and automatic PR creation.** AutoFix PRs can be created manually from the Aikido UI, or configured to be generated daily for selected repositories and issue types. Aikido allows you to fine-tune PR metadata so that AutoFix PRs align with existing contribution guidelines and task tracking practices.
+- **IDE integration.** Aikido’s IDE plugins surface SAST, IaC, and dependency issues directly in the editor. When an issue is detected, AutoFix offers an inline diff that you can apply to your working copy, preventing the vulnerability from ever reaching a shared branch.
+- **CI and PR gating.** When PR and release gating is enabled, Aikido scans pipeline branches and pull requests for new SAST and IaC issues. If new problems are introduced, AutoFix offers remediation suggestions that can be applied with a click.
+- **Manual and automatic PR creation.** AutoFix PRs can be created manually from the Aikido UI, or configured to be generated daily for selected repositories and issue types. Aikido allows you to fine-tune PR metadata so that AutoFix PRs align with existing contribution guidelines and task tracking practices.
 
 ***
 
@@ -56,9 +56,9 @@ Infrastructure as Code (IaC) AutoFixes follow the same pattern but operate on co
 
 #### Code Quality
 
-AutoFix can fix [Code Quality](https://help.aikido.dev/code-quality/code-quality-overview) findings, including default checks and [custom rules](https://help.aikido.dev/code-quality/add-custom-code-rules). For a custom rule, add an AutoFix prompt when you create or edit the rule and validate it against a non-compliant example. Aikido suggests a fix on pull request comments and can open a pull request from a repository scan finding.
+AutoFix can fix [Code Quality](https://help.aikido.dev/code-quality/code-quality-overview.md) findings, including default checks and [custom rules](https://help.aikido.dev/code-quality/add-custom-code-rules.md). For a custom rule, add an AutoFix prompt when you create or edit the rule and validate it against a non-compliant example. Aikido suggests a fix on pull request comments and can open a pull request from a repository scan finding.
 
-Turn on [automatic pull request creation](https://help.aikido.dev/autofix-and-remediation/automation-and-merging/automatic-creation-of-pull-requests) to open a pull request each day for critical and high severity findings on default checks.
+Turn on [automatic pull request creation](https://help.aikido.dev/autofix-and-remediation/automation-and-merging/automatic-creation-of-pull-requests.md) to open a pull request each day for critical and high severity findings on default checks.
 
 #### Containers and base images
 
@@ -88,8 +88,8 @@ When generating fixes for SAST, IaC, or container issues, Aikido sends only the 
 
 On the supply-chain side, AutoFix assists with several structural hardening tasks:
 
-* Pinning GitHub Actions to specific commits
-* Pinning base images to digests
-* Installing missing security libraries
+- Pinning GitHub Actions to specific commits
+- Pinning base images to digests
+- Installing missing security libraries
 
 AutoFix is ultimately intended to handle the large volume of “mechanical” security work (dependency upgrades, small code fixes, base image updates) so that human effort can focus on architecture and ambiguous trade-offs. Its defaults are designed to keep changes safe and understandable while still reducing risk.

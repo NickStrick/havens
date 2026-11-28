@@ -2,7 +2,7 @@
 title: "Installing IDE Plugins via MDM"
 source: https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/installing-via-mdm
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Installing IDE Plugins via MDM
@@ -28,8 +28,7 @@ sleep 5
 open -na "PhpStorm.app" --args installPlugins "$PLUGIN_ID"
 ```
 
-> [!warning]
-> The IDE must have been launched at least once on the machine before this script will work.
+> **Warning:** The IDE must have been launched at least once on the machine before this script will work.
 
 ### Windows
 

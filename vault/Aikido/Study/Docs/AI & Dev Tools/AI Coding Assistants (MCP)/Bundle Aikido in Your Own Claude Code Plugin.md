@@ -2,23 +2,24 @@
 title: "Bundle Aikido in Your Own Claude Code Plugin"
 source: https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/anthropic-claude-code-mcp/claude-code-internal-plugin
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Bundle Aikido in Your Own Claude Code Plugin
 
-The [official Aikido plugin](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/anthropic-claude-code-mcp) always ships with its own skills. If you want to decide exactly which skills your developers get, build your own internal plugin that bundles the Aikido MCP server together with the skills you pick, then distribute it from your own marketplace. A plugin is a folder of configuration that Claude Code loads as one unit: skills, agents, hooks, and MCP servers.
+The [official Aikido plugin](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/anthropic-claude-code-mcp.md) always ships with its own skills. If you want to decide exactly which skills your developers get, build your own internal plugin that bundles the Aikido MCP server together with the skills you pick, then distribute it from your own marketplace. A plugin is a folder of configuration that Claude Code loads as one unit: skills, agents, hooks, and MCP servers.
 
 Use this when:
 
-* You want a fixed set of skills: your own, a subset of Aikido's, or both
-* Developers should not have to install anything or run a setup step
-* You want the rollout versioned and reviewed in your own repository
+- You want a fixed set of skills: your own, a subset of Aikido's, or both
+- Developers should not have to install anything or run a setup step
+- You want the rollout versioned and reviewed in your own repository
 
-> [!info]
-> Don't install the official Aikido plugin alongside your own. Both would register the Aikido MCP server and you would get two sets of skills.
+> **Note:** Don't install the official Aikido plugin alongside your own. Both would register the Aikido MCP server and you would get two sets of skills.
 
 ## Build the plugin
+
+### Step 1
 
 **Create the plugin folder**
 
@@ -47,6 +48,8 @@ Only `plugin.json` goes inside `.claude-plugin/`. Everything else sits at the pl
 
 The `name` is the namespace for your skills, so a skill folder called `scan/` becomes `/aikido-internal:scan`.
 
+### Step 2
+
 **Add the Aikido MCP server**
 
 `.mcp.json` at the plugin root:
@@ -64,7 +67,7 @@ The `name` is the namespace for your skills, so a skill folder called `scan/` be
 
 The server starts automatically when the plugin is enabled. The first time someone uses an Aikido tool, the server asks them to sign in through the browser.
 
-For headless environments, or to skip the browser sign-in, use a Personal Access Token (PAT). The server picks up `AIKIDO_API_KEY` from the environment it inherits, so set it in the developer's shell profile or through your device management tool and leave the config above unchanged. That keeps the token out of the plugin repository. See [Token Authentication](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/token-authentication) for how to create a PAT.
+For headless environments, or to skip the browser sign-in, use a Personal Access Token (PAT). The server picks up `AIKIDO_API_KEY` from the environment it inherits, so set it in the developer's shell profile or through your device management tool and leave the config above unchanged. That keeps the token out of the plugin repository. See [Token Authentication](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/token-authentication.md) for how to create a PAT.
 
 If you would rather have Claude Code ask each developer for a token once and store it securely, declare it in `plugin.json` under `userConfig` and reference it as `${user_config.aikido_token}` in the `env` block:
 
@@ -89,6 +92,8 @@ Then pass it to the server in `.mcp.json`:
 }
 ```
 
+### Step 3
+
 **Add the skills you want**
 
 Each skill is a folder under `skills/` with a `SKILL.md` file. The `description` tells Claude when to use it.
@@ -106,7 +111,9 @@ Report every finding with its severity and file location, then fix the ones
 you introduced. Do not commit while a critical finding is open.
 ```
 
-Add as many as you need, for example a triage skill that uses `aikido_issues_list` to pull open issues for the current repository. See the [available MCP tools](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/using-aikido-mcp#available-tools) for what the server exposes.
+Add as many as you need, for example a triage skill that uses `aikido_issues_list` to pull open issues for the current repository. See the [available MCP tools](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/using-aikido-mcp.md#available-tools) for what the server exposes.
+
+### Step 4
 
 **Test it locally**
 
@@ -165,9 +172,8 @@ Then commit this to your project's `.claude/settings.json`:
 
 Once a developer trusts the repository folder, Claude Code adds the marketplace and enables the plugin with no further prompt.
 
-> [!warning]
-> Keep the plugin folder inside the marketplace repository and reference it with a relative `./` path, as above. A plugin that points at an external source, such as another GitHub repository, is not installed by the settings file alone: each developer has to run `claude plugin install` first.
+> **Warning:** Keep the plugin folder inside the marketplace repository and reference it with a relative `./` path, as above. A plugin that points at an external source, such as another GitHub repository, is not installed by the settings file alone: each developer has to run `claude plugin install` first.
 
 ## Control what the tools can do
 
-Bundling your own plugin controls which skills exist on the developer's machine. It does not change what the Aikido tools are allowed to do. That stays a workspace-level setting in Aikido, see [MCP Permissions](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/mcp-permissions).
+Bundling your own plugin controls which skills exist on the developer's machine. It does not change what the Aikido tools are allowed to do. That stays a workspace-level setting in Aikido, see [MCP Permissions](https://help.aikido.dev/ai-and-dev-tools/aikido-mcp/mcp-permissions.md).

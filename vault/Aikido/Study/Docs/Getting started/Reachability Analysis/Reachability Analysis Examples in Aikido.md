@@ -2,7 +2,7 @@
 title: "Reachability Analysis Examples in Aikido"
 source: https://help.aikido.dev/getting-started/reachability-analysis/reachability-engine-to-remove-false-positives
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Reachability Analysis Examples in Aikido
@@ -13,14 +13,13 @@ When Aikido detects a known vulnerability in your dependencies or first-party co
 
 This results in significant noise reduction compared to legacy scanners that report every vulnerable package regardless of usage.
 
-> [!info]
-> Note: We continuously extend this mechanism across languages and ecosystems to further improve noise suppression.
+> **Note:** Note: We continuously extend this mechanism across languages and ecosystems to further improve noise suppression.
 
 #### **Example 1:** **You're not using the affected function**
 
 Aikido’s internal knowledge base indicates that **CVE-2020-7774** only affects the `setLocale` function. If our analysis sees that your codebase never references `setLocale`, you’re not affected. Aikido will downgrade the issue and continue to monitor future changes in case the function starts being used.
 
-![Security analysis found no usage of CVE-2020-7774 vulnerability in repository.](https://help.aikido.dev/_assets/7df45e24bdb2/ucarecdn-2ab4f164-e024-42a0-8bf2-d050225cdf03.png)
+![Security analysis found no usage of CVE-2020-7774 vulnerability in repository.](https://help.aikido.dev/_assets/b571f218b347/ucarecdn-2ab4f164-e024-42a0-8bf2-d050225cdf03.png)
 
 #### **Example 2:** **Vulnerable package used only in tooling**
 
@@ -30,17 +29,17 @@ The JS package `minimatch` is vulnerable, but we detect it’s only pulled in by
 
 A package (`path-parse`) is known to have a CVE and is required by `pug`. Our trace shows `pug` is no longer used by your application (no imports/references, or it’s excluded from your build). In this case, the CVE can be safely discarded.
 
-![Dependency reachability analysis for CVE-2021-23343 showing vulnerable package path in repository.](https://help.aikido.dev/_assets/f5fe62898c1d/ucarecdn-fda1c7f6-1cba-439e-af75-38faf58cca3e.png)
+![Dependency reachability analysis for CVE-2021-23343 showing vulnerable package path in repository.](https://help.aikido.dev/_assets/8397c32d22ee/ucarecdn-fda1c7f6-1cba-439e-af75-38faf58cca3e.png)
 
 ***
 
 ### How Aikido makes the call
 
-* **Call/dependency graphing:** We map how your code imports and calls into packages, and then follow edges toward functions tied to a CVE.
-* **Context awareness:** We distinguish production runtime code from dev and test tools (such as linting, test, or build code), so tooling-only usage won’t trigger production-impacting alerts
-* **Guarded downgrades:** Findings are downgraded or suppressed only when the vulnerable symbol is provably unreachable. If evidence changes (such as with a new import), the severity is automatically reevaluted.
+- **Call/dependency graphing:** We map how your code imports and calls into packages, and then follow edges toward functions tied to a CVE.
+- **Context awareness:** We distinguish production runtime code from dev and test tools (such as linting, test, or build code), so tooling-only usage won’t trigger production-impacting alerts
+- **Guarded downgrades:** Findings are downgraded or suppressed only when the vulnerable symbol is provably unreachable. If evidence changes (such as with a new import), the severity is automatically reevaluted.
 
 ### Additional things to keep in mind
 
-* **Heuristics and build setups:** Highly dynamic patterns, custom loaders, or unusual build steps can obscure call graphs. Some issues may be kept at a higher severity if usage is unclear.
-* **Transitive changes:** Updating indirect dependencies can make previously unreachable code reachable. Aikido continually rechecks after dependency updates and code changes
+- **Heuristics and build setups:** Highly dynamic patterns, custom loaders, or unusual build steps can obscure call graphs. Some issues may be kept at a higher severity if usage is unclear.
+- **Transitive changes:** Updating indirect dependencies can make previously unreachable code reachable. Aikido continually rechecks after dependency updates and code changes

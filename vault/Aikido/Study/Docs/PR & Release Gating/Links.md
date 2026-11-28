@@ -5,3 +5,4 @@ https://help.aikido.dev/pr-and-release-gating/azure-devops-pr-gating-with-an-ent
 https://help.aikido.dev/pr-and-release-gating/gitlab-mr-gating
 https://help.aikido.dev/pr-and-release-gating/bitbucket-pr-gating
 https://help.aikido.dev/pr-and-release-gating/cli-for-pr-and-release-gating
+https://help.aikido.dev/pr-and-release-gating/azure-pr-gating

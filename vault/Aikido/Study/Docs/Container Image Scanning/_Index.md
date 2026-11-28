@@ -1,13 +1,13 @@
 ---
 generated: ingest_docs
-fetched: 2026-11-08
+fetched: 2026-11-28
 ---
 # Container Image Scanning
 
 Top-level pages are the ones listed in Links.md. Indented pages are nested under them.
 
 - [[Container Image Scanning Overview]]
-- Cloud Provider Registries
+- [[Cloud Provider Registries]]
   - [[Cloud Provider Registries/Scan AWS ECR Images with the Aikido Scanner|Scan AWS ECR Images with the Aikido Scanner]]
   - [[Cloud Provider Registries/GCP Artifact Registry|GCP Artifact Registry]]
   - [[Cloud Provider Registries/Configuring Registry Scan Scope|Configuring Registry Scan Scope]]
@@ -16,13 +16,13 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Cloud Provider Registries/DigitalOcean Container Registry|DigitalOcean Container Registry]]
   - [[Cloud Provider Registries/GCP Legacy Container Registry|GCP Legacy Container Registry]]
   - [[Cloud Provider Registries/Only Scan Running Container Images|Only Scan Running Container Images]]
-- Standalone Registries
+- [[Standalone Registries]]
   - [[Standalone Registries/Cloudsmith Container Registry|Cloudsmith Container Registry]]
-  - [[Standalone Registries/Docker Hub Images|Docker Hub Images]]
-  - [[Standalone Registries/Generic OCI-compatible registry|Generic OCI-compatible registry]]
+  - [[Standalone Registries/Docker Hub images|Docker Hub images]]
+  - [[Standalone Registries/Generic OCI-Compatible Registry|Generic OCI-Compatible Registry]]
   - [[Standalone Registries/GitHub Container Registry|GitHub Container Registry]]
-  - [[Standalone Registries/GitLab Container Registry|GitLab Container Registry]]
-  - [[Standalone Registries/GitLab Self Managed Container Registry|GitLab Self Managed Container Registry]]
+  - [[Standalone Registries/Gitlab Container Registry|Gitlab Container Registry]]
+  - [[Standalone Registries/Gitlab Self Managed Container Registry|Gitlab Self Managed Container Registry]]
   - [[Standalone Registries/Harbor Container Registry|Harbor Container Registry]]
   - [[Standalone Registries/Image scanning for Sonatype Nexus Repository|Image scanning for Sonatype Nexus Repository]]
   - [[Standalone Registries/JFrog Artifactory|JFrog Artifactory]]
@@ -31,7 +31,7 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Standalone Registries/Scaleway Container Registry|Scaleway Container Registry]]
 - [[Local Image Scanning]]
   - [[Local Image Scanning/Azure DevOps Server Setup for Local Image Scanning|Azure DevOps Server Setup for Local Image Scanning]]
-  - [[Local Image Scanning/BitBucket Pipeline setup for Local Image Scanning|BitBucket Pipeline setup for Local Image Scanning]]
+  - [[Local Image Scanning/BitBucket Pipeline Setup for Local Image Scanning|BitBucket Pipeline Setup for Local Image Scanning]]
   - [[Local Image Scanning/CircleCI Setup for Local Image Scanning|CircleCI Setup for Local Image Scanning]]
   - [[Local Image Scanning/CLI Options for Local image scanning|CLI Options for Local image scanning]]
   - [[Local Image Scanning/Ephemeral Image Scanning|Ephemeral Image Scanning]]
@@ -42,10 +42,10 @@ Top-level pages are the ones listed in Links.md. Indented pages are nested under
   - [[Local Image Scanning/PR Gating For Container Images Using Local Image Scanner|PR Gating For Container Images Using Local Image Scanner]]
   - [[Local Image Scanning/Release Gating For Container Images Using Local Image Scanner|Release Gating For Container Images Using Local Image Scanner]]
   - [[Local Image Scanning/Setting Up Image Scanning with Local Scanner|Setting Up Image Scanning with Local Scanner]]
-  - [[Local Image Scanning/Kaniko image scanning with Local Scanner|Kaniko image scanning with Local Scanner]]
-- Configuration
+  - [[Local Image Scanning/Kaniko Image Scanning with Local Scanner|Kaniko Image Scanning with Local Scanner]]
+- [[Configuration]]
   - [[Configuration/Automatically Link Repository to Container via Smart Suggestions|Automatically Link Repository to Container via Smart Suggestions]]
-  - [[Configuration/Detecting outdated runtimes using Aikido|Detecting outdated runtimes using Aikido]]
+  - [[Configuration/Detecting Outdated Runtimes Using Aikido|Detecting Outdated Runtimes Using Aikido]]
   - [[Configuration/Export RAW SBOM of Your Containers|Export RAW SBOM of Your Containers]]
   - [[Configuration/Limit Image Scanning to Images with Specific Tags|Limit Image Scanning to Images with Specific Tags]]
   - [[Configuration/Link Containers to Code Repositories in Bulk via Tags (AWS ECR Only)|Link Containers to Code Repositories in Bulk via Tags (AWS ECR Only)]]

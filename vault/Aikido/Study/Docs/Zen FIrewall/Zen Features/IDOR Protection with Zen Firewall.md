@@ -2,14 +2,14 @@
 title: "IDOR Protection with Zen Firewall"
 source: https://help.aikido.dev/zen-firewall/zen-features/idor-protection-with-zen-firewall
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # IDOR Protection with Zen Firewall
 
 IDOR stands for Insecure Direct Object Reference. It is a class of access control bugs where one account can access another account’s data because a database query is not properly scoped.
 
-In multi tenant SaaS applications, data is usually separated with a column such as tenant\_id, account\_id, or organization\_id. If a query forgets to filter on that column, or uses the wrong value, data can leak across accounts.
+In multi tenant SaaS applications, data is usually separated with a column such as tenant_id, account_id, or organization_id. If a query forgets to filter on that column, or uses the wrong value, data can leak across accounts.
 
 IDOR Protection on Zen Firewall analyzes SQL queries at runtime and enforces tenant scoping automatically. If a query is unsafe, Zen throws an error immediately.
 
@@ -19,26 +19,27 @@ For a deeper explanation of the vulnerability itself, see the blog post: [IDOR V
 
 ## Supported databases
 
-**NodeJS**
+### NodeJS
+
 Currently supported drivers:
 
-* MySQL via mysql and mysql2
-* PostgreSQL via pg
-* SQLite (via better-sqlite3 and node:sqlite packages)
+- MySQL via mysql and mysql2
+- PostgreSQL via pg
+- SQLite (via better-sqlite3 and node:sqlite packages)
 
 Any ORM or query builder that uses these drivers under the hood is supported, for example Drizzle, Knex, Sequelize, and TypeORM.
 
 ORMs that use their own query engine, such as Prisma, are not supported unless configured to use a supported driver adapter.
 
-> [!info]
-> If you use ESM, review the [ESM caveats](https://github.com/AikidoSec/firewall-node/blob/main/docs/esm.md). Queries inside uninstrumented ESM sub dependencies cannot be checked by Zen.
+> **Note:** If you use ESM, review the [ESM caveats](https://github.com/AikidoSec/firewall-node/blob/main/docs/esm.md). Queries inside uninstrumented ESM sub dependencies cannot be checked by Zen.
 
-**Ruby**
+### Ruby
+
 Currently supported gems:
 
-* MySQL via `mysql2` and `trilogy`
-* PostgreSQL via `pg`
-* SQLite via `sqlite3`
+- MySQL via `mysql2` and `trilogy`
+- PostgreSQL via `pg`
+- SQLite via `sqlite3`
 
 Any ORM or query builder that uses these gems under the hood is supported, for example ActiveRecord.
 
@@ -46,26 +47,25 @@ ORMs that use their own database engine are not supported unless configured to u
 
 ## Limitations
 
-* [NodeJS](https://github.com/AikidoSec/firewall-node/blob/main/docs/idor-protection.md#limitations)
+- [NodeJS](https://github.com/AikidoSec/firewall-node/blob/main/docs/idor-protection.md#limitations)
 
 ## What Zen protects against
 
 When enabled, Zen validates that every relevant query:
 
-* Filters on the correct tenant column for SELECT, UPDATE, and DELETE
-* Uses the correct tenant ID value
-* Includes the tenant column in every INSERT
-* Sets the tenant column to the correct tenant ID in INSERT<br>
+- Filters on the correct tenant column for SELECT, UPDATE, and DELETE
+- Uses the correct tenant ID value
+- Includes the tenant column in every INSERT
+- Sets the tenant column to the correct tenant ID in INSERT
 
 Examples of issues Zen blocks:
 
-* A SELECT without a tenant filter, allowing one account to read another account’s data
-* An UPDATE or DELETE without tenant scoping
-* An INSERT that omits the tenant column
-* An INSERT that sets the wrong tenant ID
+- A SELECT without a tenant filter, allowing one account to read another account’s data
+- An UPDATE or DELETE without tenant scoping
+- An INSERT that omits the tenant column
+- An INSERT that sets the wrong tenant ID
 
-> [!warning]
-> IDOR protection always throws an Error on violations, regardless of block or detect mode. A missing tenant filter is a developer bug, not an external attack.
+> **Warning:** IDOR protection always throws an Error on violations, regardless of block or detect mode. A missing tenant filter is a developer bug, not an external attack.
 
 ## How it works
 
@@ -78,11 +78,14 @@ If a query does not meet these conditions, Zen throws an error and prevents it f
 
 ## Setup
 
+### Step 1
+
 **Enable IDOR protection at startup**
 
 Enable IDOR protection when your application starts
 
-**NodeJS**
+#### NodeJS
+
 ```js
 import Zen from "@aikidosec/firewall";
 
@@ -94,14 +97,16 @@ Zen.enableIdorProtection({
 
 Configuration options:
 
-*   `tenantColumnName`
+- `tenantColumnName`
 
-    The column that identifies the tenant in your tables, for example tenant\_id, account\_id, or organization\_id.
-*   `excludedTables`
+  The column that identifies the tenant in your tables, for example tenant_id, account_id, or organization_id.
 
-    Tables that should not be checked because they are not scoped to a single tenant. For example, a shared users table that contains users across all tenants.
+- `excludedTables`
 
-**Ruby**
+  Tables that should not be checked because they are not scoped to a single tenant. For example, a shared users table that contains users across all tenants.
+
+#### Ruby
+
 ```ruby
 Aikido::Zen.config.idor_protection_enabled = true
 Aikido::Zen.config.idor_tenant_column_name = "tenant_id"
@@ -110,12 +115,15 @@ Aikido::Zen.config.idor_excluded_table_names = ["users"]
 
 Configuration options:
 
-*   `idor_tenant_column_name`
+- `idor_tenant_column_name`
 
-    The column that identifies the tenant in your tables, for example tenant\_id, account\_id, or organization\_id.
-*   `idor_excluded_table_names`
+  The column that identifies the tenant in your tables, for example tenant_id, account_id, or organization_id.
 
-    Tables that should not be checked because they are not scoped to a single tenant. For example, a shared users table that contains users across all tenants.
+- `idor_excluded_table_names`
+
+  Tables that should not be checked because they are not scoped to a single tenant. For example, a shared users table that contains users across all tenants.
+
+### Step 2
 
 **Set the tenant ID per request**
 
@@ -123,7 +131,8 @@ Every request must have a tenant ID when IDOR protection is enabled.
 
 Call setTenantId early in your request lifecycle, typically in middleware after authentication.
 
-**NodeJS**
+#### NodeJS
+
 ```js
 import Zen from "@aikidosec/firewall";
 
@@ -135,18 +144,19 @@ app.use((req, res, next) => {
 });
 ```
 
-> [!warning]
-> If setTenantId is not called for a request, Zen will throw an Error when a SQL query is executed.
+> **Warning:** If setTenantId is not called for a request, Zen will throw an Error when a SQL query is executed.
 
-**Ruby**
+#### Ruby
+
 Call `Aikido::Zen.set_tenant_id`, for example in middleware after authentication:
 
 ```ruby
 Aikido::Zen.set_tenant_id(1)
 ```
 
-> [!warning]
-> If `Aikido::Zen.set_tenant_id` is not called for a request, Zen will raise an `Aikido::Zen::IDOR::Error` when a SQL query is executed.
+> **Warning:** If `Aikido::Zen.set_tenant_id` is not called for a request, Zen will raise an `Aikido::Zen::IDOR::Error` when a SQL query is executed.
+
+### Step 3
 
 **Bypass IDOR checks for specific queries**
 
@@ -154,7 +164,8 @@ Some queries are intentionally global, for example cross tenant analytics or int
 
 To skip IDOR checks for a specific block of code:
 
-**NodeJS**
+#### NodeJS
+
 Use withoutIdorProtection:
 
 ```js
@@ -169,7 +180,8 @@ const result = await Zen.withoutIdorProtection(async () => {
 
 Only queries executed inside the callback are excluded from IDOR validation.
 
-**Ruby**
+#### Ruby
+
 Use `Aikido::Zen.without_idor_protection`:
 
 ```ruby
@@ -198,7 +210,7 @@ Example:
 SELECT * FROM orders WHERE status = 'active';
 ```
 
-Add a condition that filters on tenant\_id.
+Add a condition that filters on tenant_id.
 
 ### Wrong tenant ID value
 
@@ -206,7 +218,7 @@ Add a condition that filters on tenant\_id.
 Zen IDOR protection: query on table 'orders' filters 'tenant_id' with value '456' but tenant ID is '123'
 ```
 
-The query filters on the tenant column, but the value does not match the tenant ID set via `setTenantId` (Node.js) or `Aikido::Zen.set_tenant_id` (Ruby).<br>
+The query filters on the tenant column, but the value does not match the tenant ID set via `setTenantId` (Node.js) or `Aikido::Zen.set_tenant_id` (Ruby).
 
 Ensure that all queries use the tenant ID from the current request context.
 
@@ -226,7 +238,7 @@ Zen IDOR protection: INSERT on table 'orders' sets 'tenant_id' to '456' but tena
 
 The INSERT includes the tenant column, but the value does not match the active tenant ID.
 
-### Missing \`setTenantId\` call
+### Missing `setTenantId` call
 
 ```
 Zen IDOR protection: setTenantId() was not called for this request. Every request must have a tenant ID when IDOR protection is enabled.
@@ -238,13 +250,13 @@ Ensure setTenantId is called for every request before any database queries run.
 
 Zen only checks statements that read or modify row data:
 
-* SELECT
-* INSERT
-* UPDATE
-* DELETE
+- SELECT
+- INSERT
+- UPDATE
+- DELETE
 
 The following are recognized and never trigger IDOR errors:
 
-* DDL statements such as CREATE TABLE, ALTER TABLE, DROP TABLE
-* Session commands such as SET, SHOW
-* Transaction statements such as BEGIN, COMMIT, ROLLBACK
+- DDL statements such as CREATE TABLE, ALTER TABLE, DROP TABLE
+- Session commands such as SET, SHOW
+- Transaction statements such as BEGIN, COMMIT, ROLLBACK

@@ -2,7 +2,7 @@
 title: "Security Acronyms"
 source: https://help.aikido.dev/miscellaneous-info/security-acronyms
 section: Miscellaneous
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Security Acronyms
@@ -33,7 +33,7 @@ EASM - External Attack Surface Management
 
 CNAPP - Cloud-Native Application Protection Platform
 
-DSPM - Data security posture management. See [What is DSPM?](https://help.aikido.dev/ai-code-analysis/what-is-dspm).
+DSPM - Data security posture management. See [What is DSPM?](https://help.aikido.dev/ai-scans/what-is-dspm.md).
 
 SIEM - Security Information and Event Management
 

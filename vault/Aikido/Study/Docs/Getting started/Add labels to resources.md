@@ -2,7 +2,7 @@
 title: "Add labels to resources"
 source: https://help.aikido.dev/getting-started/manage-teams-and-applications/add-labels-to-resources
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Add labels to resources
@@ -11,16 +11,13 @@ Labels are custom metadata you add to repositories and container images in Aikid
 
 Examples include `payments`, `production`, `frontend`, `lambda` , `critical`, `PII` etc.
 
-> [!info]
-> Labels are not the same as a container's **Scanned tag**. The scanned tag controls which image version Aikido scans. Labels only help you organize resources and filter issues.
+> **Note:** Labels are not the same as a container's **Scanned tag**. The scanned tag controls which image version Aikido scans. Labels only help you organize resources and filter issues.
 
 ### Manage labels on a repository
 
 1. Open **Repositories** and select a repository.
 2. Open the **Settings** tab.
 3. In the **Labels** card, click **Edit**.
-
-<figure><img src="https://help.aikido.dev/_assets/3967fecc322b/image-341.png" alt="" width="375"><figcaption></figcaption></figure>
 
 Each repository can have multiple labels. Labels are free-form text.
 
@@ -52,5 +49,3 @@ These labels are managed by the integration. You can't edit or delete them manua
 3. Select the labels you want to keep.
 
 The **Labels** filter only appears after at least one label exists in your workspace. In some versions, this filter appears as **Repo Labels**.
-
-<figure><img src="https://help.aikido.dev/_assets/a6deb008aed4/image-342.png" alt="" width="364"><figcaption></figcaption></figure>

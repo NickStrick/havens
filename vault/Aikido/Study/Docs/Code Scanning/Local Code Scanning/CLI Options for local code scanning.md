@@ -2,14 +2,14 @@
 title: "CLI Options for local code scanning"
 source: https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # CLI Options for local code scanning
 
 The Aikido Security Local Scanner is a tool that enables you to perform Aikido Security scans within your environment, ensuring your code never leaves your premises. Below you can find the options that can be passed when running the local scanner.
 
-### Repository scanning <a href="#repository-scanning" id="repository-scanning"></a>
+### Repository scanning
 
 ```markdown
 Usage: aikido-local-scanner scan [options] <path>
@@ -50,15 +50,15 @@ Options:
   -h, --help                               display help for command
 ```
 
-For image scanning CLI options, see [here](https://help.aikido.dev/container-image-scanning/local-image-scanning/cli-options-for-local-image-scanning).
+For image scanning CLI options, see [here](https://help.aikido.dev/container-image-scanning/local-image-scanning/cli-options-for-local-image-scanning.md).
 
-## Common use cases <a href="#common-use-cases" id="common-use-cases"></a>
+## Common use cases
 
 Below you can find some example configurations of common use cases.
 
 **I want to run a scan on a repository**
 
-> The api key can also be passed as an environment variable _AIKIDO\_API\_KEY_
+> The api key can also be passed as an environment variable *AIKIDO_API_KEY*
 
 ```shellscript
 aikido-local-scanner scan ./ 

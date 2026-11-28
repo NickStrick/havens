@@ -2,7 +2,7 @@
 title: "How Are Patches Tested-"
 source: https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview/how-are-patches-tested
 section: Autofix & Remedation
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # How Are Patches Tested?
@@ -13,12 +13,12 @@ Every patch goes through multiple layers of automated and human testing, both be
 
 Automated testing includes:
 
-* Unit and integration tests
-* Functional tests
-* Smoke tests
-* Installation tests
-* Fuzz tests
-* Security tests
-* PoC / exploit validation
+- Unit and integration tests
+- Functional tests
+- Smoke tests
+- Installation tests
+- Fuzz tests
+- Security tests
+- PoC / exploit validation
 
 Each patch is then independently reviewed and revalidated by human security engineers before release.

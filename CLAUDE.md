@@ -49,8 +49,26 @@ Books and his business (Stricker Digital) are parked in vault/Someday/.
   bot-crossing, MIT) is only a design reference. Don't copy its crew
   character (reserved by its trademark policy).
 - Ellora v1 is 2D: SVG hex grid in a Civ VI / classic StarCraft style.
-  Camera is zoom (1x to 3.5x) and pan only, by moving the viewBox (lib/camera.ts,
-  added at Nick's request). No rotation, no game engine. 3D is version 2.0.
+  Camera is zoom and pan only (lib/camera.ts, added at Nick's request): zoom 1 shows
+  the whole map, it opens on the town. No rotation, no game engine. 3D is version 2.0.
+- Each map template (lib/maps.ts) is a whole world: its own walled town (TownSpec:
+  wall outline, gates, district spots; built and validated by lib/town.ts) and a seeded,
+  deterministic landscape. Chosen on /ellora/maps and saved in the browser. Five so far.
+  Town rules: districts at least 3 hexes apart, one clean wall loop, gates on straight
+  wall runs, Dune Watch on a NE-SW wall run (its art faces that way).
+- Map shapes are original small worlds (continents, straits, peninsulas, island chains).
+  Don't trace the Avatar world map or any other franchise geography.
+- Wildlife (lib/wildlife.ts, one 8 x 11 sheet per creature, anchors in SPECIES) lives only
+  outside the walls: never in a town or the ring around it, never on water, mountains or
+  roads. Every path is checked.
+- Art details: bender sheets have west-facing practice/idle/sleep rows (last two rows), used
+  instead of mirroring; creature sheets have SW idle/special rows 12-13. District tiles come
+  in tiers 1-3 and day/dawn/dusk/night; town places grow with the brigade (tier 2 at 40
+  finished tasks, tier 3 at 160). Duskwing flies all day, busiest at dusk and night; one Glassfin serpent per
+  map. Fx, ambient loops, weather and UI boards are imported to public/assets but not wired yet.
+- Every town also has six town places with no bender (Neighborhood, Market, Training Yard,
+  Farm, Garden, Animal Pen; PLACES in lib/districts.ts). lib/town.ts places them by code:
+  one clear hex from any building, off the square and gate approaches, all on a road.
 - Art comes later from Claude Design as transparent PNGs in
   haven-app/public/assets/ (same camera angle and light for every asset).
   Placeholders until then. Bender designs are original, element-inspired,
@@ -76,6 +94,7 @@ Books and his business (Stricker Digital) are parked in vault/Someday/.
 | herald | Kael Emberline | fire | tomorrow's video outline |
 | scout | Dara Sandseer | sand | weekly YouTube research via forge/scout.py |
 | runner | Zeph Sparkrun | lightning | inbox triage (Haiku) |
+| aide | Sahrin | all | executive assistant (Meditation Sanctum): daily digest of everyone's work, relays Nick's changes as standing notes (Agents/Notes/, read by every run), help desk on failed tasks (one checked retry), live read-only chat (forge/chat.py; transcript stays in the browser) |
 Models: claude-sonnet-5-5 by default, claude-haiku-5-5 for runner.
 
 ## Current status (Nov 8, 2026)

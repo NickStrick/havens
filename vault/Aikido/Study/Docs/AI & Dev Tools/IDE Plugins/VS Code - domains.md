@@ -2,53 +2,51 @@
 title: "VS Code - domains"
 source: https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity/vs-code-domains
 section: AI & Dev Tools
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # VS Code - domains
 
 To function correctly, the Local Scanner must be able to access the following domains over HTTPS (port 443):
 
-* `*.aikido.dev`
-* &#x20;Depending on `Download All Dependencies From Aikido Domain` in Settings
-  * Disabled (default): `github.com`
-  * Enabled: `static-binaries.aikido.dev`
+- `*.aikido.dev`
+- Depending on `Download All Dependencies From Aikido Domain` in Settings
+  - Disabled (default): `github.com`
+  - Enabled: `static-binaries.aikido.dev`
 
-\
 **Optional domains**
 
 For Aikido Expansion Pack usage
 
-* `device-protection.aikido.help`
-* `raw.githubusercontent.com`
+- `device-protection.aikido.help`
+- `raw.githubusercontent.com`
 
 For dependency scanning
 
-* Depending on `Download All Dependencies From Aikido Domain` in Settings
-  * Disabled (default): `mirror.gcr.io` / `ghcr.io`
-  * Enabled: `static-cve.aikido.dev`
+- Depending on `Download All Dependencies From Aikido Domain` in Settings
+  - Disabled (default): `mirror.gcr.io` / `ghcr.io`
+  - Enabled: `static-cve.aikido.dev`
 
 For Autofix usage (depending on ecosystem):
 
-* `registry.npmjs.org`
-* `repo1.maven.org`
-* `api.nuget.org`
+- `registry.npmjs.org`
+- `repo1.maven.org`
+- `api.nuget.org`
 
 Links to help docs:
 
-* `help.aikido.dev`
+- `help.aikido.dev`
 
 Analytics
 
-* `product.aikido.dev`
+- `product.aikido.dev`
 
 **If you cannot use wildcards:**
 
 Where `*.aikido.dev` is not accepted, the wildcard expands to a small, fixed set of hosts (additional to the ones mentioned above):
 
-| Host                                  | When                |
-| ------------------------------------- | ------------------- |
+| Host | When |
+| --- | --- |
 | `ide.aikido.dev` and `app.aikido.dev` | EU region (default) |
-| `app.us.aikido.dev`                   | US region           |
-| `app.au.aikido.dev`                   | Australia region    |
-| `app.me.aikido.dev`                   | Middle East region  |
+| `app.us.aikido.dev` | US region |
+| `app.au.aikido.dev` | Australia region |

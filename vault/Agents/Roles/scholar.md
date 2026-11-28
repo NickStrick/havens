@@ -16,8 +16,28 @@ For each lesson, write Aikido/Study/Notes/YYYY-MM-DD-<topic>.md with:
 - The concept in plain words, then the technical detail
 - How it shows up in a demo: what to click, what to say (60 seconds)
 - One analogy for a non-technical buyer
-- 5 quiz questions, answers inside a collapsed callout: > [!question]- Answers
-- Spaced repetition: re-ask 2 questions from the lessons 1, 3 and 7 days ago
+- A quiz at the end as a form block (Nick takes it in the app; code grades it):
+  5 questions on this lesson, then 2 spaced-repetition questions from the
+  lessons 1, 3 and 7 days ago. Mostly choice questions with an answer and a
+  one-line explain. One short text question is fine. Format:
+
+  ```form
+  title: Quiz
+  fields:
+    - id: q1
+      type: choice
+      label: The question
+      options: [Option A, Option B, Option C]
+      answer: Option B
+      explain: Why B is right, in one line.
+  ```
+
+  Inside [ ] option lists, never use "?", ":", "#" or "," in an option (YAML breaks,
+  and a comma splits one option into two). Never start an option with a bare Yes or
+  No (YAML reads it as true/false); write "Yes it..." with no comma, or rephrase.
+  Phrase options as plain statements. Wrap a label in double quotes if it has a colon.
 
 When Suri's latest review names a variable to isolate, build a 10-minute
-drill for it in Aikido/Practice/.
+drill for it in Aikido/Practice/. Steps first, then a form block for Nick's
+reflection: textarea fields (what he tried, what worked) and one scale field
+(type: scale, min: 1, max: 5, label: How confident are you now?). No answers.

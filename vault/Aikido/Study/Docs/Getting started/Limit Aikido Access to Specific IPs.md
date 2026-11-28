@@ -2,7 +2,7 @@
 title: "Limit Aikido Access to Specific IPs"
 source: https://help.aikido.dev/getting-started/setting-up-your-account/limit-aikido-access-to-specific-ips
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Limit Aikido Access to Specific IPs
@@ -11,9 +11,9 @@ IP restrictions let you limit access to your Aikido workspace so only users conn
 
 ## Why use IP restrictions?
 
-* ✨ Reduce risk from stolen credentials: leaked passwords or tokens are useless if the attacker can't connect from an approved network
-* 🛡️ Enforce access from known locations such as your office network or VPN egress
-* 🚦 Meet compliance requirements that call for IP-based access controls
+- ✨ Reduce risk from stolen credentials: leaked passwords or tokens are useless if the attacker can't connect from an approved network
+- 🛡️ Enforce access from known locations such as your office network or VPN egress
+- 🚦 Meet compliance requirements that call for IP-based access controls
 
 ## Who can configure IP restrictions?
 
@@ -21,20 +21,20 @@ Only **workspace admins** can view and manage IP restrictions. Non-admin users a
 
 ## Set up IP restrictions
 
-### Open IP restrictions
+### Step 1: Open IP restrictions
 
-Go to [**IP Restrictions**](https://app.aikido.dev/settings/advanced/ip-locks) in your workspace settings. Use direct link to access.
+Go to [**IP Restrictions**](https://app.aikido.dev/settings/advanced/ip-locks?regionRedirect=1) in your workspace settings. Use direct link to access.
 
-### Add trusted IP addresses
+### Step 2: Add trusted IP addresses
 
 Click **"Add IP restriction"** and enter one or more IPv4 addresses or CIDR ranges.
 
-* Use a single IP (for example, `203.0.113.45`) for individual machines or VPN egress points
-* Use a CIDR range (for example, `203.0.113.0/24`) to allow an entire subnet; netmasks must be between `/24` and `/32`
+- Use a single IP (for example, `203.0.113.45`) for individual machines or VPN egress points
+- Use a CIDR range (for example, `203.0.113.0/24`) to allow an entire subnet; netmasks must be between `/24` and `/32`
 
 Click **"Save"** to apply the allowlist.
 
-### Verify your current IP is included
+### Step 3: Verify your current IP is included
 
 Aikido automatically adds your current IP address when you save. This prevents you from locking yourself out of the workspace.
 
@@ -42,7 +42,7 @@ Your current IP is shown with a **"Current IP"** badge in the list. You can't re
 
 ## How it works
 
-When at least one IP address is on the allowlist, Aikido enables IP restrictions for your workspace. Any user connecting from an IP that isn't on the list sees a **403 Forbidden** error: _"Your IP is not allowed to access this workspace."_
+When at least one IP address is on the allowlist, Aikido enables IP restrictions for your workspace. Any user connecting from an IP that isn't on the list sees a **403 Forbidden** error: *"Your IP is not allowed to access this workspace."*
 
 **Disabling IP restrictions:** Remove all IP addresses from the allowlist. When you remove the last entry, IP restrictions are turned off automatically and all users can access the workspace again (subject to their normal login permissions).
 
@@ -52,25 +52,23 @@ When at least one IP address is on the allowlist, Aikido enables IP restrictions
 
 IP restrictions apply to workspace access through the Aikido dashboard and authenticated API calls. Aikido keeps the following integrations working so your scans, CI checks, and alerts aren't disrupted:
 
-* CI/CD webhooks and check integrations (GitHub, GitLab, Bitbucket, Azure DevOps)
-* Jira and Microsoft Teams integrations
-* Aikido's background scanning and data-fetch services
-* Zen Firewall runtime public API
+- CI/CD webhooks and check integrations (GitHub, GitLab, Bitbucket, Azure DevOps)
+- Jira and Microsoft Teams integrations
+- Aikido's background scanning and data-fetch services
+- Zen Firewall runtime public API
 
 Aikido Support can still access your workspace when providing support via impersonation.
 
 ## Supported formats
 
-| Format       | Example         | Notes                               |
-| ------------ | --------------- | ----------------------------------- |
-| IPv4 address | `192.168.1.100` | Single trusted IP                   |
-| CIDR range   | `10.0.0.0/24`   | Netmask must be `/24` through `/32` |
-| IPv6         | Not applicable  | Not supported                       |
+| Format | Example | Notes |
+| --- | --- | --- |
+| IPv4 address | `192.168.1.100` | Single trusted IP |
+| CIDR range | `10.0.0.0/24` | Netmask must be `/24` through `/32` |
+| IPv6 | Not applicable | Not supported |
 
 ## Tips
 
-> [!warning]
-> Before enabling IP restrictions, make sure every team member can reach Aikido from an allowed network. Users on home networks or traveling without VPN access will be blocked.
+> **Warning:** Before enabling IP restrictions, make sure every team member can reach Aikido from an allowed network. Users on home networks or traveling without VPN access will be blocked.
 
-> [!info]
-> IP restrictions for Aikido are separate from IP allowlisting on your Git provider. If you also restrict access to GitHub, GitLab, or another SCM, see [IP Allowlisting for Your Git Provider](https://help.aikido.dev/miscellaneous-info/ip-allowlisting-for-your-git-provider).
+> **Note:** IP restrictions for Aikido are separate from IP allowlisting on your Git provider. If you also restrict access to GitHub, GitLab, or another SCM, see [IP Allowlisting for Your Git Provider](https://help.aikido.dev/miscellaneous-info/ip-allowlisting-for-your-git-provider.md).

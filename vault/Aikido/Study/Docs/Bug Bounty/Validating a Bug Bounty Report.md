@@ -2,7 +2,7 @@
 title: "Validating a Bug Bounty Report"
 source: https://help.aikido.dev/bug-bounty/submitting-a-bug-bounty-report
 section: Bug Bounty
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Validating a Bug Bounty Report
@@ -37,10 +37,10 @@ When a report is valid, the **Issues** tab shows the confirmed findings.
 
 Each issue includes:
 
-* **Severity**
-* **Attack type**
-* **Evidence**, including example request and response data
-* **Remediation guidance** for developers
+- **Severity**
+- **Attack type**
+- **Evidence**, including example request and response data
+- **Remediation guidance** for developers
 
 Validated bug bounty issues also appear in the main Aikido issue queue with your other findings.
 

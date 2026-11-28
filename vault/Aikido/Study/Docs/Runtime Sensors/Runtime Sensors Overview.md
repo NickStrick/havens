@@ -2,7 +2,7 @@
 title: "Runtime Sensors Overview"
 source: https://help.aikido.dev/runtime-sensors/runtime-sensors-overview
 section: Runtime Sensors
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Runtime Sensors Overview
@@ -13,9 +13,9 @@ Runtime Sensors monitor your Kubernetes clusters and virtual machines (VMs) whil
 
 Runtime Sensors run as part of the Aikido agent on each workload. The sensor observes activity on the host without changing your application code, and evaluates it against a set of detection rules. When activity matches a rule, Aikido records a detection.
 
-Aikido ships a set of [detection rules](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/detection-rules) that cover behaviors such as container escapes and unexpected binaries running in a container. You can turn individual rules on or off for your workspace. When activity matches an enabled rule, Aikido creates a detection that you can investigate. It summarizes the severity, the affected workload, and the events behind it. If a rule flags activity you know is safe, add a [rule exception](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/rule-exceptions) to suppress it.
+Aikido ships a set of [detection rules](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/detection-rules.md) that cover behaviors such as container escapes and unexpected binaries running in a container. You can turn individual rules on or off for your workspace. When activity matches an enabled rule, Aikido creates a detection that you can investigate. It summarizes the severity, the affected workload, and the events behind it. If a rule flags activity you know is safe, add a [rule exception](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/rule-exceptions.md) to suppress it.
 
-Threat detection is off by default for Kubernetes clusters. You turn it on per cluster. To get started, see [Enable Runtime Sensors](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/enable-runtime-sensors).
+Threat detection is off by default for Kubernetes clusters. You turn it on per cluster. To get started, see [Enable Runtime Sensors](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/enable-runtime-sensors.md).
 
 ## Review detections
 
@@ -42,12 +42,12 @@ Click a detection to investigate it. The details show:
 
 Use the arrows at the bottom of the details to move between detections without closing them.
 
-From the details, click **Actions** → **Add Rule Exception** to suppress a false positive. See [Rule Exceptions](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/rule-exceptions).
+From the details, click **Actions** → **Add Rule Exception** to suppress a false positive. See [Rule Exceptions](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/rule-exceptions.md).
 
 ## Related
 
-[Enable Runtime Sensors](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/enable-runtime-sensors)
+- [Enable Runtime Sensors](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/enable-runtime-sensors.md)
 
-[Detection Rules](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/detection-rules)
+- [Detection Rules](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/detection-rules.md)
 
-[Rule Exceptions](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/rule-exceptions)
+- [Rule Exceptions](https://help.aikido.dev/runtime-sensors/runtime-sensors-overview/rule-exceptions.md)

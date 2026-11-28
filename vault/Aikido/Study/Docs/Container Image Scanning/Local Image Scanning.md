@@ -2,40 +2,41 @@
 title: "Local Image Scanning"
 source: https://help.aikido.dev/container-image-scanning/local-image-scanning
 section: Container Image Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Local Image Scanning
 
 Local image scanning lets you analyze container images on your own machines without sending any code or images to Aikido. It is useful when you want to test builds during development, debug issues in isolated environments, or keep sensitive images fully local.
 
-> [!tip]
-> For day to day workflows we recommend using a [cloud provider integration](https://help.aikido.dev/container-image-scanning/cloud-provider-registries) or the [standalone registries](https://help.aikido.dev/container-image-scanning/standalone-registries) since both give faster results and better coverage.
+> **Tip:** For day to day workflows we recommend using a [cloud provider integration](https://help.aikido.dev/container-image-scanning/cloud-provider-registries.md) or the [standalone registries](https://help.aikido.dev/container-image-scanning/standalone-registries.md) since both give faster results and better coverage.
 
-If you are looking for [source code scanning instead, check the code scanning docs](https://help.aikido.dev/code-scanning/local-code-scanning).
+If you are looking for [source code scanning instead, check the code scanning docs](https://help.aikido.dev/code-scanning/local-code-scanning.md).
 
 ## General
 
-[setting-up-image-scanning-with-local-scanner.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/setting-up-image-scanning-with-local-scanner)
+- [Setting Up Image Scanning with Local Scanner](https://help.aikido.dev/container-image-scanning/local-image-scanning/setting-up-image-scanning-with-local-scanner.md)
 
-[pr-gating-for-container-images-using-local-image-scanner.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/pr-gating-for-container-images-using-local-image-scanner)
+- [PR Gating For Container Images Using Local Image Scanner](https://help.aikido.dev/container-image-scanning/local-image-scanning/pr-gating-for-container-images-using-local-image-scanner.md)
 
-[release-gating-for-container-images-using-local-image-scanner.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/release-gating-for-container-images-using-local-image-scanner)
+- [Release Gating For Container Images Using Local Image Scanner](https://help.aikido.dev/container-image-scanning/local-image-scanning/release-gating-for-container-images-using-local-image-scanner.md)
 
 ## CI/CD Integrations
 
-[azure-devops-server-setup-for-local-image-scanning.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/azure-devops-server-setup-for-local-image-scanning)
+- [Azure DevOps Server Setup for Local Image Scanning](https://help.aikido.dev/container-image-scanning/local-image-scanning/azure-devops-server-setup-for-local-image-scanning.md)
 
-[bitbucket-pipeline-setup-for-local-image-scanning.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/bitbucket-pipeline-setup-for-local-image-scanning)
+- [BitBucket Pipeline Setup for Local Image Scanning](https://help.aikido.dev/container-image-scanning/local-image-scanning/bitbucket-pipeline-setup-for-local-image-scanning.md)
 
-[circleci-setup-for-local-image-scanning.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/circleci-setup-for-local-image-scanning)
+- [CircleCI Setup for Local Image Scanning](https://help.aikido.dev/container-image-scanning/local-image-scanning/circleci-setup-for-local-image-scanning.md)
 
-[github-action-setup-for-local-image-scanning.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/github-action-setup-for-local-image-scanning)
+- [GitHub Action Setup for Local Image Scanning](https://help.aikido.dev/container-image-scanning/local-image-scanning/github-action-setup-for-local-image-scanning.md)
 
-[gitlab-setup-for-local-image-scanning.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/gitlab-setup-for-local-image-scanning)
+- [GitLab Setup for Local Image Scanning](https://help.aikido.dev/container-image-scanning/local-image-scanning/gitlab-setup-for-local-image-scanning.md)
 
-[jenkins-setup-for-local-image-scanning.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/jenkins-setup-for-local-image-scanning)
+- [Jenkins Setup for Local Image Scanning](https://help.aikido.dev/container-image-scanning/local-image-scanning/jenkins-setup-for-local-image-scanning.md)
 
 ## Other
 
-[setting-up-kaniko-image-scanning-with-local-scanner.md](https://help.aikido.dev/container-image-scanning/local-image-scanning/setting-up-kaniko-image-scanning-with-local-scanner)
+- [Compiled artifact scanning with Local Scanner](https://help.aikido.dev/container-image-scanning/local-image-scanning/file-system-scanning-with-local-scanner.md): Scan a directory of binaries or a mounted filesystem with Local Scanner and export a CycloneDX SBOM.
+
+- [Kaniko Image Scanning with Local Scanner](https://help.aikido.dev/container-image-scanning/local-image-scanning/setting-up-kaniko-image-scanning-with-local-scanner.md)

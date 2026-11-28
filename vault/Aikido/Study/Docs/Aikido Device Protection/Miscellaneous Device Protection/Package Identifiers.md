@@ -2,7 +2,7 @@
 title: "Package Identifiers"
 source: https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/package-identifiers
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Package Identifiers
@@ -12,8 +12,6 @@ Find the correct package identifiers and signing details needed to allow or bloc
 ## VSCode Marketplace / VSIX
 
 Open the plugin you want to allow or block in the Marketplace and use the Identifier under installation.
-
-<figure><img src="https://help.aikido.dev/_assets/89951eafd5c1/LanguageTool_Overlay.png" alt=""><figcaption></figcaption></figure>
 
 ## Chrome extensions
 

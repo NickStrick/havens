@@ -2,25 +2,25 @@
 title: "SIEM Field Reference"
 source: https://help.aikido.dev/miscellaneous-integrations/siem-connectors/siem-field-reference
 section: Integrations & Workflows
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # SIEM Field Reference
 
 This page describes the fields included in each Aikido issue and each activity log entry when they're sent to your connected SIEM.
 
-For how to connect a specific SIEM, see [SIEM Connectors](https://help.aikido.dev/miscellaneous-integrations/siem-connectors).
+For how to connect a specific SIEM, see [SIEM Connectors](https://help.aikido.dev/miscellaneous-integrations/siem-connectors.md).
 
 ### Payload format
 
-Each sync sends a JSON array, with one object per issue that matches your [issue input settings](https://help.aikido.dev/miscellaneous-integrations/siem-connectors). If you enable activity logs, each sync also sends one object per new activity log entry. The fields are the same across every SIEM connector.
+Each sync sends a JSON array, with one object per issue that matches your [issue input settings](https://help.aikido.dev/miscellaneous-integrations/siem-connectors.md). If you enable activity logs, each sync also sends one object per new activity log entry. The fields are the same across every SIEM connector.
 
 Activity log entries have `data_type` set to `activity_log`. Issue objects don't have a `data_type` field, so use it to tell the two apart in your SIEM. For the activity log fields, see [Activity log fields](#activity-log-fields).
 
 ### Core fields
 
 | Field | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `id` | integer | The individual issue's ID. |
 | `group_id` | integer | The ID of the issue group this issue belongs to. Aikido groups related occurrences of the same underlying issue together. |
 | `attack_surface` | string | One of `frontend`, `backend`, `docker_container`, `cloud`, `cloud_instance`. |
@@ -35,7 +35,7 @@ Activity log entries have `data_type` set to `activity_log`. Issue objects don't
 ### Vulnerability fields
 
 | Field | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `cve_id` | string or null | The CVE ID, or an internal Aikido CVE ID (for example `AIKIDO-2020-123`) when no public CVE exists. |
 | `cve_id_alias` | string or null | The related public CVE, when `cve_id` is an internal Aikido CVE ID. |
 | `affected_package` | string or null | The affected package name, if any. |
@@ -46,7 +46,7 @@ Activity log entries have `data_type` set to `activity_log`. Issue objects don't
 Only the field group matching where the issue was found is populated; the rest are null.
 
 | Field | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `code_repo_id`, `code_repo_name` | integer or null, string or null | The code repository, for source-code issues. |
 | `container_repo_id`, `container_repo_name` | integer or null, string or null | The container repository, for container issues. |
 | `cloud_id`, `cloud_name` | integer or null, string or null | The cloud account, for cloud issues. |
@@ -56,7 +56,7 @@ Only the field group matching where the issue was found is populated; the rest a
 ### Status and timing fields
 
 | Field | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `first_detected_at` | unix timestamp | When the issue was first created. |
 | `ignored_at` | unix timestamp or null | When the issue was ignored, if it has been. |
 | `closed_at` | unix timestamp or null | When the issue was closed, if it has been. |
@@ -70,7 +70,7 @@ Only the field group matching where the issue was found is populated; the rest a
 `issue_type_metadata` is an object that's only included for some issue types, with at most one of the following keys set, matching the issue's `type`:
 
 | Key | Fields |
-|---|---|
+| --- | --- |
 | `sast` | `start_line`, `end_line` |
 | `cloud` | `resource_id`, `resource_name`, `resource_kind` |
 | `surface_monitoring` | `cve_id`, `package_name`, `package_version`, `evidence`, `evidence_description`, `domain_target_url` |
@@ -129,7 +129,7 @@ Only the field group matching where the issue was found is populated; the rest a
 Each activity log entry records an action taken on an issue or setting in Aikido, such as ignoring an issue or changing a setting. Aikido sends new entries in the order they happened and doesn't resend entries it already pushed.
 
 | Field | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `data_type` | string | Always `activity_log`. |
 | `id` | integer | The activity log entry's ID. |
 | `timestamp` | unix timestamp | When the action happened. |
@@ -146,13 +146,13 @@ Each activity log entry records an action taken on an issue or setting in Aikido
 `action` is one of the following:
 
 | Category | Values |
-|---|---|
+| --- | --- |
 | Issue status | `snoozed`, `unsnoozed`, `ignored`, `auto_ignored`, `closed`, `re_open`, `adjust_severity`, `sla_dates_reset` |
 | Issue remediation | `autofix_pr_created`, `overwrite_license_type`, `license_score_contested` |
 | Compliance pushes | `drata_push`, `sprinto_push`, `thoropass_push` |
 | Exports | `issues_exported`, `subdomains_exported` |
 | Repositories and containers | `repo_activated`, `repo_deactivated`, `container_activated`, `container_deactivated`, `container_registry_activated`, `container_registry_deactivated` |
-| Settings | `autofix_settings_changed`, `autoship_settings_changed`, `autodeploy_repo_settings_changed`, `autodeploy_global_settings_changed`, `spending_limit_changed` |
+| Settings | `autofix_settings_changed`, `deploy_settings_changed`, `spending_limit_changed` |
 | AI pentest | `pentest_paused`, `pentest_resumed` |
 | Code quality | `code_quality_finding_ignored`, `code_quality_finding_unignored` |
 | Endpoint protection | `protection_paused`, `protection_paused_all_devices`, `protection_resumed_all_devices` |

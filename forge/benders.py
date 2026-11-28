@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 VAULT = Path(r"C:\_Agents\havens\vault")
@@ -19,4 +20,15 @@ BENDERS = {
                 "model": "claude-haiku-5-5", "turns": 20, "writes": ["Content/Research", "Content/Ideas"]},
     "runner":  {"name": "Zeph Sparkrun", "bends": "lightning", "role": "Runner",
                 "model": "claude-haiku-5-5", "turns": 10, "writes": ["Inbox"]},
+    # Chief of staff: daily digest of everyone's work, relays Nick's changes to the team
+    # (Agents/Notes), and helps when a task fails (one retry, checked in code).
+    "aide":    {"name": "Sahrin", "bends": "all", "role": "Executive Assistant",
+                "model": "claude-haiku-5-5", "turns": 12,
+                "writes": ["Agents/Help", "Agents/Queue", "Agents/Digest", "Agents/Notes", "Agents/Relay"]},
 }
+
+# Personalities live in personalities.json (the app syncs a copy for the side panel).
+# They shape each bender's voice in run_queue, never the facts or the rules.
+_P = json.loads((Path(__file__).parent / "personalities.json").read_text(encoding="utf-8"))
+for _k, _b in BENDERS.items():
+    _b["personality"] = _P.get(_k)

@@ -2,46 +2,47 @@
 title: "SIEM Connectors"
 source: https://help.aikido.dev/miscellaneous-integrations/siem-connectors
 section: Integrations & Workflows
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # SIEM Connectors
 
 Send your Aikido issues to your SIEM so your security findings are searchable alongside the rest of your logs, and can be correlated with infrastructure, application, and audit signals.
 
-> [!info]
-> SIEM connectors are currently available by request. [Reach out to support](https://www.aikido.dev/contact) to have one enabled for your workspace.
+> **Note:** SIEM connectors are currently available by request. [Reach out to support](https://www.aikido.dev/contact) to have one enabled for your workspace.
 
 ## Supported SIEMs
 
-[splunk.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/splunk)
+- [Splunk](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/splunk.md)
 
-[microsoft-sentinel.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/microsoft-sentinel)
+- [Microsoft Sentinel](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/microsoft-sentinel.md)
 
-[elasticsearch.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/elasticsearch)
+- [Elasticsearch](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/elasticsearch.md)
 
-[sumo-logic.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/sumo-logic)
+- [Sumo Logic](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/sumo-logic.md)
 
-[ibm-qradar.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/ibm-qradar)
+- [IBM QRadar](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/ibm-qradar.md)
 
-[datadog-siem.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/datadog-siem)
+- [Datadog SIEM](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/datadog-siem.md)
 
-[runreveal.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/runreveal)
+- [RunReveal](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/runreveal.md)
 
-[snowflake.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/snowflake)
+- [Snowflake](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/snowflake.md)
 
-[wazuh.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/wazuh)
+- [Wazuh](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/wazuh.md)
 
-[crowdstrike-siem.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/crowdstrike-siem)
+- [CrowdStrike Falcon Next-Gen SIEM](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/crowdstrike-siem.md)
 
-[coralogix.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/coralogix)
+- [Coralogix](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/coralogix.md)
 
-[google-secops.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/google-secops)
+- [Google SecOps](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/google-secops.md)
+
+- [Cribl](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/cribl.md)
 
 ## Field Reference
 
-[siem-field-reference.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/siem-field-reference)
+- [SIEM Field Reference](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/siem-field-reference.md)
 
 ## Egress IP Addresses
 
-[siem-egress-ip-addresses.md](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/siem-egress-ip-addresses)
+- [SIEM Egress IP Addresses](https://help.aikido.dev/miscellaneous-integrations/siem-connectors/siem-egress-ip-addresses.md)

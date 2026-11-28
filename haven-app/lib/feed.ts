@@ -1,7 +1,7 @@
-import type { ForgeEvent } from "./forge";
+import { LOOSE_EVENTS, type ForgeEvent } from "./forge";
 
 // The feed's view of the event stream: one run per task with its steps inside, plus loose
-// events that belong to no run (a job held by the budget cap).
+// events that belong to no run (a job held by the budget cap, a chat reply).
 
 export type Run = {
   id: string; agent: string; task: string; start: number; end: number | null;
@@ -23,7 +23,7 @@ export function group(events: ForgeEvent[]): Item[] {
   };
   for (let i = events.length - 1; i >= 0; i--) {
     const e = events[i];
-    if (e.type === "held") { items.push({ kind: "event", e, ts: e.ts }); continue; }
+    if (LOOSE_EVENTS.has(e.type)) { items.push({ kind: "event", e, ts: e.ts }); continue; }
     if (e.type === "started") { open[e.agent] = startRun(e, e.detail); continue; }
     // a step or an ending whose start fell off the history still gets a card
     const run = open[e.agent] ?? (open[e.agent] = startRun(e, e.type === "tool" || e.type === "thinking" ? EARLIER : e.detail));

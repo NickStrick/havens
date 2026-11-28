@@ -2,10 +2,12 @@
 import Link from "next/link";
 import { useForge } from "@/lib/forge";
 import { useBudget } from "@/lib/budget";
-import { DISTRICTS } from "@/lib/districts";
+import { CREW } from "@/lib/districts";
+import { InboxBell } from "@/components/InboxBell";
+import { ChatButton } from "@/components/ChatWindow";
 
 /** Top bar: time, forge link, treasury (spend vs cap), crew at work. Read-only. */
-export function Hud({ now, demo, working }: { now: number | null; demo: boolean; working: number }) {
+export function Hud({ now, demo, working, mapName }: { now: number | null; demo: boolean; working: number; mapName: string }) {
   const connected = useForge((s) => s.connected);
   const { settings: s } = useBudget();
   const clock = now ? new Date(now).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
@@ -29,8 +31,10 @@ export function Hud({ now, demo, working }: { now: number | null; demo: boolean;
         {s?.saver_active && <span className="rounded bg-[#eb6834]/20 px-1.5 text-xs text-[#ffb08a]">saver</span>}
         {s?.capped && <span className="rounded bg-[#d03b3b]/25 px-1.5 text-xs text-[#ff9a9a]">! capped</span>}
       </span>
-      <span className="text-[#a9a28e]">⚒ {working} of {Object.keys(DISTRICTS).length} at work</span>
-      <Link href="/" className="ml-auto text-[#cfc8b2] underline-offset-4 hover:underline">← Dashboard</Link>
+      <span className="text-[#a9a28e]">⚒ {working} of {Object.keys(CREW).length} at work</span>
+      <Link href="/ellora/maps" className="text-[#cfc8b2] underline-offset-4 hover:underline">🗺 {mapName}</Link>
+      <span className="ml-auto flex items-center gap-1"><ChatButton tone="town" /><InboxBell tone="town" /></span>
+      <Link href="/" className=" text-[#cfc8b2] underline-offset-4 hover:underline">← Dashboard</Link>
     </header>
   );
 }

@@ -2,7 +2,7 @@
 title: "Dependency Scanning for Bazel"
 source: https://help.aikido.dev/code-scanning/scanning-practices/dependency-scanning-for-bazel
 section: Code Scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Dependency Scanning for Bazel
@@ -17,4 +17,7 @@ There are a limited amount of Bazel rules we currently support, but we're extend
 
 Currently, we scan for dependencies imported via the following Bazel rules:
 
-<table><thead><tr><th width="184.8897705078125">Bazel Rule</th><th>Note</th><th>Version</th></tr></thead><tbody><tr><td><code>java_library</code></td><td><ul><li><p>Analyzes the dependency-related attributes to identify dependencies brought in via the following dependency rules:</p><ul><li><code>maven_install</code>  </li></ul></li></ul></td><td><ul><li>Bazel >= 5</li></ul></td></tr><tr><td><code>rules_jvm_external</code></td><td><ul><li>Parses the lock file referenced in the `lock_file` attribute of `maven.install(...)` definitions. View details <a href="https://github.com/bazel-contrib/rules_jvm_external?tab=readme-ov-file#pinning-artifacts-and-integration-with-bazels-downloader"><strong>here</strong></a>.</li></ul></td><td><ul><li>Bazel >= 5</li></ul></td></tr></tbody></table>
+| Bazel Rule | Note | Version |
+| --- | --- | --- |
+| `java_library` | - Analyzes the dependency-related attributes to identify dependencies brought in via the following dependency rules: - `maven_install` | - Bazel >= 5 |
+| `rules_jvm_external` | - Parses the lock file referenced in the `lock_file` attribute of `maven.install(...)` definitions. View details [**here**](https://github.com/bazel-contrib/rules_jvm_external?tab=readme-ov-file#pinning-artifacts-and-integration-with-bazels-downloader). | - Bazel >= 5 |

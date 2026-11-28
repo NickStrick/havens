@@ -2,7 +2,7 @@
 title: "Registry Proxy"
 source: https://help.aikido.dev/miscellaneous-integrations/private-registries
 section: Integrations & Workflows
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Registry Proxy
@@ -28,10 +28,9 @@ flowchart LR
     style aikido fill:#e8f5e9,stroke:#43a047
 ```
 
-Aikido inspects each package before it reaches your environment: blocking known malicious packages and rejecting packages that are too new to be trusted. You can find the proxy URL in the [Aikido UI](https://app.aikido.dev/issues/aikido-libraries/setup-instructions).
+Aikido inspects each package before it reaches your environment: blocking known malicious packages and rejecting packages that are too new to be trusted. You can find the proxy URL in the [Aikido UI](https://app.aikido.dev/issues/aikido-libraries/setup-instructions?regionRedirect=1).
 
-> [!info]
-> Currently npm, PyPI, Maven and NuGet packages are supported
+> **Note:** Currently npm, PyPI, Maven, Go and NuGet packages are supported
 
 ### Blocking malware
 
@@ -43,26 +42,26 @@ Packages are blocked based on the Aikido Intel malware feed at [https://intel.ai
 
 Package versions pushed in the last 48 hours are not available through the Registry Proxy. This gives our malware team time to inspect the new package versions for malware.
 
-The minimum package age can be **configured per ecosystem** (eg. npm, pypi) in the Aikido UI. Go to [Devices > Settings](https://app.aikido.dev/endpoint-protection/settings) and click on the ecosystem to configure the minimum package age. When configured the Registry Proxy uses the devices minimum package age instead of the 48 hours default.
+The minimum package age can be **configured per ecosystem** (eg. npm, pypi) in the Aikido UI. Go to [Devices > Settings](https://app.aikido.dev/endpoint-protection/settings?regionRedirect=1) and click on the ecosystem to configure the minimum package age. When configured the Registry Proxy uses the devices minimum package age instead of the 48 hours default.
 
 ### Patched libraries
 
-[Aikido Libraries](https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview) alllow you to avoid breaking changes by staying on the same version of the library. Aikido produces patched libraries for old version of the libraries mitigating known critical and high vulnerabilities.
+[Aikido Libraries](https://help.aikido.dev/autofix-and-remediation/aikido-libraries-overview.md) alllow you to avoid breaking changes by staying on the same version of the library. Aikido produces patched libraries for old version of the libraries mitigating known critical and high vulnerabilities.
 
-A list of Aikido Libraries can be found in the Aikido UI under [AutoFix > Libraries](https://app.aikido.dev/issues/aikido-libraries). Use AutoFix to create PRs to update to the Aikido Libraries.
+A list of Aikido Libraries can be found in the Aikido UI under [AutoFix > Libraries](https://app.aikido.dev/issues/aikido-libraries?regionRedirect=1). Use AutoFix to create PRs to update to the Aikido Libraries.
 
 ## Supported Registries
 
-[jfrog-artifactory.md](https://help.aikido.dev/miscellaneous-integrations/private-registries/jfrog-artifactory)
+- [JFrog Artifactory](https://help.aikido.dev/miscellaneous-integrations/private-registries/jfrog-artifactory.md)
 
-[azure-devops-artifacts.md](https://help.aikido.dev/miscellaneous-integrations/private-registries/azure-devops-artifacts)
+- [Azure DevOps Artifacts](https://help.aikido.dev/miscellaneous-integrations/private-registries/azure-devops-artifacts.md)
 
-[nexus-repository.md](https://help.aikido.dev/miscellaneous-integrations/private-registries/nexus-repository)
+- [Sonatype Nexus Repository](https://help.aikido.dev/miscellaneous-integrations/private-registries/nexus-repository.md)
 
-[gcp-artifact-registry.md](https://help.aikido.dev/miscellaneous-integrations/private-registries/gcp-artifact-registry)
+- [Google Cloud Artifact Registry](https://help.aikido.dev/miscellaneous-integrations/private-registries/gcp-artifact-registry.md)
 
-[cloudsmith.md](https://help.aikido.dev/miscellaneous-integrations/private-registries/cloudsmith)
+- [Cloudsmith](https://help.aikido.dev/miscellaneous-integrations/private-registries/cloudsmith.md)
 
 ## On-Premise Registry Proxy
 
-[on-premise-transparent-proxy.md](https://help.aikido.dev/miscellaneous-integrations/private-registries/on-premise-transparent-proxy)
+- [On-Prem Registry Proxy](https://help.aikido.dev/miscellaneous-integrations/private-registries/on-premise-transparent-proxy.md)

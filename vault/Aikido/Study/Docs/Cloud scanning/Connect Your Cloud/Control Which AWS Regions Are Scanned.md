@@ -2,7 +2,7 @@
 title: "Control Which AWS Regions Are Scanned"
 source: https://help.aikido.dev/cloud-scanning/connect-your-cloud/aws/connect-aws-account-to-aikido/control-which-aws-regions-are-scanned
 section: Cloud scanning
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Control Which AWS Regions Are Scanned
@@ -13,8 +13,7 @@ If you want to exclude specific regions from being scanned by Aikido, you can ad
 
 #### Scanning images only from specific regions
 
-> [!info]
-> The standard policy grants access to ECR repositories from all regions. This example limits access to `us-east-2` and `eu-west-1`. Note that `ecr:GetAuthorizationToken` must still be granted for all regions.
+> **Note:** The standard policy grants access to ECR repositories from all regions. This example limits access to `us-east-2` and `eu-west-1`. Note that `ecr:GetAuthorizationToken` must still be granted for all regions.
 
 ```json
 {

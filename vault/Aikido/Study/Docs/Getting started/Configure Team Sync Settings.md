@@ -2,15 +2,14 @@
 title: "Configure Team Sync Settings"
 source: https://help.aikido.dev/getting-started/automated-user-management/automated-user-management/configure-team-sync-settings
 section: Getting started
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Configure Team Sync Settings
 
 Team sync controls how Aikido imports teams and members from your source control manager (GitHub, Bitbucket, or Azure DevOps), and whether repositories are automatically linked to those teams.
 
-> [!info]
-> This is an admin-only setting. Only workspace **admins** can change the team sync mode.
+> **Note:** This is an admin-only setting. Only workspace **admins** can change the team sync mode.
 
 ### **Different Sync Settings**
 
@@ -32,15 +31,10 @@ No teams are imported from your SCM going forward. Existing SCM-imported teams w
 
 **When to use**: use this when you are not using SCM teams in Aikido at all, or when you are migrating to a different team management approach.
 
-> [!warning]
-> Turning off team sync removes teams that were created and maintained by the import process. Teams created manually in Aikido are not affected.
+> **Warning:** Turning off team sync removes teams that were created and maintained by the import process. Teams created manually in Aikido are not affected.
 
 #### How to configure sync settings
 
 **Step 1.** Go to [**settings > Teams**](https://app.test.aikido.dev/settings/teams) and click **Settings** in the Action menu
 
-<figure><img src="https://help.aikido.dev/_assets/ccb03816a738/image-306.png" alt=""><figcaption></figcaption></figure>
-
 **Step 2.** Choose the preferred sync configuration and press save.
-
-<figure><img src="https://help.aikido.dev/_assets/d72bf8746080/image-307.png" alt=""><figcaption></figcaption></figure>

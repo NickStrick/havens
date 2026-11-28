@@ -2,17 +2,17 @@
 title: "Overview"
 source: https://help.aikido.dev/workflows-and-guides/overview
 section: Integrations & Workflows
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Overview
 
 ## Migration guides
 
-[migrating-from-sonarqube-to-aikido.md](https://help.aikido.dev/workflows-and-guides/migrating-from-sonarqube-to-aikido)
+- [Migrating from SonarQube to Aikido](https://help.aikido.dev/workflows-and-guides/migrating-from-sonarqube-to-aikido.md): Learn how to migrate from SonarQube or SonarCloud to Aikido.
 
 ## Ticket management
 
-[automatically-create-tickets-for-new-vulnerabilities-in-linear-and-get-notified-on-slack.md](https://help.aikido.dev/workflows-and-guides/automatically-create-tickets-for-new-vulnerabilities-in-linear-and-get-notified-on-slack)
+- [Linear and Slack](https://help.aikido.dev/workflows-and-guides/automatically-create-tickets-for-new-vulnerabilities-in-linear-and-get-notified-on-slack.md)
 
-[jira-cloud-and-slack.md](https://help.aikido.dev/workflows-and-guides/jira-cloud-and-slack)
+- [Jira Cloud and Slack](https://help.aikido.dev/workflows-and-guides/jira-cloud-and-slack.md)

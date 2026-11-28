@@ -2,49 +2,47 @@
 title: "Blocking Bot traffic with Zen Firewall"
 source: https://help.aikido.dev/zen-firewall/zen-features/blocking-bot-traffic-with-zen-firewall
 section: Zen FIrewall
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Blocking Bot traffic with Zen Firewall
 
 Zen Firewall by Aikido helps you identify and block various types of automated traffic accessing your application. This feature enhances your security measures by providing control over unwanted bot activity.
 
-> **Important**: Bot blocking operates independently of the global "[Blocking/Detection Mode](https://help.aikido.dev/zen-firewall/zen-features/blocking-vs-detection-mode-in-zen-firewall)" setting. When you enable bot blocking, it will always be enforced, even if Zen is in Detection Mode.
+> **Important**: Bot blocking operates independently of the global "[Blocking/Detection Mode](https://help.aikido.dev/zen-firewall/zen-features/blocking-vs-detection-mode-in-zen-firewall.md)" setting. When you enable bot blocking, it will always be enforced, even if Zen is in Detection Mode.
 
-## Use Cases <a href="#use-cases" id="use-cases"></a>
+## Use Cases
 
-* 🛡️ **Protect Server Resources**: Prevent bots from overwhelming your infrastructure with excessive requests
-* 💰 **Reduce Costs**: Lower bandwidth and computing expenses by blocking unnecessary bot traffic
-* 🔒 **Secure Content**: Protect your intellectual property from automated scraping and copying
-* ⚡ **Improve Performance**: Enhance site speed by reducing bot-related server load
+- 🛡️ **Protect Server Resources**: Prevent bots from overwhelming your infrastructure with excessive requests
+- 💰 **Reduce Costs**: Lower bandwidth and computing expenses by blocking unnecessary bot traffic
+- 🔒 **Secure Content**: Protect your intellectual property from automated scraping and copying
+- ⚡ **Improve Performance**: Enhance site speed by reducing bot-related server load
 
-## Bot Categories We Detect <a href="#bot-categories-we-detect" id="bot-categories-we-detect"></a>
+## Bot Categories We Detect
 
-Aikido groups automated traffic into clear categories so you can decide what to block, allow, or monitor. A full list of specific user agents is available on the [dedicated bot list page](https://help.aikido.dev/zen-firewall/miscellaneous/bot-protection-details).
+Aikido groups automated traffic into clear categories so you can decide what to block, allow, or monitor. A full list of specific user agents is available on the [dedicated bot list page](https://help.aikido.dev/zen-firewall/miscellaneous/bot-protection-details.md).
 
 Examples of the types of categories available:
 
-* **Search & Discovery Bots**\
+- **Search & Discovery Bots**
   Includes traditional search engines, advertisement crawlers, SEO tools, social media bots, and messenger preview crawlers. These bots index, analyze, or preview your content for search, ads, or sharing.
-* **AI Crawlers & Assistants**\
+- **AI Crawlers & Assistants**
   Covers AI search crawlers, AI data scrapers, and AI assistants that browse or extract content to power generative AI systems or respond to user queries.
-* **Archiving & Monitoring Services**\
+- **Archiving & Monitoring Services**
   Includes web archivers and uptime or performance monitoring tools that periodically access your pages.
-* **Security & Exploitation Tools**\
+- **Security & Exploitation Tools**
   Vulnerability scanners, data harvesters, headless browsers, and other automation tools commonly used for probing, scraping, or abuse.
 
-> [!info]
-> **Tip**: Consider carefully which bot categories to block, as some legitimate services (like Google's search crawler) might be necessary for your site's functionality.
+> **Note:** **Tip**: Consider carefully which bot categories to block, as some legitimate services (like Google's search crawler) might be necessary for your site's functionality.
 
-## How to block bot traffic <a href="#how-to-block-bot-traffic" id="how-to-block-bot-traffic"></a>
+## How to block bot traffic
 
 Select a specific app and continue to the **Firewall** tab. Click the "**Manage Bots**" next to "**Manage Bots**" to configure Bot blocking.
 
-![Firewall settings interface displaying attack, Tor traffic, and bot blocking options for a demo app.](https://help.aikido.dev/_assets/e8306c979edc/Screenshot-2025-08-13-at-17.20.40.png)
+![Firewall settings interface displaying attack, Tor traffic, and bot blocking options for a demo app.](https://help.aikido.dev/_assets/c81a8c3d387a/Screenshot-2025-08-13-at-17.20.40.png)
 
-Use the **Bots** view to select the bot types you want to ignore, monitor or block and click on "**Update bots**" when you're finished.&#x20;
+Use the **Bots** view to select the bot types you want to ignore, monitor or block and click on "**Update bots**" when you're finished.
 
-![Interface for selecting and blocking specific bots from accessing your app.](https://help.aikido.dev/_assets/bd122ef637af/Screenshot-2025-08-13-at-17.21.22.png)
+![Interface for selecting and blocking specific bots from accessing your app.](https://help.aikido.dev/_assets/88351be483df/Screenshot-2025-08-13-at-17.21.22.png)
 
-> [!info]
-> Note that bot blocking is not immediate; it takes up to a minute for the block to take effect.
+> **Note:** Note that bot blocking is not immediate; it takes up to a minute for the block to take effect.

@@ -2,7 +2,7 @@
 title: "The aikidoctl CLI"
 source: https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/aikidoctl-cli
 section: Aikido Device Protection
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # The aikidoctl CLI
@@ -11,17 +11,20 @@ generated: ingest_docs
 
 ## Usage
 
-**macOS**
+### macOS
+
 ```
 aikidoctl [global options] command [command options]
 ```
 
-**Windows**
+### Windows
+
 ```
 aikidoctl.exe [global options] command [command options]
 ```
 
-**Linux**
+### Linux
+
 ```
 aikidoctl [global options] command [command options]
 ```
@@ -32,26 +35,26 @@ Run `aikidoctl help` (or `aikidoctl <command> --help`) at any time to list the a
 
 Not every command is available on every platform. The **Not available on** column lists where a command is missing. An empty cell means it works everywhere.
 
-| Command           | Not available on | Description                                                                                                                                                                                                                                                                                                                             |
-| ----------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `certs`           | Windows, Linux   | Manage CA certificates.                                                                                                                                                                                                                                                                                                                 |
-| `certconfig`      |                  | Manage per-tool certificate trust configuration (node, git, java, etc.).                                                                                                                                                                                                                                                                |
-| `pause`           |                  | Pause Aikido Device Protection for a specified duration. **This fully disables all protection on the device while paused.**                                                                                                                                                                                                             |
-| `unpause`         |                  | Resume Aikido Device Protection if it is currently paused.                                                                                                                                                                                                                                                                              |
-| `sbom`            | Linux            | Inspect the software bill of materials (SBOM) collection.                                                                                                                                                                                                                                                                               |
-| `secretscanning`  | Windows, Linux   | Inspect on-device secret scanning.                                                                                                                                                                                                                                                                                                      |
-| `device-identity` | macOS, Linux     | Show or reset the identity the device registers with. Run `device-identity reset` on a machine created from a VM clone or snapshot. See [Cloned VMs and images](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/aikidoctl-cli#cloned-vms-and-images).                                                                                                                                              |
-| `diagnostics`     |                  | <p>Collect and submit diagnostics to Aikido.<br><br>The <code>diagnostics</code> command is the command-line equivalent of the in-app <strong>Report A Problem</strong> flow. See <a href="https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/endpoint-information-for-support">Report a Problem / Device Protection Support</a> for when and how to send diagnostics to Aikido.</p> |
-| `request`         |                  | List packages blocked pending admin approval, and send that request with `aikidoctl request`. See [Request a Blocked Install from the Command Line](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/aikidoctl-cli/request-a-blocked-install).                                                                                                                                                      |
-| `restart-daemon`  | Linux            | Restart the Aikido Device Protection daemon.                                                                                                                                                                                                                                                                                            |
-| `version`         |                  | Show the installed Device Protection version, build details, and service state.                                                                                                                                                                                                                                                         |
-| `help`, `h`       |                  | Show a list of commands or help for one command.                                                                                                                                                                                                                                                                                        |
+| Command | Not available on | Description |
+| --- | --- | --- |
+| `certs` | Windows, Linux | Manage CA certificates. |
+| `certconfig` |  | Manage per-tool certificate trust configuration (node, git, java, etc.). |
+| `pause` |  | Pause Aikido Device Protection for a specified duration. **This fully disables all protection on the device while paused.** |
+| `unpause` |  | Resume Aikido Device Protection if it is currently paused. |
+| `sbom` | Linux | Inspect the software bill of materials (SBOM) collection. |
+| `secretscanning` | Windows, Linux | Inspect on-device secret scanning. |
+| `device-identity` | macOS, Linux | Show or reset the identity the device registers with. Run `device-identity reset` on a machine created from a VM clone or snapshot. See [Cloned VMs and images](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/aikidoctl-cli.md#cloned-vms-and-images). |
+| `diagnostics` |  | Collect and submit diagnostics to Aikido. The `diagnostics` command is the command-line equivalent of the in-app **Report A Problem** flow. See [Report a Problem / Device Protection Support](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/endpoint-information-for-support.md) for when and how to send diagnostics to Aikido. |
+| `request` |  | List packages blocked pending admin approval, and send that request with `aikidoctl request`. See [Request a Blocked Install from the Command Line](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/aikidoctl-cli/request-a-blocked-install.md). |
+| `restart-daemon` | Linux | Restart the Aikido Device Protection daemon. |
+| `version` |  | Show the installed Device Protection version, build details, and service state. |
+| `help`, `h` |  | Show a list of commands or help for one command. |
 
-To add your organization's own CA to the certificate bundles Aikido builds, see [Adding a Custom CA Certificate](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/custom-ca-certificates).
+To add your organization's own CA to the certificate bundles Aikido builds, see [Adding a Custom CA Certificate](https://help.aikido.dev/aikido-device-protection/miscellaneous-aikido-endpoint/custom-ca-certificates.md).
 
 ## Cloned VMs and images
 
-A device's identity is created when the agent first registers. If you install Device Protection on a VM and then clone or snapshot that VM, every machine created from it carries the same identity, so they all collapse into a single entry in your [device list](https://app.aikido.dev/endpoint-protection/devices) and you lose visibility on all but one.
+A device's identity is created when the agent first registers. If you install Device Protection on a VM and then clone or snapshot that VM, every machine created from it carries the same identity, so they all collapse into a single entry in your [device list](https://app.aikido.dev/endpoint-protection/devices?regionRedirect=1) and you lose visibility on all but one.
 
 On Windows, after deploying a clone or snapshot:
 
@@ -68,8 +71,8 @@ On Linux, device identity follows `/etc/machine-id` instead. Truncate that file 
 
 ## Global options
 
-| Option            | Description                                                      |
-| ----------------- | ---------------------------------------------------------------- |
-| `--simple`        | Print only the installed Device Protection version, for scripts. |
-| `--help`, `-h`    | Show help.                                                       |
-| `--version`, `-v` | Print the version.                                               |
+| Option | Description |
+| --- | --- |
+| `--simple` | Print only the installed Device Protection version, for scripts. |
+| `--help`, `-h` | Show help. |
+| `--version`, `-v` | Print the version. |

@@ -2,7 +2,7 @@
 title: "Aikido Terraform Provider"
 source: https://help.aikido.dev/miscellaneous-integrations/aikido-terraform-provider
 section: Integrations & Workflows
-fetched: 2026-11-08
+fetched: 2026-11-28
 generated: ingest_docs
 ---
 # Aikido Terraform Provider
@@ -15,36 +15,36 @@ The provider is published on both the [Terraform Registry](https://registry.terr
 
 The provider currently supports:
 
-* **Repositories**: Activate or deactivate existing code repositories, and set sensitivity, connectivity, and labels
-* **AutoFix settings**: Configure workspace AutoFix for dependencies, SAST, and Aikido Pentest findings
-* **PR checks**: Configure pull request gating per repository (severity thresholds, scan types, inline comments, Deep Review)
-* **Teams and Permissions**: setup teams and user permissions
-* **Teams and resource mapping**: map repos and containers to teams
-* **Repo/Team Mapping to Task Trackers**
+- **Repositories**: Activate or deactivate existing code repositories, and set sensitivity, connectivity, and labels
+- **AutoFix settings**: Configure workspace AutoFix for dependencies, SAST, and Aikido Pentest findings
+- **PR checks**: Configure pull request gating per repository (severity thresholds, scan types, inline comments, Deep Review)
+- **Teams and Permissions**: setup teams and user permissions
+- **Teams and resource mapping**: map repos and containers to teams
+- **Repo/Team Mapping to Task Trackers**
 
-> [!info]
-> The provider manages configuration for repositories that already exist in Aikido (synced from your Git provider). It does not create Git repositories or connect new Git integrations.
+> **Note:** The provider manages configuration for repositories that already exist in Aikido (synced from your Git provider). It does not create Git repositories or connect new Git integrations.
 
 ## Requirements
 
-* Terraform 1.0 or later, or OpenTofu
-* An Aikido workspace with API access
-* OAuth2 client credentials from the [Aikido REST API integration page](https://app.aikido.dev/settings/integrations/api/aikido/rest)
+- Terraform 1.0 or later, or OpenTofu
+- An Aikido workspace with API access
+- OAuth2 client credentials from the [Aikido REST API integration page](https://app.aikido.dev/settings/integrations/api/aikido/rest?regionRedirect=1)
 
 ## Set up the provider
 
-### Create API credentials
+### Step 1: Create API credentials
 
-1. Go to the [Aikido REST API integration page](https://app.aikido.dev/settings/integrations/api/aikido/rest).
+1. Go to the [Aikido REST API integration page](https://app.aikido.dev/settings/integrations/api/aikido/rest?regionRedirect=1).
 2. Create a client ID and client secret.
 3. Store the secret securely. You will not be able to view it again after you leave the page.
 
 See the [API authorization docs](https://apidocs.aikido.dev/reference/authorization) for more detail on how Aikido authenticates API clients.
 
-### Declare the provider
+### Step 2: Declare the provider
 
 Add the provider to your Terraform configuration, then run `terraform init`:
 
+**main.tf**
 ```terraform
 terraform {
   required_providers {
@@ -63,8 +63,8 @@ provider "aikido" {
 
 You can also pass credentials with environment variables instead of hardcoding them:
 
-* `AIKIDO_CLIENT_ID`
-* `AIKIDO_CLIENT_SECRET`
+- `AIKIDO_CLIENT_ID`
+- `AIKIDO_CLIENT_SECRET`
 
 When those are set, you can use an empty provider block:
 
@@ -72,16 +72,15 @@ When those are set, you can use an empty provider block:
 provider "aikido" {}
 ```
 
-### Target your Aikido region (optional)
+### Step 3: Target your Aikido region (optional)
 
 By default, the provider uses the EU API (`https://app.aikido.dev/api`). If your workspace is hosted in another region, set `base_url` (or the `AIKIDO_BASE_URL` environment variable) to match the app URL you use to log in:
 
-| Aikido login URL    | Example `base_url`                     |
-| ------------------- | -------------------------------------- |
-| `app.aikido.dev`    | `https://app.aikido.dev/api` (default) |
-| `app.us.aikido.dev` | `https://app.us.aikido.dev/api`        |
-| `app.au.aikido.dev` | `https://app.au.aikido.dev/api`        |
-| `app.me.aikido.dev` | `https://app.me.aikido.dev/api`        |
+| Aikido login URL | Example `base_url` |
+| --- | --- |
+| `app.aikido.dev` | `https://app.aikido.dev/api` (default) |
+| `app.us.aikido.dev` | `https://app.us.aikido.dev/api` |
+| `app.au.aikido.dev` | `https://app.au.aikido.dev/api` |
 
 ```terraform
 provider "aikido" {
@@ -132,10 +131,10 @@ resource "aikido_repo_pr_checks_settings" "app" {
 
 For every argument, import ID, and resource-specific behavior, use the official docs:
 
-<a href="https://registry.terraform.io/providers/AikidoTerraform/aikido/latest/docs" class="button primary" data-icon="book">Terraform Registry docs</a> <a href="https://search.opentofu.org/provider/aikidoterraform/aikido/latest" class="button secondary" data-icon="book">OpenTofu Registry</a>
+[Terraform Registry docs](https://registry.terraform.io/providers/AikidoTerraform/aikido/latest/docs) [OpenTofu Registry](https://search.opentofu.org/provider/aikidoterraform/aikido/latest)
 
 ## Related docs
 
-* [Aikido management API](https://apidocs.aikido.dev/)
-* [AutoFix](https://help.aikido.dev/autofix-and-remediation/overview-aikido-autofix)
-* [PR gating](https://help.aikido.dev/pr-and-release-gating/aikido-ci-gating-functionality)
+- [Aikido management API](https://apidocs.aikido.dev/)
+- [AutoFix](https://help.aikido.dev/autofix-and-remediation/overview-aikido-autofix.md)
+- [PR gating](https://help.aikido.dev/pr-and-release-gating/aikido-ci-gating-functionality.md)
